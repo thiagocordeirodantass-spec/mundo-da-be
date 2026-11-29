@@ -226,6 +226,7 @@ body.ocean-home{overflow:hidden;background:#032d40}body.ocean-home .main-shell{m
 .book-theme-prince .personal-cover-art i{color:#c59c3e}.book-theme-wolves{--book-accent:#843b35!important}.book-theme-wolves .personal-cover-art{background:radial-gradient(circle at 50% 32%,#a85246,transparent 24%),linear-gradient(145deg,#6f2928,#241a20)}
 .book-theme-chorao{--book-accent:#b04932!important}.book-theme-chorao .be-favorite-cover>img{object-position:center}.book-theme-chorao .personal-bookplate{background:#1c1715d6;color:#f0d794}
 .book-theme-wisdom{--book-accent:#b88b3b!important}.book-theme-wisdom .personal-cover-art{color:#234a48;background:repeating-radial-gradient(circle at 50% 28%,transparent 0 18px,#c79f4b26 19px 20px),linear-gradient(155deg,#efe3bd,#cadccf)}.book-theme-wisdom .personal-cover-art i{font-size:78px;color:#ba8a36}.book-theme-wisdom .personal-cover-art small{color:#5e6d64}
+.book-theme-alchemist{--book-accent:#c58b2b!important}.book-theme-alchemist .personal-cover-art{color:#f7e8b7;background:radial-gradient(circle at 50% 28%,#f4d66e36 0 16%,transparent 17%),repeating-radial-gradient(circle at 50% 28%,transparent 0 29px,#e3be5840 30px 31px),linear-gradient(150deg,#104e50,#0d2a3b 62%,#6b3d29)}.book-theme-alchemist .personal-cover-art i{font-size:84px;color:#f1ce64;text-shadow:0 0 30px #f6d57375}.book-theme-alchemist .personal-cover-art small{color:#f3ddb0}
 .daily-message-note{display:block;margin:-14px 0 24px;color:#8bb7b4;font:italic 10px Georgia}
 @media(max-width:980px){.personal-shelf .be-favorites-grid{grid-template-columns:1fr}.personal-shelf .be-favorite-book:nth-child(even){transform:none}.personal-shelf .be-favorite-book:nth-child(even):hover{transform:translateY(-8px)}}
 @media(max-width:600px){.personal-shelf .be-favorites-grid{gap:28px}.personal-shelf .be-favorite-book{grid-template-columns:42% 58%;grid-template-rows:minmax(315px,auto)}.personal-shelf .be-favorite-cover{min-height:315px}.book-letter{padding:28px 19px 23px!important}.book-letter h3{font-size:22px!important}.book-letter blockquote{font-size:13px!important}.book-letter>small{display:none}.personal-shelf .be-favorite-book::before{right:-4px;top:11px}.personal-cover-art{padding:17px}.personal-cover-art i{font-size:48px;margin-bottom:18px}.personal-cover-art b{font-size:23px}.personal-bookplate{left:7px;top:8px;padding:5px;font-size:5px}}
@@ -358,3 +359,34 @@ body.ocean-home .island-cigana .island-collage::before{content:'☾';position:ab
  body.ocean-home .map-title{max-width:78vw}
 }
 @media(max-width:390px){body.ocean-home .map-island{width:108px!important}body.ocean-home .map-island strong{font-size:10px}body.ocean-home .island-about,body.ocean-home .island-snoopy,body.ocean-home .island-cigana,body.ocean-home .island-write{left:18%!important}body.ocean-home .island-movies,body.ocean-home .island-books,body.ocean-home .island-chorao,body.ocean-home .island-office{left:82%!important}}
+
+/* As exposicoes aparecem desde a abertura, antes mesmo da primeira rolagem. */
+.world-snoopy .world-opening{background:linear-gradient(90deg,#173d48e8 0 38%,#173d4899 62%,#173d4852),linear-gradient(0deg,#071f2bcf,transparent 65%),url('./assets/worlds/snoopy/snoopy-01.jpg') center 38%/cover no-repeat!important}
+.world-chorao .world-opening{background:linear-gradient(90deg,#161414e8 0 38%,#24151591 66%,#24151548),linear-gradient(0deg,#100b0bd9,transparent 62%),url('./assets/worlds/chorao/chorao-01.jpg') center 34%/cover no-repeat!important}
+.world-office .world-opening{background:linear-gradient(90deg,#263c3be6 0 38%,#3148468c 66%,#31484640),linear-gradient(0deg,#172523d6,transparent 64%),url('./assets/worlds/pam/pam-01.jpg') center 30%/cover no-repeat!important}
+.world-snoopy .world-opening,.world-chorao .world-opening,.world-office .world-opening{background-blend-mode:normal;box-shadow:inset 0 -80px 90px #061c24a8}
+.world-snoopy .world-opening h1,.world-chorao .world-opening h1,.world-office .world-opening h1{text-shadow:0 7px 28px #000}
+.world-opening em{z-index:3;padding:10px 15px;border:1px solid #e8fff04a;border-radius:999px;background:#061f29b8;backdrop-filter:blur(8px);animation:exhibitCue 1.8s ease-in-out infinite}
+@keyframes exhibitCue{50%{transform:translateY(7px)}}
+
+/* Versao leve para toque/Safari: conserva o visual sem sobrecarregar a GPU. */
+@media(max-width:800px),(pointer:coarse){
+ body.ocean-home .ocean-canvas{display:none}
+ body.ocean-home .water-caustics{opacity:.1;animation:none!important}
+ body.ocean-home .fish-school.school-two,body.ocean-home .ocean-current.current-two{display:none}
+ body.ocean-home .ocean-bubbles i:nth-child(n+18){display:none}
+ body.ocean-home .map-island .island-land{animation:none!important}
+ body.ocean-home .map-title,body.ocean-home .ocean-sound,body.ocean-home .map-island .island-label{backdrop-filter:none!important}
+ .full-world .ocean-canvas{display:none}
+ .journey-panel figure img{transform:none!important;transition:none!important}
+ .journey-panel{overflow:visible}
+ .world-opening{min-height:82svh;padding-top:72px;padding-bottom:72px}
+ .world-opening h1{font-size:clamp(44px,14vw,68px)}
+ .world-opening p{margin:22px 0;font-size:14px}
+ .world-opening blockquote{font-size:18px}
+ .world-opening em{bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){.ocean-canvas{display:none}.ocean-bubbles,.fish-school,.sea-grass,.map-island .island-land,.world-opening em{animation:none!important}.journey-panel figure img{transition:none!important}}
+
+.film-collection-link{display:inline-flex;align-items:center;gap:12px;margin-top:20px;padding:0 0 8px;border:0;border-bottom:1px solid #d9c16e;background:transparent;color:inherit;font:700 9px Arial;letter-spacing:.15em;cursor:pointer}
+.film-collection-link:hover{color:#f1d77e;border-color:#f1d77e}
