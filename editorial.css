@@ -249,4 +249,108 @@ body.ocean-home #beWorldRoot{position:fixed!important;inset:0!important;width:10
 body.ocean-home .ocean-map{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;min-height:100dvh!important;margin:0!important;border:0!important;outline:0!important;border-radius:0!important}
 @keyframes seaGrass{to{transform:skewX(8deg)}}@keyframes schoolSwim{from{transform:translateX(0)}to{transform:translateX(130vw)}}@keyframes schoolSwimBack{from{transform:translateX(0) scaleX(-1)}to{transform:translateX(-130vw) scaleX(-1)}}@keyframes currentDrift{50%{transform:translateX(35px) rotate(3deg);opacity:.55}}@keyframes islandBreathe{0%,100%{translate:0 0}50%{translate:0 -6px}}@keyframes swimmerFloat{0%,100%{transform:translateY(1px) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1.5deg)}}@keyframes wakeBubble{0%{transform:translate(10px,8px) scale(.4);opacity:0}35%{opacity:.8}100%{transform:translate(-24px,-18px) scale(1.3);opacity:0}}@keyframes deepDive{0%,100%{filter:brightness(1)}25%{filter:brightness(.68) saturate(1.25)}60%{filter:brightness(.9)}}
 @media(max-width:800px){body.ocean-home .map-title{top:1.5%!important}.living-ocean .distant-reef{height:105px}.fish-school{transform:scale(.7)}body.ocean-home .map-mermaid{width:76px!important;height:40px!important;top:51%!important}body.ocean-home .is-travelling .map-mermaid{top:51%!important}.swim-wake{right:65%;transform:scale(.7)}.sea-grass{height:85px}.is-travelling .travel-caption{bottom:74px}}
+
+/* Arquipelago em miniatura: cada destino tem uma identidade propria. */
+body.ocean-home .map-island{width:clamp(138px,14vw,190px);filter:none;isolation:isolate}
+body.ocean-home .map-island::after{content:'';position:absolute;z-index:-2;left:13%;right:13%;bottom:34px;height:22px;border-radius:50%;background:#73e6da26;filter:blur(8px);transform:scaleX(.9);animation:islandReflection 4.5s ease-in-out var(--float-delay,0s) infinite}
+body.ocean-home .island-aura{position:absolute;z-index:-1;left:50%;top:38%;width:112%;aspect-ratio:2/1;transform:translate(-50%,-50%);border:1px solid color-mix(in srgb,var(--island-accent,#e2c56f) 42%,transparent);border-radius:50%;background:radial-gradient(ellipse,color-mix(in srgb,var(--island-accent,#e2c56f) 16%,transparent),transparent 68%);opacity:.65;transition:.4s}
+body.ocean-home .map-island:hover .island-aura{width:128%;opacity:1;filter:drop-shadow(0 0 15px var(--island-accent,#e2c56f))}
+body.ocean-home .map-island .island-land{position:relative;width:100%!important;height:auto!important;aspect-ratio:1.8/1;margin:0!important;overflow:hidden!important;border:1px solid color-mix(in srgb,var(--island-accent,#e2c56f) 60%,#d8efe7);border-radius:48% 52% 42% 58% / 60% 48% 52% 40%;clip-path:polygon(7% 25%,22% 8%,49% 2%,78% 10%,96% 31%,91% 69%,72% 89%,43% 97%,17% 84%,3% 58%);background:#123c43!important;box-shadow:inset 0 -25px 28px #011d27a8,inset 0 9px 18px #dffff52e,0 18px 26px #001621a8!important;transform:none!important;animation:islandBreathe 5.5s ease-in-out var(--float-delay,0s) infinite!important}
+body.ocean-home .map-island .island-land::after{content:'';display:block!important;position:absolute;z-index:4;inset:auto 5% 2px;height:24%;border-radius:50%;background:linear-gradient(180deg,#efd28b,#82613f 58%,#0a4950 60%);opacity:.76;filter:drop-shadow(0 5px 4px #001c25)}
+body.ocean-home .island-scene{inset:0!important;filter:none}
+body.ocean-home .island-collage{inset:0!important;overflow:hidden;opacity:.92;filter:saturate(.88) contrast(1.04)}
+body.ocean-home .island-collage::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,#062c34b8 88%),radial-gradient(circle at 50% 28%,transparent 20%,#052b3338 82%)}
+body.ocean-home .island-collage img{top:0!important;bottom:auto!important;height:100%!important;width:58%!important;border:0!important;box-shadow:none!important;object-fit:cover;transform:none!important}
+body.ocean-home .island-collage img:nth-child(1){left:0!important}
+body.ocean-home .island-collage img:nth-child(2){left:auto!important;right:0!important}
+body.ocean-home .island-collage img:nth-child(3){left:31%!important;right:auto!important;width:42%!important;clip-path:polygon(14% 0,86% 0,100% 100%,0 100%)}
+body.ocean-home .island-label{position:relative;z-index:6;display:block;width:max-content;max-width:125%;margin:-2px auto 0;padding:7px 14px 6px;border:1px solid #bdece33b;border-radius:4px 4px 18px 18px;background:linear-gradient(180deg,#073846f0,#052733f5);box-shadow:0 8px 18px #001720a8;backdrop-filter:blur(8px)}
+body.ocean-home .map-island strong{margin:0!important;color:#f6eddb;font-size:clamp(13px,1.45vw,18px);line-height:1.05}
+body.ocean-home .map-island small{margin-top:4px;color:#a9d5cf;font-size:7px;letter-spacing:.07em;white-space:nowrap}
+body.ocean-home .island-about{--island-accent:#e7a9b6}
+body.ocean-home .island-movies{--island-accent:#e7c267}
+body.ocean-home .island-books{--island-accent:#b6d58f}
+body.ocean-home .island-write{--island-accent:#dca78d}
+body.ocean-home .island-snoopy{--island-accent:#f1d35d}
+body.ocean-home .island-chorao{--island-accent:#de6e54}
+body.ocean-home .island-office{--island-accent:#b6c3b5}
+body.ocean-home .island-cigana{--island-accent:#c796d4}
+body.ocean-home .map-mermaid{left:50%!important;top:50%!important;width:136px!important;height:64px!important;filter:drop-shadow(0 9px 15px #001923)}
+body.ocean-home .map-mermaid img{width:100%;height:100%;object-fit:contain;opacity:1!important}
+@keyframes islandReflection{50%{opacity:.35;transform:scaleX(1.12)}}
+@media(max-width:800px){
+ body.ocean-home .map-island{width:110px}
+ body.ocean-home .map-island .island-label{padding:5px 9px 4px;max-width:118%}
+ body.ocean-home .map-island strong{font-size:11px}
+ body.ocean-home .map-island small{display:none}
+ body.ocean-home .map-mermaid{width:98px!important;height:46px!important;top:50%!important}
+}
 .swim-wake i{right:auto;top:auto;width:4px;height:4px;animation-delay:0s}.swim-wake i:nth-child(1){left:4px;top:15px}.swim-wake i:nth-child(2){left:12px;top:5px;animation-delay:-.2s}.swim-wake i:nth-child(3){left:20px;top:24px;animation-delay:-.4s}.swim-wake i:nth-child(4){left:28px;top:11px;animation-delay:-.6s}.swim-wake i:nth-child(5){left:36px;top:29px;animation-delay:-.8s}.swim-wake i:nth-child(6){left:44px;top:4px;animation-delay:-1s}.swim-wake i:nth-child(7){left:52px;top:19px;animation-delay:-1.2s}.swim-wake i:nth-child(8){left:60px;top:8px;animation-delay:-1.4s}.swim-wake i:nth-child(9){left:68px;top:27px;animation-delay:-1.6s}.swim-wake i:nth-child(10){left:76px;top:14px;animation-delay:-1.8s}
+
+/* Mundo exploravel: profundidade, camera reativa e destinos com presenca. */
+body.ocean-home .ocean-map{--camera-x:0;--camera-y:0;background:radial-gradient(circle at 50% -8%,#45dbc6 0,#087f91 24%,#06495c 52%,#022635 79%,#011924 100%)!important;perspective:1200px;cursor:crosshair}
+.ocean-canvas{position:absolute;z-index:1;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:.84}
+body.ocean-home .map-depth{z-index:0;background:radial-gradient(ellipse at 50% 12%,#b7fff04a,transparent 31%),linear-gradient(150deg,#0cd4c515,transparent 36%,#001421b8 100%);transform:translate(calc(var(--camera-x)*-22px),calc(var(--camera-y)*-16px)) scale(1.06);transition:transform .45s ease-out}
+body.ocean-home .map-rays{z-index:2;opacity:.48;transform-origin:50% 0;transform:translateX(calc(var(--camera-x)*-34px)) rotate(calc(var(--camera-x)*2deg)) scale(1.12);transition:transform .55s ease-out}
+body.ocean-home .water-caustics{z-index:2;opacity:.18;background-size:165px 130px;transform:translate(calc(var(--camera-x)*18px),calc(var(--camera-y)*11px)) scale(1.08);transition:transform .6s ease-out}
+body.ocean-home .living-ocean{z-index:3;transform:translate(calc(var(--camera-x)*-14px),calc(var(--camera-y)*-8px)) scale(1.03);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+body.ocean-home .map-route{z-index:4;opacity:.28;filter:drop-shadow(0 0 5px #8effed66);transform:translate(calc(var(--camera-x)*8px),calc(var(--camera-y)*5px));transition:transform .5s ease-out}
+body.ocean-home .map-islands{z-index:8;transform:translate(calc(var(--camera-x)*16px),calc(var(--camera-y)*10px));transition:transform .42s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+body.ocean-home .map-title{z-index:18;top:3.2%;padding:12px 22px 14px;border:1px solid #c9fff02b;border-radius:999px;background:#02384487;box-shadow:0 16px 48px #00141e52;backdrop-filter:blur(12px);transform:translateX(calc(var(--camera-x)*-6px));transition:transform .45s}
+body.ocean-home .map-title h1{margin:3px 0 1px;font-size:clamp(27px,3vw,43px);text-shadow:0 8px 25px #001722}
+body.ocean-home .map-title span{font-size:6px;letter-spacing:.3em;color:#f0d982}
+body.ocean-home .map-title p{font-size:9px;color:#bfe3dc}
+body.ocean-home .map-island{width:clamp(145px,13.5vw,205px);overflow:visible!important;transform-style:preserve-3d;transition:filter .4s,opacity .4s!important}
+body.ocean-home .map-island .island-land{aspect-ratio:1.72/1!important;border:1px solid #d2fff36b;border-radius:44% 56% 46% 54% / 54% 48% 52% 46%!important;clip-path:polygon(6% 24%,19% 8%,47% 0,78% 8%,97% 29%,92% 67%,74% 91%,44% 100%,15% 86%,1% 58%)!important;box-shadow:inset 0 -25px 30px #001b29c9,inset 0 11px 19px #dffff53b,0 22px 13px -10px #00131dcf,0 34px 50px #00131db3!important;transform:rotateX(9deg) rotateZ(-1.2deg)!important;transform-origin:50% 70%;transition:transform .55s cubic-bezier(.16,.8,.2,1),box-shadow .45s!important;animation:islandHoverWorld 5.8s ease-in-out var(--float-delay,0s) infinite!important}
+body.ocean-home .map-island:nth-child(even) .island-land{transform:rotateX(9deg) rotateZ(1.2deg)!important}
+body.ocean-home .map-island:hover .island-land,body.ocean-home .map-island:focus-visible .island-land{transform:translateY(-13px) rotateX(1deg) rotateZ(0) scale(1.12)!important;box-shadow:inset 0 -22px 28px #001b29a8,inset 0 10px 24px #e4fff55c,0 28px 18px -12px #00131d,0 42px 72px #00131dc9!important}
+body.ocean-home .island-collage{z-index:2!important;display:block!important;opacity:1!important;filter:saturate(1.08) contrast(1.05)!important}
+body.ocean-home .island-collage::after{background:linear-gradient(180deg,transparent 46%,#052d36a1 89%)!important}
+body.ocean-home .island-collage img{display:block!important;opacity:1!important}
+body.ocean-home .island-scene>i{z-index:4;opacity:.9;filter:drop-shadow(0 3px 4px #001d28)}
+body.ocean-home .island-label{margin:5px auto 0;padding:8px 15px 7px;border-radius:14px;background:linear-gradient(180deg,#073c49e8,#032936f2);box-shadow:0 11px 25px #00131bb8;transition:transform .42s,background .42s}
+body.ocean-home .map-island:hover .island-label{transform:translateY(-8px) scale(1.04);background:linear-gradient(180deg,#0c5360f5,#042d3af5)}
+body.ocean-home .map-island strong{letter-spacing:.01em}.map-island small{opacity:.82}
+body.ocean-home .map-mermaid{z-index:14!important;left:50%!important;top:54%!important;width:112px!important;height:54px!important;transform:translate(calc(-50% + var(--camera-x)*-10px),calc(-50% + var(--camera-y)*-7px));transition:transform .4s ease-out!important}
+body.ocean-home .map-mermaid::after{content:'';position:absolute;z-index:-1;left:11%;right:5%;bottom:-8px;height:12px;border:1px solid #a9fff085;border-radius:50%;filter:blur(1px);animation:mermaidRipple 2.5s ease-out infinite}
+body.ocean-home .ocean-sound{z-index:22;left:22px;bottom:20px;border-color:#c9fff04c;background:#032f3dcf;color:#e7f8f2;box-shadow:0 14px 34px #00151f80}
+body.ocean-home .ocean-sound.playing{border-color:#f2d9799c;background:#114c51e6}.ocean-sound.playing span{color:#f2d979}
+@keyframes islandHoverWorld{0%,100%{translate:0 0}50%{translate:0 -7px}}@keyframes mermaidRipple{0%{transform:scale(.5);opacity:.8}100%{transform:scale(1.65);opacity:0}}
+
+/* A ilha Cigana ganha um percurso proprio, com atmosfera lunar e revelacoes. */
+.world-cigana .world-opening{background:radial-gradient(circle at 50% 16%,#c29acb33,transparent 25%),linear-gradient(145deg,#140e26,#392344 56%,#1c4750)}
+.journey-cigana{background:#170f24}.journey-cigana .journey-panel{background:radial-gradient(circle at 20% 20%,#b68cb322,transparent 28%),#21152d;color:#f3e6d9}.journey-cigana .journey-panel.reverse{background:radial-gradient(circle at 78% 18%,#e8c67220,transparent 25%),#142c35}.journey-cigana figure{border-color:#d4b76c}.journey-cigana figure::after{box-shadow:inset 0 0 0 1px #e3c97f5c,inset 0 0 80px #10091a}.journey-cigana .journey-words>span{color:#d8bd70}.journey-cigana blockquote{color:#f5e9db}.journey-cigana .journey-reveal{border-color:#b997c6;color:#f3e5ed}.journey-cigana .secret-message{background:#d8c6a9;color:#31233a}.journey-cigana .journey-ending{background:linear-gradient(135deg,#27142f,#113b43)}
+.journey-cigana .secret-message small{font-size:0}.journey-cigana .secret-message small::after{content:'UM SUSSURRO DA LUA';font-size:7px;letter-spacing:.2em}
+
+/* Escrever agora e um livro aberto em 3D, com paginas que realmente se movem. */
+.writing-world{overflow:hidden}.writing-layout{position:relative;display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr)!important;gap:0!important;max-width:1280px;margin:90px auto!important;padding:22px!important;border:1px solid #3c211c;background:linear-gradient(135deg,#754638,#3f241f 48%,#2c1817);border-radius:18px 24px 24px 18px;box-shadow:0 40px 80px #35231d4d,0 14px 0 #2b1815,0 19px 26px #22130f4d;perspective:1800px;transform:rotateX(2deg);transform-style:preserve-3d}
+.writing-layout::before{content:'';position:absolute;z-index:8;left:50%;top:17px;bottom:17px;width:24px;transform:translateX(-50%);background:linear-gradient(90deg,#5a3a2a00,#3a211d80 42%,#fff8e436 50%,#321b1880 58%,transparent);filter:blur(1px);pointer-events:none}
+.writing-layout::after{content:'MUNDO DA BÊ · PALAVRAS GUARDADAS';position:absolute;left:50%;bottom:-48px;transform:translateX(-50%);color:#70594b;font:700 7px Arial;letter-spacing:.3em;white-space:nowrap}
+.writing-editor,.writing-notes{position:relative;min-height:650px;border:0!important;border-radius:5px 18px 18px 5px!important;background-color:#f6eedb!important;box-shadow:inset 0 0 32px #8c725827,0 4px 3px #2f1a1730!important;transform-style:preserve-3d;backface-visibility:hidden}
+.writing-editor{border-radius:18px 5px 5px 18px!important;transform-origin:right center;background:repeating-linear-gradient(#f8f0df 0 42px,#ded3c1 43px)!important}.writing-notes{padding:46px 42px!important;transform-origin:left center;background:radial-gradient(circle at 85% 9%,#d7bb7552 0 2px,transparent 3px),repeating-linear-gradient(#f7efdd 0 35px,#ded2be 36px)!important;color:#294744!important}
+.writing-editor::after,.writing-notes::after{content:'';position:absolute;z-index:-1;inset:5px -7px -7px 4px;border-radius:inherit;background:repeating-linear-gradient(0deg,#eee4cf 0 2px,#c9baa2 3px);box-shadow:3px 5px 10px #27171342}
+.writing-notes .section-heading h2,.writing-notes .writing-note h3{color:#274b47!important}.writing-notes .section-heading p,.writing-notes .writing-note p{color:#766c5d!important}.writing-note{border-color:#b9a98f!important;background:#fffaf059!important}.writing-empty{color:#8b795f!important}
+.writing-layout.turn-forward .writing-notes{animation:bookTurnForward .82s cubic-bezier(.34,.06,.2,1)}.writing-layout.turn-back .writing-editor{animation:bookTurnBack .82s cubic-bezier(.34,.06,.2,1)}
+@keyframes bookTurnForward{0%{transform:rotateY(0);filter:brightness(1)}48%{transform:rotateY(-86deg) translateX(-4px);filter:brightness(.74)}52%{transform:rotateY(-88deg) translateX(-4px);filter:brightness(.78)}100%{transform:rotateY(0);filter:brightness(1)}}@keyframes bookTurnBack{0%{transform:rotateY(0)}50%{transform:rotateY(84deg) translateX(4px);filter:brightness(.75)}100%{transform:rotateY(0)}}
+@media(max-width:800px){body.ocean-home .map-title{top:1.4%;padding:8px 15px 9px}body.ocean-home .map-title h1{font-size:25px}body.ocean-home .map-title span{display:none}body.ocean-home .map-island{width:118px}body.ocean-home .map-island .island-land{transform:rotateX(7deg) scale(.9)!important}body.ocean-home .map-island:hover .island-land{transform:translateY(-7px) scale(.96)!important}body.ocean-home .map-mermaid{width:82px!important;height:42px!important;top:52%!important}.writing-layout{display:block!important;margin:55px 13px 75px!important;padding:12px!important;transform:none}.writing-editor,.writing-notes{min-height:540px;border-radius:12px!important}.writing-notes{margin-top:10px;padding:35px 24px!important}.writing-layout::before{display:none}}
+
+body.ocean-home .island-about .island-land{background:radial-gradient(circle at 70% 28%,#f6d7a3 0 3px,transparent 4px),radial-gradient(circle at 22% 22%,#f4a8b926,transparent 26%),linear-gradient(145deg,#175d66,#07333f)!important}
+body.ocean-home .island-about .island-collage::before{content:'♡';position:absolute;z-index:3;inset:0;display:grid;place-items:center;color:#f2bac6;font:50px Georgia;text-shadow:0 0 22px #ffb9ce}
+@media(max-width:800px){
+ body.ocean-home .ocean-map{touch-action:manipulation;cursor:default}
+ body.ocean-home .map-islands{transform:none!important}
+ body.ocean-home .map-island{width:min(31vw,122px)!important;min-height:112px}
+ body.ocean-home .island-about,body.ocean-home .island-snoopy,body.ocean-home .island-cigana,body.ocean-home .island-write{left:20%!important}
+ body.ocean-home .island-movies,body.ocean-home .island-books,body.ocean-home .island-chorao,body.ocean-home .island-office{left:80%!important}
+ body.ocean-home .island-about,body.ocean-home .island-movies{top:18%!important}
+ body.ocean-home .island-snoopy,body.ocean-home .island-books{top:39%!important}
+ body.ocean-home .island-cigana,body.ocean-home .island-chorao{top:61%!important}
+ body.ocean-home .island-write,body.ocean-home .island-office{top:82%!important}
+ body.ocean-home .map-island .island-land{aspect-ratio:1.65/1!important}
+ body.ocean-home .map-island .island-label{max-width:120%;padding:5px 8px 5px}
+ body.ocean-home .map-island strong{font-size:clamp(10px,3vw,13px)}
+ body.ocean-home .map-mermaid{left:50%!important;top:50%!important;width:76px!important;height:38px!important}
+ body.ocean-home .ocean-sound{left:12px;bottom:10px;min-height:38px;padding:9px 12px;font-size:8px}
+ body.ocean-home .map-title{max-width:78vw}
+}
+@media(max-width:390px){body.ocean-home .map-island{width:108px!important}body.ocean-home .map-island strong{font-size:10px}body.ocean-home .island-about,body.ocean-home .island-snoopy,body.ocean-home .island-cigana,body.ocean-home .island-write{left:18%!important}body.ocean-home .island-movies,body.ocean-home .island-books,body.ocean-home .island-chorao,body.ocean-home .island-office{left:82%!important}}

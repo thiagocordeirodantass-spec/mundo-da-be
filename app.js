@@ -19,6 +19,10 @@ const demoMovies = [
   {id:'demo-sintel',title:'Sintel',type:'Filme',genre:'Fantasia, Animação',year:'2010',description:'Uma amizade inesperada. Uma jornada inesquecível. Acompanhe uma jovem em busca do pequeno dragão que mudou sua vida.',cover:'https://media.w3.org/2010/05/sintel/poster.png',backdrop:'https://media.w3.org/2010/05/sintel/poster.png',url:'https://media.w3.org/2010/05/sintel/trailer.mp4',demo:true,createdAt:2},
   {id:'demo-bunny',title:'Big Buck Bunny',type:'Filme',genre:'Animação, Comédia',year:'2008',description:'Em um dia de sol na floresta, um coelho de coração enorme descobre que até a paciência tem limites. Uma animação do Blender Institute.',cover:'https://media.w3.org/2010/05/bunny/poster.png',backdrop:'https://media.w3.org/2010/05/bunny/poster.png',url:'https://media.w3.org/2010/05/bunny/trailer.mp4',demo:true,createdAt:1}
 ];
+const curatedMermaidMovies = [
+  {id:'be-aquamarine',title:'Aquamarine',type:'Filme',genre:'Sereias, Romance, Comédia',year:'2006',description:'Duas amigas descobrem uma sereia em uma piscina e vivem um verão sobre amizade, coragem e o desejo de encontrar o amor verdadeiro.',cover:'./assets/aquamarine-2006.jpg',backdrop:'./assets/aquamarine-2006.jpg',createdAt:4},
+  {id:'be-as-sereias',title:'As Sereias',type:'Filme',genre:'Sereias, Fantasia, Aventura',year:'2003',description:'Um encontro com o mundo das sereias transforma uma aventura no mar em uma história de liberdade, descoberta e magia.',cover:'./assets/as-sereias-2003.jpg',backdrop:'./assets/as-sereias-2003.jpg',createdAt:3}
+];
 let serverMode = false, authRequired = false, db, user, movies = [], profiles = [], profile, state = {};
 let page = 'home', genre = '', sort = 'recent', adminTab = 'catalog', tmdbConfigured = false;
 let editing = null, sourceMode = 'file', uploading = false, detailsId, activeMovie, mediaURLs = [];
@@ -78,6 +82,10 @@ async function openLocal() {
   if (!readJSON('cineplay:initialized', false)) {
     if (!movies.length) for (const movie of demoMovies) await localOperation('readwrite', store => store.put(movie));
     localStorage.setItem('cineplay:initialized', 'true');
+  }
+  if (!readJSON('cineplay:mermaid-collection:v1', false)) {
+    for (const movie of curatedMermaidMovies) if (!movies.some(item => item.id === movie.id)) await localOperation('readwrite', store => store.put(movie));
+    localStorage.setItem('cineplay:mermaid-collection:v1', 'true');
   }
   user = {id:'local',name:'Você',role:'admin'};
 }
@@ -171,7 +179,7 @@ function showDailyLoveMessage(){
   $('#loveTitle').textContent=message.title;$('#loveMessage').textContent=message.text;localStorage.setItem(storageKey,dateKey);
   setTimeout(()=>{if(!$('#loveDialog').open)$('#loveDialog').showModal()},350);
 }
-const findMovie = id => movies.find(movie => movie.id === id);
+const findMovie = id => movies.find(movie => movie.id === id) || curatedMermaidMovies.find(movie => movie.id === id);
 function movieGenres(movie) { return (movie.genre || '').split(/[,·/]/).map(item => item.trim()).filter(Boolean); }
 function movieMeta(movie) {
   return '<span>' + esc(movie.year || 'Sua coleção') + '</span><span>' + esc(movie.type) + '</span>' + (movie.episode || movie.episodeNumber ? '<span>' + esc(movie.episode || ('T' + (movie.season || 1) + ' · E' + movie.episodeNumber)) + '</span>' : '') + (movie.demo ? '<span class="tag">TRAILER DEMO</span>' : '');
@@ -250,7 +258,10 @@ function openFavoriteBook(id){
 function renderWorld(){
   return '<div id="beWorldRoot"></div>';
 }
-function mermaidMovies(){ return movies.filter(movie => /sereia|sereias|aquamarine|mermaid/i.test([movie.title,movie.genre,movie.description].join(' '))); }
+function mermaidMovies(){
+  const collection=[...curatedMermaidMovies,...movies.filter(movie => /sereia|sereias|aquamarine|mermaid/i.test([movie.title,movie.genre,movie.description].join(' ')))];
+  const unique=new Map();collection.forEach(movie=>{const key=String(movie.title||movie.id).trim().toLocaleLowerCase('pt-BR');if(!unique.has(key))unique.set(key,movie)});return [...unique.values()];
+}
 function renderMermaidFilms(){
   const list=mermaidMovies();
   const featured=list[0],featureArt=featured?(featured.backdrop||featured.cover):'';
@@ -264,10 +275,10 @@ function renderWriting(){
   return '<div class="writing-world"><section class="writing-hero"><div><span class="eyebrow">O CADERNO PARTICULAR DA BÊ</span><h1>Há palavras que<br>também são casa.</h1><p>Cartas, pensamentos, sonhos e tudo aquilo que merece continuar existindo depois de ser sentido.</p></div><div class="writing-still"><i>Querida Bê,</i><b>escreva do seu jeito.</b><span>♡</span></div></section><nav class="writing-prompts"><span>COMECE POR AQUI</span><button data-writing-prompt="Hoje eu quero lembrar que…">Uma lembrança</button><button data-writing-prompt="Uma coisa bonita que aconteceu hoje foi…">O melhor do dia</button><button data-writing-prompt="Querida eu do futuro,">Carta para o futuro</button></nav><div class="writing-layout"><form id="writingForm" class="writing-editor"><div class="paper-heading"><span>FOLHA <b id="writingDate"></b></span><em>rascunho salvo automaticamente</em></div><label>Título<input name="title" maxlength="120" placeholder="Dê um nome a este pensamento…"></label><label>Suas palavras<textarea name="content" required maxlength="30000" placeholder="Escreva sem pressa. Este espaço é seu."></textarea></label><div><span id="writingCount">0 palavras</span><button class="button primary">Guardar no meu mundo'+icon('heart')+'</button></div></form><aside class="writing-notes"><div class="section-heading"><div><span>ARQUIVO PESSOAL</span><h2>Palavras guardadas</h2><p>'+notes.length+' '+(notes.length===1?'texto':'textos')+'</p></div></div><div id="writingList">'+(notes.length?notes.map(note=>'<article class="writing-note"><span>'+esc(new Date(note.createdAt).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'}))+'</span><h3>'+esc(note.title||'Sem título')+'</h3><p>'+esc(note.content.slice(0,180))+(note.content.length>180?'…':'')+'</p><div><button data-open-writing="'+esc(note.id)+'">Ler</button><button data-delete-writing="'+esc(note.id)+'" aria-label="Excluir">'+icon('trash')+'</button></div></article>').join(''):'<div class="writing-empty">♡<br><span>As primeiras palavras ainda vão chegar.</span></div>')+'</div></aside></div></div>';
 }
 function bindWriting(){
-  const form=$('#writingForm');if(!form)return;const area=form.elements.content,count=$('#writingCount'),draftKey=writingStorageKey()+':draft',draft=readJSON(draftKey,{});form.elements.title.value=draft.title||'';area.value=draft.content||'';if($('#writingDate'))$('#writingDate').textContent=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long'});const saveDraft=()=>localStorage.setItem(draftKey,JSON.stringify({title:form.elements.title.value,content:area.value}));area.oninput=()=>{count.textContent=(area.value.trim()?area.value.trim().split(/\s+/).length:0)+' palavras';saveDraft()};form.elements.title.oninput=saveDraft;area.dispatchEvent(new Event('input'));$$('[data-writing-prompt]').forEach(button=>button.onclick=()=>{area.value=(area.value?area.value+'\n\n':'')+button.dataset.writingPrompt;area.dispatchEvent(new Event('input'));area.focus()});
+  const form=$('#writingForm');if(!form)return;const area=form.elements.content,count=$('#writingCount'),book=$('.writing-layout'),draftKey=writingStorageKey()+':draft',draft=readJSON(draftKey,{});form.elements.title.value=draft.title||'';area.value=draft.content||'';if($('#writingDate'))$('#writingDate').textContent=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long'});const saveDraft=()=>localStorage.setItem(draftKey,JSON.stringify({title:form.elements.title.value,content:area.value}));const turnPage=(direction,action)=>{if(!book){action();return;}book.classList.remove('turn-forward','turn-back');void book.offsetWidth;book.classList.add(direction==='back'?'turn-back':'turn-forward');setTimeout(action,360);setTimeout(()=>book.classList.remove('turn-forward','turn-back'),850)};area.oninput=()=>{count.textContent=(area.value.trim()?area.value.trim().split(/\s+/).length:0)+' palavras';saveDraft()};form.elements.title.oninput=saveDraft;area.dispatchEvent(new Event('input'));$$('[data-writing-prompt]').forEach(button=>button.onclick=()=>turnPage('forward',()=>{area.value=(area.value?area.value+'\n\n':'')+button.dataset.writingPrompt;area.dispatchEvent(new Event('input'));area.focus()}));
   form.onsubmit=event=>{event.preventDefault();const data=new FormData(form),content=String(data.get('content')||'').trim();if(!content)return;const notes=getWritings();notes.unshift({id:uid(),title:String(data.get('title')||'').trim(),content,createdAt:new Date().toISOString()});localStorage.setItem(writingStorageKey(),JSON.stringify(notes));localStorage.removeItem(draftKey);toast('Suas palavras foram guardadas.');render();};
   $$('[data-delete-writing]').forEach(button=>button.onclick=()=>{localStorage.setItem(writingStorageKey(),JSON.stringify(getWritings().filter(note=>note.id!==button.dataset.deleteWriting)));render();});
-  $$('[data-open-writing]').forEach(button=>button.onclick=()=>{const note=getWritings().find(item=>item.id===button.dataset.openWriting);if(!note)return;form.elements.title.value=note.title;area.value=note.content;area.dispatchEvent(new Event('input'));area.focus();window.scrollTo({top:form.getBoundingClientRect().top+scrollY-100,behavior:'smooth'});});
+  $$('[data-open-writing]').forEach(button=>button.onclick=()=>{const note=getWritings().find(item=>item.id===button.dataset.openWriting);if(!note)return;turnPage('back',()=>{form.elements.title.value=note.title;area.value=note.content;area.dispatchEvent(new Event('input'));area.focus();window.scrollTo({top:form.getBoundingClientRect().top+scrollY-100,behavior:'smooth'})})});
 }
 const BOOKS = [
   {id:'dom-casmurro',title:'Dom Casmurro',author:'Machado de Assis',year:'1899',tone:'lagoon'},
