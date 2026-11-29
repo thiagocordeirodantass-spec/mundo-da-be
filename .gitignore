@@ -1,0 +1,6 @@
+.cineplay/
+.tools/
+node_modules/
+.env
+*.log
+coverage/

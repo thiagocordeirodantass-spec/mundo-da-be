@@ -1,0 +1,26 @@
+{
+  "name": "cineplay-private",
+  "version": "2.5.0",
+  "private": true,
+  "description": "Cinema particular com catálogo, upload, perfis e salas sincronizadas.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "build:world": "esbuild ./world.jsx --bundle --minify --format=iife --outfile=world.bundle.js",
+    "build:reader": "esbuild ./pdf-reader.js --bundle --minify --format=iife --outfile=pdf-reader.bundle.js && node -e \"require('node:fs').copyFileSync('node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs', 'pdf.worker.min.mjs')\"",
+    "build": "npm run build:world && npm run build:reader",
+    "test": "node --test server.test.mjs metadata.test.mjs recent-catalog.test.mjs variants.test.mjs",
+    "check": "node --check app.js && node --check server.mjs && npm run build"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

@@ -1,0 +1,23 @@
+services:
+  cineplay:
+    build: .
+    restart: unless-stopped
+    environment:
+      CINEPLAY_HTTPS_PROXY: '1'
+      CINEPLAY_UPLOAD_LIMIT_BYTES: '107374182400'
+    volumes:
+      - media:/data
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ['80:80','443:443']
+    environment:
+      DOMAIN: ${DOMAIN:?Configure DOMAIN no ambiente}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+volumes:
+  media:
+  caddy_data:
+  caddy_config:

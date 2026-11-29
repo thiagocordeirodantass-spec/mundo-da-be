@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="description" content="Mundo da Bê. Filmes de sereia, leitura, escrita e tudo que faz parte do universo dela.">
+  <title>Mundo da Bê</title>
+  <link rel="stylesheet" href="./styles.css?v=20261129-reader11">
+  <link rel="stylesheet" href="./themes.css?v=20261129-reader11">
+  <link rel="stylesheet" href="./exhibit.css?v=20261129-reader11">
+  <link rel="stylesheet" href="./gallery.css?v=20261129-reader11">
+  <link rel="stylesheet" href="./reader.css?v=20261129-reader11">
+  <link rel="stylesheet" href="./editorial.css?v=20261129-editorial8">
+  <script src="./world.bundle.js?v=20261129-world15" defer></script>
+  <script src="./pdf-reader.bundle.js?v=20261129-reader13" defer></script>
+  <script src="./app.js?v=20261129-home18" defer></script>
+</head>
+<body>
+<svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4m-4 8h4M17 8h4m-4 8h4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H11v18H6.5A2.5 2.5 0 0 0 4 22.5z"/><path d="M20 4.5A2.5 2.5 0 0 0 17.5 2H13v18h4.5a2.5 2.5 0 0 1 2.5 2.5z"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="m8 2 4 4 4-4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M17 5a3 3 0 0 1 0 6m4 10v-3a6 6 0 0 0-4-5"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="m9 3 1-1h4l1 1 1 3 3 1 2 3-2 3v3l-3 2-1 3h-5l-1-3-3-2v-3l-2-3 2-3 3-1z"/><circle cx="12" cy="11.5" r="3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 16V3m-5 5 5-5 5 5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3M14 17l-3 3a5 5 0 0 1-7-7l3-3M8 16l8-8"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m15 4 5 5M4 20l4-1L21 6a2 2 0 0 0-4-4L4 15z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M5 6l1 15h12l1-15M9 6V3h6v3M10 10v7m4-7v7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 3H3v18h6m5-14 5 5-5 5M8 12h13"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 9 4c0 7-3 11-9 14C6 18 3 14 3 7z"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8"/></symbol>
+</defs></svg>
+<div id="boot" class="boot"><span class="brand"><img class="brand-logo" src="./assets/filmes-da-be-logo.png" alt="">Mundo da <span>Bê</span></span><span class="loader"></span><p>Abrindo o mundo dela…</p></div>
+<section id="auth" class="auth-screen" hidden></section>
+<div id="app" class="app" hidden>
+  <aside class="sidebar">
+    <a class="brand" href="#home" aria-label="Mundo da Bê, início"><img class="brand-logo" src="./assets/filmes-da-be-logo.png" alt="">Mundo da <span>Bê</span></a>
+    <p class="nav-caption">O MUNDO DELA</p><nav id="nav" class="nav" aria-label="Navegação principal"></nav>
+    <div class="sidebar-bottom"><div class="cinema-note"><span class="note-icon">✦</span><strong>Mar, palavras<br>e um pouco de magia.</strong><p>Este mundo pertence a ela.</p></div><button class="sidebar-profile" id="profileButton"><span class="avatar" id="sidebarAvatar">M</span><span><strong id="profileName">Meu perfil</strong><small>Trocar perfil</small></span><svg class="icon"><use href="#i-chevron"/></svg></button></div>
+  </aside>
+  <div class="main-shell">
+    <header class="topbar"><a class="brand mobile-logo" href="#home"><img class="brand-logo" src="./assets/filmes-da-be-logo.png" alt="Mundo da Bê"></a><div class="breadcrumb"><span>Mundo da Bê</span><span>/</span><strong id="pageLabel">Mundo da Bê</strong></div><label class="search-box"><svg class="icon"><use href="#i-search"/></svg><input id="search" type="search" placeholder="Pesquisar" aria-label="Pesquisar"></label><div class="top-actions"><span class="connection-label" id="modeLabel">Mundo particular</span><button class="icon-button" id="topAdd" title="Adicionar" aria-label="Adicionar"><svg class="icon"><use href="#i-plus"/></svg></button><button class="avatar" id="topProfile" title="Trocar perfil">M</button></div></header>
+    <main id="main" tabindex="-1"></main>
+    <footer class="footer"><span class="footer-brand">Mundo da Bê</span><p>Feito com amor, para ela.</p><span id="footerMode"></span></footer>
+  </div><nav id="mobileNav" class="mobile-nav" aria-label="Navegação móvel"></nav>
+</div>
+<dialog id="editor" class="dialog editor-dialog" aria-labelledby="editorTitle">
+  <div class="dialog-heading"><div><span class="eyebrow">SUA BIBLIOTECA</span><h2 id="editorTitle">Adicionar título</h2></div><button type="button" class="icon-button" data-close="editor" aria-label="Fechar"><svg class="icon"><use href="#i-close"/></svg></button></div>
+  <form id="movieForm" class="dialog-body">
+    <section id="tmdbImport" class="import-box" hidden><label for="tmdbQuery">Identificar filme ou série</label><div class="input-action"><input id="tmdbQuery" placeholder="Nome do título (opcional: buscamos pelo arquivo)"><button type="button" id="tmdbSearch" class="button secondary">Identificar</button></div><div id="tmdbResults" class="tmdb-results"></div></section>
+    <div class="source-tabs" role="group" aria-label="Fonte do vídeo"><button type="button" class="source-tab selected" data-source="file"><svg class="icon"><use href="#i-upload"/></svg>Enviar arquivo</button><button type="button" class="source-tab" data-source="url"><svg class="icon"><use href="#i-link"/></svg>Link autorizado</button></div>
+    <div id="fileSource"><label class="file-drop"><svg class="icon"><use href="#i-upload"/></svg><strong>Escolha seu arquivo de vídeo</strong><span>MP4, WebM ou MKV · compatibilidade depende do codec</span><input name="file" type="file" accept="video/*,.mkv,.m4v"><small id="fileName">Nenhum arquivo selecionado</small></label><p class="hint" id="existingFile"></p></div>
+    <label id="urlSource" hidden>Link direto do vídeo<input name="url" type="url" placeholder="https://seu-servidor.com/filme.mp4"><small class="hint">Use um link direto de mídia. Páginas do YouTube ou de outros sites não são arquivos de vídeo.</small></label>
+    <section id="identifiedPreview" class="identified-preview" hidden></section>
+    <p id="identifyStatus" class="hint" aria-live="polite"></p>
+    <details id="manualFields" class="manual-fields"><summary>Ajustar informações do título <span>opcional</span></summary>
+    <div class="form-grid">
+      <label>Título <span class="required">*</span><input name="title" maxlength="160" placeholder="O nome da próxima história"></label>
+      <label>Tipo<select name="type"><option value="Filme">Filme</option><option value="Série">Série</option></select></label>
+      <label>Gênero<input name="genre" maxlength="120" placeholder="Ex.: Aventura, Drama"></label>
+      <label>Ano<input name="year" type="number" min="1888" max="2200" placeholder="2026"></label>
+      <label>Temporada<input name="season" type="number" min="1" placeholder="Opcional"></label>
+      <label>Episódio<input name="episodeNumber" type="number" min="1" placeholder="Opcional"></label>
+      <label class="full">Sinopse<textarea name="description" rows="3" maxlength="6000" placeholder="O que torna esta história especial?"></textarea></label>
+      <label>URL da capa<input name="cover" type="url" placeholder="https://…"></label><label>URL da imagem de destaque<input name="backdrop" type="url" placeholder="https://…"></label>
+    </div>
+    </details>
+    <div class="form-grid extras"><label>Legenda WebVTT<input name="subtitle" type="file" accept=".vtt,text/vtt"></label><label>Trailer (link direto)<input name="trailer" type="url" placeholder="https://…"></label></div>
+    <p id="editorError" class="form-error" role="alert"></p><progress id="uploadProgress" max="100" value="0" hidden></progress><div class="form-actions"><small id="uploadStatus" class="hint"></small><button type="button" class="button secondary" data-close="editor">Cancelar</button><button class="button primary" id="saveMovie">Salvar no catálogo<svg class="icon"><use href="#i-arrow"/></svg></button></div>
+  </form>
+</dialog>
+<dialog id="details" class="dialog detail-dialog" aria-labelledby="detailTitle"><button class="icon-button floating-close" data-close="details" aria-label="Fechar"><svg class="icon"><use href="#i-close"/></svg></button><div id="detailArt" class="detail-art"></div><div class="dialog-body"><div class="eyebrow" id="detailType"></div><h2 id="detailTitle"></h2><p id="detailMeta" class="metadata"></p><p id="detailDescription" class="description"></p><p id="detailCredit" class="source-credit"></p><div id="detailActions" class="button-row"></div><div id="episodeList"></div></div></dialog>
+<dialog id="player" class="dialog player-dialog" aria-labelledby="playing"><div class="player-header"><div><span class="live-dot"></span><strong id="playing"></strong></div><button class="icon-button" data-close="player" aria-label="Fechar player"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="video-stage"><video id="video" controls playsinline preload="metadata"></video></div><div class="player-bottom"><div><p id="playerMeta" class="metadata"></p><p id="playerError" class="form-error" role="alert"></p><div id="conversionState" class="conversion-state" hidden><span class="loader"></span><div><strong id="conversionLabel">Preparando vídeo para este navegador…</strong><progress id="conversionProgress" max="100" value="0"></progress><small>O arquivo original será preservado.</small></div></div></div><div class="button-row"><label class="quality-control">Qualidade<select id="qualitySelect" aria-label="Qualidade do vídeo"><option value="original">Original</option></select></label><label class="quality-control" id="audioControl" hidden>Áudio<select id="audioSelect" aria-label="Faixa de áudio"></select></label><button id="playerFavorite" class="button secondary"></button><button id="createRoom" class="button primary"><svg class="icon"><use href="#i-users"/></svg>Assistir juntos</button></div></div><section id="watchRoom" class="watch-room" hidden><div class="room-title"><div><span class="eyebrow">SALA DE CINEMA</span><h3>Juntos, mesmo de longe.</h3></div><div class="button-row"><button id="copyRoom" class="button secondary small">Copiar convite</button><span id="roomCode" class="room-code"></span><button id="leaveRoom" class="icon-button" aria-label="Sair da sala"><svg class="icon"><use href="#i-close"/></svg></button></div></div><p class="hint" id="roomStatus"></p><div id="chatLog" class="chat-log" aria-live="polite"></div><form id="chatForm" class="chat-form"><input name="message" required maxlength="1000" placeholder="Comente a cena, compartilhe o momento…" aria-label="Mensagem do chat"><button class="button primary">Enviar<svg class="icon"><use href="#i-arrow"/></svg></button></form></section></dialog>
+<dialog id="profileDialog" class="dialog small-dialog" aria-labelledby="profilesTitle"><div class="dialog-heading"><div><span class="eyebrow">DO SEU JEITO</span><h2 id="profilesTitle">Quem vai assistir?</h2></div><button class="icon-button" data-close="profileDialog" aria-label="Fechar"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="dialog-body"><div id="profileList" class="profile-list"></div><form id="profileForm" class="input-action"><input name="name" required maxlength="40" placeholder="Nome do novo perfil" aria-label="Nome do novo perfil"><button class="button primary" aria-label="Criar perfil"><svg class="icon"><use href="#i-plus"/></svg></button></form><button id="logout" class="button text-button"><svg class="icon"><use href="#i-logout"/></svg>Sair da conta</button></div></dialog>
+<dialog id="loveDialog" class="dialog love-dialog" aria-labelledby="loveTitle"><button class="icon-button floating-close" data-close="loveDialog" aria-label="Fechar"><svg class="icon"><use href="#i-close"/></svg></button><div class="love-shell"><span class="love-symbol">♡</span><span class="eyebrow">A MENSAGEM DE HOJE · SÓ PARA VOCÊ</span><h2 id="loveTitle">Loira, eu amo você.</h2><p id="loveMessage">Você é a luz mais bonita dos meus dias.</p><small class="daily-message-note">Uma nova mensagem espera por você amanhã.</small><button class="button primary" data-close="loveDialog">Guardar no coração ♡</button></div></dialog>
+<dialog id="bookReader" class="dialog book-reader" aria-labelledby="bookReaderTitle"><header class="book-reader-header"><div><span class="eyebrow">LEITOR DA BIBLIOTECA ENCANTADA</span><h2 id="bookReaderTitle">Livro</h2><p id="bookReaderMeta"></p></div><div class="reader-tools"><button id="bookFontDown" class="icon-button" aria-label="Diminuir letra">A−</button><button id="bookFontUp" class="icon-button" aria-label="Aumentar letra">A+</button><button class="icon-button" data-close="bookReader" aria-label="Fechar livro"><svg class="icon"><use href="#i-close"/></svg></button></div></header><div class="highlight-toolbar"><span>Selecione um trecho e marque:</span><button data-highlight="yellow" aria-label="Marca-texto amarelo"></button><button data-highlight="rose" aria-label="Marca-texto rosa"></button><button data-highlight="aqua" aria-label="Marca-texto verde"></button><button id="clearHighlights">Limpar página</button></div><div id="bookReaderText" class="book-reader-text" tabindex="0"></div><footer class="book-reader-footer"><button id="bookPrev" class="button secondary small">← Página anterior</button><span id="bookPageStatus">Página 1</span><button id="bookNext" class="button primary small">Próxima página →</button></footer></dialog>
+<dialog id="confirmDialog" class="dialog small-dialog" aria-labelledby="confirmTitle"><div class="dialog-heading"><h2 id="confirmTitle">Excluir título?</h2></div><div class="dialog-body"><p id="confirmMessage" class="description"></p><div class="button-row align-right"><button class="button secondary" data-close="confirmDialog">Cancelar</button><button id="confirmAction" class="button primary">Excluir</button></div></div></dialog>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+</body>
+</html>
