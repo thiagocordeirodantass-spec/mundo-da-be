@@ -336,6 +336,10 @@ body.ocean-home .ocean-sound.playing{border-color:#f2d9799c;background:#114c51e6
 
 body.ocean-home .island-about .island-land{background:radial-gradient(circle at 70% 28%,#f6d7a3 0 3px,transparent 4px),radial-gradient(circle at 22% 22%,#f4a8b926,transparent 26%),linear-gradient(145deg,#175d66,#07333f)!important}
 body.ocean-home .island-about .island-collage::before{content:'♡';position:absolute;z-index:3;inset:0;display:grid;place-items:center;color:#f2bac6;font:50px Georgia;text-shadow:0 0 22px #ffb9ce}
+body.ocean-home .island-write .island-land{background:radial-gradient(circle at 28% 22%,#f1d79524,transparent 24%),linear-gradient(145deg,#6b443c,#193e48)!important}
+body.ocean-home .island-write .island-collage::before{content:'✎';position:absolute;z-index:2;inset:0;display:grid;place-items:center;color:#f3dfb5;font:52px Georgia;text-shadow:0 8px 20px #100}
+body.ocean-home .island-cigana .island-land{background:radial-gradient(circle at 64% 28%,#f4dc8f 0 4px,transparent 5px),radial-gradient(circle at 24% 30%,#d9b9ea 0 2px,transparent 3px),radial-gradient(circle at 42% 16%,#fff1b0 0 1px,transparent 2px),linear-gradient(145deg,#5b356a,#102f48)!important}
+body.ocean-home .island-cigana .island-collage::before{content:'☾';position:absolute;z-index:2;inset:0;display:grid;place-items:center;color:#f3dd92;font:54px Georgia;text-shadow:0 0 24px #efd67a}
 @media(max-width:800px){
  body.ocean-home .ocean-map{touch-action:manipulation;cursor:default}
  body.ocean-home .map-islands{transform:none!important}
