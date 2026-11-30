@@ -29,10 +29,10 @@ let editing = null, sourceMode = 'file', uploading = false, detailsId, activeMov
 let room = null, roomEvents = null, localRoomChannel = null, applyingUntil = 0, pendingRoomState = null;
 let progressSavedAt = 0, progressTimer, syncTimer, tmdbResults = [];
 let sourceProvider = 'recent', sourceQuery = '', sourcePage = 1, sourceItems = [], sourceRequest = 0, importingSources = false;
-const pages = [['home','Mundo da Bê','heart'],['about','Isso é sobre você','heart'],['movies','Filmes','film'],['books','Leitura','book'],['write','Escrever','edit'],['admin','Ajustes','settings']];
+const pages = [['home','Mundo da Bê','heart'],['about','Isso é sobre você','heart'],['movies','Filmes','film'],['posters','Pôsteres','film'],['books','Leitura','book'],['write','Escrever','edit'],['admin','Ajustes','settings']];
 const isAdmin = () => !serverMode || user?.role === 'admin';
 const isLoira = () => [profile?.name,user?.name,user?.username].some(value=>value?.trim().toLocaleLowerCase('pt-BR') === 'loira');
-const canSeeAdmin = () => isAdmin() && !isLoira();
+const canSeeAdmin = () => serverMode && user?.role === 'admin' && !isLoira();
 
 async function api(path, options = {}) {
   const response = await fetch('/api' + path, {
@@ -150,7 +150,7 @@ function showApp() {
   $('#footerMode').textContent = serverMode ? 'Um mundo feito para a Bê.' : 'Modo local · palavras e memórias neste navegador';
   $('#logout').hidden = !serverMode || !authRequired; $('#topAdd').hidden = !canSeeAdmin();
   $('#nav').innerHTML = pages.filter(([id]) => id !== 'admin' || canSeeAdmin()).map(([id,label,glyph]) => '<a href="#' + id + '" data-page="' + id + '"' + (id === 'admin' ? ' class="admin-link"' : '') + '>' + icon(glyph) + '<span>' + label + '</span></a>').join('');
-  const mobile = [['home','Mundo','heart'],['about','Você','heart'],['movies','Filmes','film'],['books','Leitura','book'],['write','Escrever','edit'],...(canSeeAdmin() ? [['admin','Ajustes','settings']] : [])];
+  const mobile = [['home','Mundo','heart'],['about','Você','heart'],['movies','Filmes','film'],['posters','Pôsteres','film'],['books','Leitura','book'],['write','Escrever','edit'],...(canSeeAdmin() ? [['admin','Ajustes','settings']] : [])];
   $('#mobileNav').innerHTML = mobile.map(([id,label,glyph]) => '<a href="#' + id + '" data-page="' + id + '">' + icon(glyph) + label + '</a>').join('');
   showDailyLoveMessage();
 }
@@ -231,11 +231,11 @@ function renderCatalog() {
   return '<div class="page-heading"><div><span class="eyebrow">SEU UNIVERSO DE HISTÓRIAS</span><h1>' + esc(title) + '</h1><p>' + esc(subtitle) + '</p></div>' + (isAdmin() ? '<button class="button secondary" data-add>' + icon('plus') + 'Adicionar título</button>' : '') + '</div><div class="filters"><button class="chip ' + (!genre ? 'active' : '') + '" data-genre="">Todos</button>' + genres.map(item => '<button class="chip ' + (genre === item ? 'active' : '') + '" data-genre="' + esc(item) + '">' + esc(item) + '</button>').join('') + '<select class="sort-filter" id="sortFilter" aria-label="Ordenar catálogo"><option value="recent">Mais recentes</option><option value="alpha">De A a Z</option><option value="year">Ano de lançamento</option></select></div><div class="movie-grid">' + (list.length ? list.map(movie => movieCard(movie,page === 'history')).join('') : empty(page === 'list' ? 'Sua lista está esperando por você.' : 'Ainda sem títulos por aqui.',page === 'list' ? 'Toque no coração de um título para guardar para depois.' : 'Adicione títulos ou experimente outra busca.',page === 'list' ? 'heart' : 'film')) + '</div>';
 }
 const BE_FAVORITE_BOOKS = [
-  {id:'pequeno-principe',theme:'prince',sigil:'✦',title:'O Pequeno Príncipe',author:'Antoine de Saint-Exupéry',note:'Ela enxerga com o coração.',dedication:'Para a Bê que ainda consegue encontrar estrelas onde o mundo só vê distância.',cover:'https://covers.openlibrary.org/b/title/O%20Pequeno%20Pr%C3%ADncipe-L.jpg',pdf:'./assets/books/o-pequeno-principe.pdf'},
-  {id:'mulheres-lobos',theme:'wolves',sigil:'☾',title:'Mulheres que Correm com os Lobos',author:'Clarissa Pinkola Estés',note:'Instinto, liberdade e força feminina.',dedication:'Para a mulher forte, intuitiva e indomável que eu admiro em cada recomeço.',cover:'https://covers.openlibrary.org/b/title/Mulheres%20que%20Correm%20com%20os%20Lobos-L.jpg',pdf:'./assets/books/mulheres-que-correm-com-os-lobos.pdf'},
-  {id:'se-nao-eu',theme:'chorao',sigil:'♬',title:'Se não eu, quem vai fazer você feliz?',author:'Graziela Gonçalves',note:'Amor, memória e a história vivida com Chorão.',dedication:'Para lembrar que algumas histórias atravessam o tempo porque nasceram para permanecer.',cover:'./assets/chorao-book.jpg',pdf:'./assets/books/se-nao-eu-quem-vai-fazer-voce-feliz.pdf'},
-  {id:'minutos-sabedoria',theme:'wisdom',sigil:'☀',title:'Minutos de Sabedoria',author:'C. Torres Pastorino',note:'Pequenas pausas para respirar e recomeçar.',dedication:'Para os dias em que você precisar respirar fundo e lembrar da luz que carrega.',cover:'',pdf:'./assets/books/minutos-de-sabedoria.pdf'},
-  {id:'o-alquimista',theme:'alchemist',sigil:'☼',title:'O Alquimista',author:'Paulo Coelho',note:'Sonhos, coragem e a linguagem do coração.',dedication:'Para a Bê que segue o próprio caminho e transforma cada recomeço em uma nova possibilidade.',cover:'',pdf:'./assets/books/o-alquimista-paulo-coelho.pdf'}
+  {id:'pequeno-principe',theme:'prince',sigil:'✦',title:'O Pequeno Príncipe',author:'Antoine de Saint-Exupéry',note:'Ela enxerga com o coração.',dedication:'Para a Bê que ainda consegue encontrar estrelas onde o mundo só vê distância.',cover:'./assets/book-covers/o-pequeno-principe.png',pdf:'./assets/books/o-pequeno-principe.pdf'},
+  {id:'mulheres-lobos',theme:'wolves',sigil:'☾',title:'Mulheres que Correm com os Lobos',author:'Clarissa Pinkola Estés',note:'Instinto, liberdade e força feminina.',dedication:'Para a mulher forte, intuitiva e indomável que eu admiro em cada recomeço.',cover:'./assets/book-covers/mulheres-lobos.jpg',pdf:'./assets/books/mulheres-que-correm-com-os-lobos.pdf'},
+  {id:'se-nao-eu',theme:'chorao',sigil:'♬',title:'Se não eu, quem vai fazer você feliz?',author:'Graziela Gonçalves',note:'Amor, memória e a história vivida com Chorão.',dedication:'Para lembrar que algumas histórias atravessam o tempo porque nasceram para permanecer.',cover:'./assets/book-covers/se-nao-eu.png',pdf:'./assets/books/se-nao-eu-quem-vai-fazer-voce-feliz.pdf'},
+  {id:'minutos-sabedoria',theme:'wisdom',sigil:'☀',title:'Minutos de Sabedoria',author:'C. Torres Pastorino',note:'Pequenas pausas para respirar e recomeçar.',dedication:'Para os dias em que você precisar respirar fundo e lembrar da luz que carrega.',cover:'./assets/book-covers/minutos-sabedoria.png',pdf:'./assets/books/minutos-de-sabedoria.pdf'},
+  {id:'o-alquimista',theme:'alchemist',sigil:'☼',title:'O Alquimista',author:'Paulo Coelho',note:'Sonhos, coragem e a linguagem do coração.',dedication:'Para a Bê que segue o próprio caminho e transforma cada recomeço em uma nova possibilidade.',cover:'./assets/book-covers/o-alquimista.png',pdf:'./assets/books/o-alquimista-paulo-coelho.pdf'}
 ];
 function favoriteBookCard(book){
   const art='<span class="personal-cover-art"><i>'+book.sigil+'</i><b>'+esc(book.title)+'</b><small>'+esc(book.author)+'</small></span>';
@@ -269,6 +269,20 @@ function renderMermaidFilms(){
   const featured=list[0],featureArt=featured?(featured.backdrop||featured.cover):'';
   const chapters=list.map((movie,index)=>'<article class="film-chapter '+(index%2?'reverse':'')+'"><button class="film-frame" data-detail="'+esc(movie.id)+'" aria-label="Abrir '+esc(movie.title)+'">'+image(movie.backdrop||movie.cover,movie.title)+'<span class="film-play">'+icon('play')+'</span><i>'+String(index+1).padStart(2,'0')+'</i></button><div class="film-copy"><span>FILME · '+esc(movie.year||'COLEÇÃO DELA')+'</span><h2>'+esc(movie.title)+'</h2><p>'+esc(movie.description||'Uma história escolhida para fazer parte do mundo dela.')+'</p><div><button class="button primary" data-detail="'+esc(movie.id)+'">Conhecer o filme '+icon('arrow')+'</button><button class="card-favorite '+((state[movie.id]||{}).fav?'selected':'')+'" data-fav="'+esc(movie.id)+'" aria-label="Favoritar">'+icon('heart')+'</button></div></div></article>').join('');
   return '<div class="sea-films"><section class="film-opening">'+(featureArt?'<img src="'+esc(featureArt)+'" alt="" class="film-opening-art">':'')+'<div><span>CINEMA PARTICULAR DA BÊ</span><h1>Um filme começa<br>antes do play.</h1><p>Começa na história que chama, no silêncio antes da primeira cena e na vontade de ficar mais um pouco naquele mundo.</p><button type="button" class="film-collection-link" id="filmCollectionLink">Ver a coleção '+icon('arrow')+'</button></div><aside><b>'+String(list.length).padStart(2,'0')+'</b><span>histórias<br>guardadas</span></aside></section><section class="film-intermission"><span>LUZES BAIXAS · SOM LIGADO · O MUNDO LÁ FORA EM PAUSA</span></section><section id="filmStories" class="film-stories">'+(chapters||'<div class="film-empty"><span>EM BREVE</span><h2>O cinema dela ainda está esperando a primeira história.</h2><p>Quando os filmes forem adicionados, cada um ganhará seu próprio espaço aqui.</p></div>')+'</section></div>';
+}
+const POSTER_COUNT = 37;
+function renderPosters(){
+  const posters=Array.from({length:POSTER_COUNT},(_,index)=>{
+    const number=String(index+1).padStart(2,'0'),src='./assets/posters/poster-'+number+'.jpg';
+    return '<button class="poster-print" type="button" data-poster="'+number+'" aria-label="Ampliar pôster '+number+'"><img src="'+src+'" alt="Pôster da coleção '+number+'" loading="'+(index<8?'eager':'lazy')+'"><span>'+number+'</span></button>';
+  }).join('');
+  return '<div class="poster-room"><header class="poster-room-heading"><span>GALERIA PARTICULAR DA BÊ</span><h1>Histórias que<br>moram na parede.</h1><p>Uma coleção de imagens escolhidas por ela. Clique em qualquer pôster para observar de perto.</p><b>'+POSTER_COUNT+' pôsteres</b></header><section class="poster-wall" aria-label="Coleção de pôsteres">'+posters+'</section></div>';
+}
+function openPoster(number){
+  if(!/^\d{2}$/.test(number)||Number(number)<1||Number(number)>POSTER_COUNT)return;
+  let dialog=$('#posterViewer');
+  if(!dialog){dialog=document.createElement('dialog');dialog.id='posterViewer';dialog.className='poster-viewer';dialog.innerHTML='<button type="button" class="poster-viewer-close" aria-label="Fechar">&times;</button><img alt="Pôster ampliado"><span></span>';document.body.append(dialog);$('.poster-viewer-close',dialog).onclick=()=>dialog.close();dialog.onclick=event=>{if(event.target===dialog)dialog.close()};}
+  $('img',dialog).src='./assets/posters/poster-'+number+'.jpg';$('img',dialog).alt='Pôster da coleção '+number;$('span',dialog).textContent=number+' / '+POSTER_COUNT;dialog.showModal();
 }
 const writingStorageKey=()=> 'be:writings:'+(profile?.id||profile?.name||'loira');
 function getWritings(){return readJSON(writingStorageKey(),[]);}
@@ -377,7 +391,7 @@ function render() {
   $('#app').classList.toggle('home-immersive', page === 'home');
   $$('[data-page]').forEach(link => { const active = link.dataset.page === page; link.classList.toggle('active',active); if(active) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current'); });
   $('#pageLabel').textContent = pages.find(([id]) => id === page)?.[1] || 'Início';
-  $('#main').innerHTML = page === 'home' ? renderWorld() : page === 'about' ? renderAbout() : page === 'movies' ? renderMermaidFilms() : page === 'books' ? renderBooks() : page === 'write' ? renderWriting() : page === 'admin' ? renderAdmin() : renderWorld();
+  $('#main').innerHTML = page === 'home' ? renderWorld() : page === 'about' ? renderAbout() : page === 'movies' ? renderMermaidFilms() : page === 'posters' ? renderPosters() : page === 'books' ? renderBooks() : page === 'write' ? renderWriting() : page === 'admin' ? renderAdmin() : renderWorld();
   if ($('#beWorldRoot') && window.mountBeWorld) window.mountBeWorld($('#beWorldRoot')); else if (window.unmountBeWorld) window.unmountBeWorld();
   if ($('#sortFilter')) { $('#sortFilter').value = sort; $('#sortFilter').onchange = event => { sort = event.target.value; render(); }; }
   bindPageForms();
@@ -394,6 +408,7 @@ function render() {
   if ($('#clearHighlights')) $('#clearHighlights').onclick=()=>{localStorage.removeItem(highlightKey());showReaderPage(readerPage);toast('Marcações desta página removidas.');};
   bindWriting();
   if ($('#filmCollectionLink')) $('#filmCollectionLink').onclick=()=>$('#filmStories')?.scrollIntoView({behavior:'smooth',block:'start'});
+  $$('[data-poster]').forEach(button=>button.onclick=()=>openPoster(button.dataset.poster));
   if(page!=='movies')mountRecent();
   if (page === 'discover' && !$('#search').value.trim()) loadSources();
 }

@@ -390,3 +390,65 @@ body.ocean-home .island-cigana .island-collage::before{content:'☾';position:ab
 
 .film-collection-link{display:inline-flex;align-items:center;gap:12px;margin-top:20px;padding:0 0 8px;border:0;border-bottom:1px solid #d9c16e;background:transparent;color:inherit;font:700 9px Arial;letter-spacing:.15em;cursor:pointer}
 .film-collection-link:hover{color:#f1d77e;border-color:#f1d77e}
+
+/* Navegacao sobre o oceano e exposicoes com rolagem livre. */
+body.world-open{overflow-x:hidden!important;overflow-y:auto!important;height:auto!important}
+body.world-open .app.home-immersive,body.world-open .app.home-immersive .main-shell,body.world-open .app.home-immersive main,body.world-open .app.home-immersive #beWorldRoot{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:100dvh!important;overflow:visible!important}
+body.world-open .full-world{margin:0!important;width:100%;overflow:visible!important}
+@media(min-width:901px){
+ .app.home-immersive .sidebar{display:flex!important;inset:14px 3% auto!important;width:94%!important;height:58px!important;padding:0 22px!important;border:1px solid #c8fff02e!important;border-radius:18px!important;background:#032b37c7!important;box-shadow:0 15px 45px #00141e73!important;backdrop-filter:blur(16px) saturate(130%);z-index:80}
+ .app.home-immersive .sidebar>.brand{margin-right:auto!important;padding:0!important;color:#f7edda!important;font-size:18px!important}
+ .app.home-immersive .sidebar .nav-caption,.app.home-immersive .sidebar .sidebar-bottom,.app.home-immersive .sidebar::after{display:none!important}
+ .app.home-immersive .sidebar .nav{display:flex!important;flex-direction:row!important;align-items:center!important;gap:7px!important}
+ .app.home-immersive .sidebar .nav a{width:auto!important;margin:0!important;padding:9px 11px!important;border:0!important;border-radius:999px!important;color:#c4dfda!important;background:transparent!important;font-size:9px!important;transform:none!important}
+ .app.home-immersive .sidebar .nav a .icon{display:none!important}
+ .app.home-immersive .sidebar .nav a.active,.app.home-immersive .sidebar .nav a:hover{color:#fff5d2!important;background:#78ded21a!important;box-shadow:inset 0 0 0 1px #c9fff02b!important}
+}
+@media(max-width:600px){
+ .app.home-immersive .mobile-nav{display:flex!important;overflow-x:auto;justify-content:flex-start;gap:2px;z-index:90;padding:9px 7px calc(9px + env(safe-area-inset-bottom));background:#032632ed!important;border-color:#8de8dd3d!important;scrollbar-width:none}
+ .app.home-immersive .mobile-nav::-webkit-scrollbar{display:none}
+ .app.home-immersive .mobile-nav a{flex:0 0 66px;width:66px;color:#9fc9c5;font-size:7px}
+ .app.home-immersive .mobile-nav a.active{color:#f0d77e!important}
+ .app.home-immersive .mobile-nav .icon{width:17px;height:17px}
+ body.world-open .app.home-immersive .mobile-nav{position:fixed!important;display:flex!important}
+ body.world-open .world-back{top:18px!important}
+ body.world-open .journey-ending{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+}
+
+/* Galeria de posteres enviada para a colecao da Be. */
+.poster-room{min-height:100vh;margin:-38px -48px -12px;padding:90px 6% 120px;background:radial-gradient(circle at 82% 8%,#246a6a22,transparent 27%),#e8e2d7;color:#183f3c}
+.poster-room-heading{position:relative;max-width:1180px;margin:0 auto 65px;padding:0 0 34px;border-bottom:1px solid #a99f8d}
+.poster-room-heading>span{color:#9b793a;font:700 8px Arial;letter-spacing:.28em}.poster-room-heading h1{margin:18px 0 20px;font:500 clamp(55px,7vw,100px)/.9 Georgia;letter-spacing:-.055em}.poster-room-heading p{max-width:560px;color:#65736d;font:15px/1.75 Georgia}.poster-room-heading b{position:absolute;right:0;bottom:34px;color:#796f61;font:italic 15px Georgia}
+.poster-wall{max-width:1320px;margin:auto;columns:5 190px;column-gap:clamp(14px,2vw,28px)}
+.poster-print{position:relative;display:block;width:100%;margin:0 0 clamp(20px,2.5vw,36px);padding:8px 8px 24px;break-inside:avoid;border:0;background:#f6f1e7;box-shadow:8px 12px 24px #463d2f30;transform:rotate(var(--poster-turn,-.7deg));transition:transform .35s,box-shadow .35s;cursor:zoom-in}
+.poster-print:nth-child(3n+2){--poster-turn:.9deg}.poster-print:nth-child(5n){--poster-turn:-1.2deg}.poster-print:hover{z-index:2;transform:rotate(0) translateY(-8px) scale(1.02);box-shadow:14px 22px 40px #3b342a45}.poster-print img{display:block;width:100%;height:auto;background:#d8d0c3}.poster-print span{position:absolute;right:9px;bottom:7px;color:#8e8272;font:700 7px Arial;letter-spacing:.16em}
+.poster-viewer{width:min(92vw,780px);height:min(94dvh,1100px);padding:34px;border:1px solid #ffffff32;background:#071d25e8;box-shadow:0 35px 120px #000d;overflow:hidden}.poster-viewer::backdrop{background:#001015e8;backdrop-filter:blur(12px)}.poster-viewer img{width:100%;height:100%;object-fit:contain}.poster-viewer>span{position:absolute;right:18px;bottom:13px;color:#d7e8e2;font:8px Arial;letter-spacing:.18em}.poster-viewer-close{position:absolute;z-index:2;right:10px;top:7px;width:38px;height:38px;border:0;border-radius:50%;background:#061820d9;color:white;font:28px/1 Arial}
+@media(max-width:600px){.poster-room{margin:-21px -17px -5px;padding:58px 14px 105px}.poster-room-heading{margin-bottom:32px}.poster-room-heading h1{font-size:51px}.poster-room-heading p{font-size:13px}.poster-room-heading b{position:static;display:block;margin-top:18px}.poster-wall{columns:2;column-gap:12px}.poster-print{margin-bottom:16px;padding:5px 5px 18px}.poster-viewer{padding:24px 10px 30px}}
+
+/* Cada ilha agora usa uma imagem principal limpa, em vez de miniaturas empilhadas. */
+body.ocean-home .island-collage{inset:5px 8px 14px;overflow:hidden;border-radius:48% 52% 42% 46%;box-shadow:inset 0 0 0 1px #fff5,0 8px 18px #0018247d}
+body.ocean-home .island-collage img{display:none!important}
+body.ocean-home .island-collage img:first-child{display:block!important;inset:0!important;width:100%!important;height:100%!important;border:0!important;object-fit:cover!important;object-position:center!important;transform:none!important;filter:saturate(.93) contrast(1.04)}
+body.ocean-home .island-collage::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#052b38a8);pointer-events:none}
+body.ocean-home .island-about .island-collage img:first-child{object-fit:contain!important;padding:4px;background:radial-gradient(circle,#5fc2bd66,transparent 68%)}
+body.ocean-home .island-about .island-collage::before,body.ocean-home .island-write .island-collage::before,body.ocean-home .island-cigana .island-collage::before{display:none!important}
+body.ocean-home .island-scene>i:not(.island-collage){opacity:.84}
+
+/* Estante principal: cinco livros como uma unica colecao, com capas completas. */
+.reading-cover-wall .be-favorites-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,2.2vw,32px)}
+.reading-cover-wall .be-favorite-book:nth-child(5){--shelf-turn:-.8deg;margin-top:9px}
+.reading-cover-wall .be-favorite-cover img{position:absolute;z-index:2;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.reading-cover-wall .be-favorite-cover .personal-cover-art{z-index:1}
+.reading-cover-wall .be-favorite-cover em,.reading-cover-wall .personal-bookplate{z-index:4}
+.reading-cover-wall .be-favorite-cover em{opacity:0;transform:translateY(5px);transition:.25s}
+.reading-cover-wall .be-favorite-cover:hover em,.reading-cover-wall .be-favorite-cover:focus-visible em{opacity:1;transform:none}
+.reading-cover-wall .book-letter blockquote{-webkit-line-clamp:3}
+@media(max-width:1120px){.reading-cover-wall .be-favorites-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.reading-cover-wall .be-favorites-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px}.reading-cover-wall .be-favorite-book:nth-child(5){margin-top:0}}
+
+/* A carta "Isso e sobre voce" permanece somente em texto, como solicitado. */
+.about-be .about-hero>img{display:none!important}
+.about-be .about-hero{display:grid!important;grid-template-columns:minmax(0,900px)!important;justify-content:center!important;text-align:center!important}
+.about-be .about-hero>div{max-width:850px!important;margin-inline:auto!important}
+.about-be .about-hero small{font-size:0!important}
+.about-be .about-hero small::after{content:'Uma carta para a minha Loira';font:700 8px Arial;letter-spacing:.16em}
