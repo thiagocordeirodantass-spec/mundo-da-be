@@ -14,7 +14,7 @@
 .reader-marker-picker [data-marker="toy"] i,.reader-ribbon[data-theme="toy"] i,.reader-marker-button[data-theme="toy"] i{background-image:url('./assets/bookmarks/toy-story-woody-buzz.png')}
 .reader-marker-picker [data-marker="tinker"] i,.reader-ribbon[data-theme="tinker"] i,.reader-marker-button[data-theme="tinker"] i{background-image:url('./assets/bookmarks/tinker-bell.png')}
 .reader-marker-picker [data-marker="mermaid"] i,.reader-ribbon[data-theme="mermaid"] i,.reader-marker-button[data-theme="mermaid"] i{background-image:url('./assets/mermaid-curly-blonde.png')}
-.reader-marker-picker [data-marker="chorao"] i,.reader-ribbon[data-theme="chorao"] i,.reader-marker-button[data-theme="chorao"] i{background-image:url('./assets/chorao-exhibition-hero.png')}
+.reader-marker-picker [data-marker="chorao"] i,.reader-ribbon[data-theme="chorao"] i,.reader-marker-button[data-theme="chorao"] i{background-image:url('./assets/worlds/chorao/chorao-01.jpg')}
 .reader-marker-picker [data-marker="sun"] i,.reader-ribbon[data-theme="sun"] i,.reader-marker-button[data-theme="sun"] i{background-image:url('./assets/bookmarks/the-sun.jpeg')}
 .reader-ribbon i{width:58px;height:52px;margin:auto;border-radius:10px;background-position:center;background-repeat:no-repeat;background-size:contain;background-color:#f5eadb;font-size:0!important}
 .reader-ribbon[data-theme="chorao"] i{background-size:cover}.reader-marker-button i{display:inline-block;width:22px;height:22px;border-radius:50%;background-position:center;background-repeat:no-repeat;background-size:cover;background-color:#eaf0e7}
@@ -27,3 +27,22 @@
 .pdf-ink-tools button:hover{border-color:#dec66f;background:#173e48}.pdf-ink-tools button.active{background:#e0c66d;color:#10272d;border-color:#f2df9b}.pdf-ink-tools .reader-marker-button.saved{background:#d8c16f;color:#10272d}
 .reader-close{background:#ffffff12;border-color:#ffffff42}.reader-go-marker,.reader-remove-marker{margin:12px auto 0;border:0;background:none;color:#e5d48f;font:700 8px Arial;text-decoration:underline}.reader-go-marker{display:block}.reader-zoom-controls{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:5px}.be-page-reader>footer .reader-zoom-controls button{min-width:26px;height:23px;padding:2px 7px;border:1px solid #ffffff2c;border-radius:12px;background:#ffffff0a;color:#e9eee9;font:700 10px Arial;text-align:center}.be-page-reader>footer .reader-zoom-fit{min-width:58px!important;font-size:7px!important}
 @media(max-width:700px){.pdf-ink-tools button{min-height:36px;padding:7px 9px;font-size:11px}.pdf-ink-tools button span{font-size:8px;letter-spacing:0}.reader-marker-picker [data-marker] i{height:46px}.reader-ribbon i{width:42px;height:39px}.reader-marker-button i{width:18px;height:18px}.reader-zoom-controls{margin-top:3px}.reader-marker-picker>div{grid-template-columns:repeat(3,1fr)}}
+
+/* Em Ajustar não existe rolagem: ela só aparece quando o usuário amplia. */
+.be-page-reader:not(.reader-is-zoomed)>main{overflow:hidden}.be-page-reader.reader-is-zoomed>main{overflow:auto}
+@media(max-width:700px){.be-page-reader:not(.reader-is-zoomed)>main{padding:10px;align-items:flex-start;justify-content:center}}
+
+/* Coleção de marcadores: cada foto ganha um medalhão temático, sem aparência de imagem colada. */
+.reader-marker-picker [data-marker]{position:relative;overflow:hidden;min-height:112px;padding:7px!important;border:1px solid #ffffff28!important;border-radius:16px!important;box-shadow:inset 0 1px #ffffff24,0 9px 22px #0004;transition:transform .22s,box-shadow .22s,border-color .22s}
+.reader-marker-picker [data-marker]:hover{transform:translateY(-3px);border-color:#f0d98a!important;box-shadow:inset 0 1px #ffffff35,0 14px 28px #0007}
+.reader-marker-picker [data-marker] i{position:relative;height:76px!important;border-radius:12px!important;border:1px solid #ffffff4d;box-shadow:inset 0 0 24px #0002,0 5px 13px #0005;background-size:contain}
+.reader-marker-picker [data-marker] i::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(145deg,#ffffff36,transparent 38%,#00000020);pointer-events:none}
+.reader-marker-picker [data-marker] span{position:relative;margin-top:7px!important;font:700 7px/1.1 Arial!important;letter-spacing:.03em;color:#fff!important;text-shadow:0 1px 4px #000}
+.reader-marker-picker [data-marker="snoopy"]{background:linear-gradient(145deg,#6aabc0,#304f6b)}.reader-marker-picker [data-marker="snoopy"] i{background-color:#f5edcf}
+.reader-marker-picker [data-marker="toy"]{background:linear-gradient(145deg,#2f8fc0,#173e79)}.reader-marker-picker [data-marker="toy"] i{background-color:#81bfd4;background-blend-mode:multiply;background-size:118%}
+.reader-marker-picker [data-marker="tinker"]{background:radial-gradient(circle at 30% 15%,#d9ff8a55,transparent 35%),linear-gradient(145deg,#509c54,#173f36)}.reader-marker-picker [data-marker="tinker"] i{background-color:#e4f3c7;box-shadow:0 0 18px #caff7790}
+.reader-marker-picker [data-marker="mermaid"]{background:linear-gradient(145deg,#26aaa7,#075c72)}.reader-marker-picker [data-marker="mermaid"] i{background-color:#b8e5d7;background-size:cover;background-position:72% 38%}
+.reader-marker-picker [data-marker="chorao"]{background:linear-gradient(145deg,#433729,#111)}.reader-marker-picker [data-marker="chorao"] i{background-size:cover;background-position:center 24%;filter:sepia(.18) contrast(1.08)}
+.reader-marker-picker [data-marker="sun"]{background:linear-gradient(145deg,#d5ad52,#725121)}.reader-marker-picker [data-marker="sun"] i{background-size:cover;background-position:center 34%;filter:sepia(.12) saturate(1.08)}
+.reader-ribbon[data-theme="toy"] i,.reader-marker-button[data-theme="toy"] i{background-color:#81bfd4;background-blend-mode:multiply}.reader-ribbon[data-theme="mermaid"] i,.reader-marker-button[data-theme="mermaid"] i{background-size:cover;background-position:72% 38%}.reader-ribbon[data-theme="chorao"] i,.reader-marker-button[data-theme="chorao"] i{background-size:cover;background-position:center 24%}
+@media(max-width:700px){.reader-marker-picker [data-marker]{min-height:100px}.reader-marker-picker [data-marker] i{height:64px!important}.reader-marker-picker{max-height:calc(100dvh - 130px);overflow:auto}}
