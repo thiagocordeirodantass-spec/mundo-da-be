@@ -7,3 +7,23 @@
 /* Mantém o seletor fora da área rolável do PDF no Safari móvel. */
 .be-page-reader{position:relative}.reader-marker-picker{position:absolute}
 @media(max-width:700px){.reader-marker-picker{top:112px}}
+
+/* Fotos dos personagens nos cartões, no botão e na fita da página. */
+.reader-marker-picker [data-marker] i{width:100%;height:52px;border-radius:9px;background-color:#e9f2eb;background-position:center;background-repeat:no-repeat;background-size:contain;font-size:0!important;mix-blend-mode:normal!important}
+.reader-marker-picker [data-marker="snoopy"] i,.reader-ribbon[data-theme="snoopy"] i,.reader-marker-button[data-theme="snoopy"] i{background-image:url('./assets/snoopy-woodstock-hug.png')}
+.reader-marker-picker [data-marker="toy"] i,.reader-ribbon[data-theme="toy"] i,.reader-marker-button[data-theme="toy"] i{background-image:url('./assets/bookmarks/toy-story-woody-buzz.png')}
+.reader-marker-picker [data-marker="tinker"] i,.reader-ribbon[data-theme="tinker"] i,.reader-marker-button[data-theme="tinker"] i{background-image:url('./assets/bookmarks/tinker-bell.png')}
+.reader-marker-picker [data-marker="mermaid"] i,.reader-ribbon[data-theme="mermaid"] i,.reader-marker-button[data-theme="mermaid"] i{background-image:url('./assets/mermaid-curly-blonde.png')}
+.reader-marker-picker [data-marker="chorao"] i,.reader-ribbon[data-theme="chorao"] i,.reader-marker-button[data-theme="chorao"] i{background-image:url('./assets/chorao-exhibition-hero.png')}
+.reader-marker-picker [data-marker="sun"] i,.reader-ribbon[data-theme="sun"] i,.reader-marker-button[data-theme="sun"] i{background-image:url('./assets/bookmarks/the-sun.jpeg')}
+.reader-ribbon i{width:58px;height:52px;margin:auto;border-radius:10px;background-position:center;background-repeat:no-repeat;background-size:contain;background-color:#f5eadb;font-size:0!important}
+.reader-ribbon[data-theme="chorao"] i{background-size:cover}.reader-marker-button i{display:inline-block;width:22px;height:22px;border-radius:50%;background-position:center;background-repeat:no-repeat;background-size:cover;background-color:#eaf0e7}
+.reader-ribbon[data-theme="sun"]{background:linear-gradient(#d9a735,#80601a);color:#fff4c2}.reader-ribbon[data-theme="sun"] i{background-size:cover;background-position:center 34%}
+.reader-marker-picker>div{grid-template-columns:repeat(3,1fr)}
+
+/* Barra mais legível e controles de zoom compactos. */
+.pdf-ink-tools button{min-height:40px;padding:8px 13px;border-color:#91bbb76b;background:#102f39;color:#f4eee0;font-size:13px;box-shadow:inset 0 1px #ffffff10}
+.pdf-ink-tools button span{font:700 9px/1.1 Arial;letter-spacing:.03em;color:inherit}
+.pdf-ink-tools button:hover{border-color:#dec66f;background:#173e48}.pdf-ink-tools button.active{background:#e0c66d;color:#10272d;border-color:#f2df9b}.pdf-ink-tools .reader-marker-button.saved{background:#d8c16f;color:#10272d}
+.reader-close{background:#ffffff12;border-color:#ffffff42}.reader-go-marker,.reader-remove-marker{margin:12px auto 0;border:0;background:none;color:#e5d48f;font:700 8px Arial;text-decoration:underline}.reader-go-marker{display:block}.reader-zoom-controls{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:5px}.be-page-reader>footer .reader-zoom-controls button{min-width:26px;height:23px;padding:2px 7px;border:1px solid #ffffff2c;border-radius:12px;background:#ffffff0a;color:#e9eee9;font:700 10px Arial;text-align:center}.be-page-reader>footer .reader-zoom-fit{min-width:58px!important;font-size:7px!important}
+@media(max-width:700px){.pdf-ink-tools button{min-height:36px;padding:7px 9px;font-size:11px}.pdf-ink-tools button span{font-size:8px;letter-spacing:0}.reader-marker-picker [data-marker] i{height:46px}.reader-ribbon i{width:42px;height:39px}.reader-marker-button i{width:18px;height:18px}.reader-zoom-controls{margin-top:3px}.reader-marker-picker>div{grid-template-columns:repeat(3,1fr)}}
