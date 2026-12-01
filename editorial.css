@@ -388,6 +388,11 @@ body.ocean-home .island-cigana .island-collage::before{content:'☾';position:ab
 }
 @media(prefers-reduced-motion:reduce){.ocean-canvas{display:none}.ocean-bubbles,.fish-school,.sea-grass,.map-island .island-land,.world-opening em{animation:none!important}.journey-panel figure img{transition:none!important}}
 
+/* Alma Cigana é uma exposição exclusivamente textual. */
+.journey-cigana .journey-panel.text-only{display:block;min-height:72vh;background:radial-gradient(circle at 18% 18%,#b68cb326,transparent 30%),radial-gradient(circle at 82% 78%,#e8c6721c,transparent 28%),#21152d}
+.journey-cigana .journey-panel.text-only.reverse{background:radial-gradient(circle at 78% 18%,#e8c67220,transparent 28%),radial-gradient(circle at 15% 80%,#8a68a525,transparent 30%),#142c35}
+.journey-cigana .journey-panel.text-only .journey-words{min-height:72vh;max-width:900px;margin:auto;background:transparent;padding:10% 8%}
+
 .film-collection-link{display:inline-flex;align-items:center;gap:12px;margin-top:20px;padding:0 0 8px;border:0;border-bottom:1px solid #d9c16e;background:transparent;color:inherit;font:700 9px Arial;letter-spacing:.15em;cursor:pointer}
 .film-collection-link:hover{color:#f1d77e;border-color:#f1d77e}
 

@@ -1,0 +1,9 @@
+.reader-ribbon[data-theme="snoopy"] i,.reader-marker-picker [data-marker="snoopy"] i{height:38px;font-size:0;background:url('./assets/snoopy-woodstock-hug.png') center/contain no-repeat;mix-blend-mode:multiply}.reader-marker-picker [data-marker="toy"] i{color:#ffd83d;text-shadow:0 1px #8b4b1e}.reader-marker-picker [data-marker="tinker"] i{color:#caff74;text-shadow:0 0 10px #baff65}
+
+/* O seletor de personagem faz parte das ferramentas do livro. */
+.pdf-ink-tools .reader-marker-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:auto;min-width:0;margin:0;position:static;transform:none;box-shadow:none}
+@media(max-width:700px){.pdf-ink-tools{gap:4px}.pdf-ink-tools button{padding:7px 8px;font-size:8px}.pdf-ink-tools .reader-marker-button span{display:inline}.pdf-ink-tools .reader-marker-button{height:auto;padding:7px 8px}}
+
+/* Mantém o seletor fora da área rolável do PDF no Safari móvel. */
+.be-page-reader{position:relative}.reader-marker-picker{position:absolute}
+@media(max-width:700px){.reader-marker-picker{top:112px}}

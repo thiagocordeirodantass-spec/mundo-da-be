@@ -10,6 +10,8 @@ const files = [
   'styles.css',
   'editorial.css',
   'reader.css',
+  'bookmark.css',
+  'bookmark-art.css',
   'themes.css',
   'gallery.css',
   'exhibit.css',
