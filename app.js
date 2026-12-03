@@ -181,7 +181,7 @@ function showDailyLoveMessage(){
   $('#loveTitle').textContent=message.title;$('#loveMessage').textContent=message.text;localStorage.setItem(storageKey,dateKey);
   setTimeout(()=>{if(!$('#loveDialog').open)$('#loveDialog').showModal()},350);
 }
-const findMovie = id => movies.find(movie => movie.id === id) || curatedMermaidMovies.find(movie => movie.id === id);
+const findMovie = id => { const movie=movies.find(item=>item.id===id),curated=curatedMermaidMovies.find(item=>item.id===id); return curated?{...movie,...curated}:movie; };
 function movieGenres(movie) { return (movie.genre || '').split(/[,·/]/).map(item => item.trim()).filter(Boolean); }
 function movieMeta(movie) {
   return '<span>' + esc(movie.year || 'Sua coleção') + '</span><span>' + esc(movie.type) + '</span>' + (movie.episode || movie.episodeNumber ? '<span>' + esc(movie.episode || ('T' + (movie.season || 1) + ' · E' + movie.episodeNumber)) + '</span>' : '') + (movie.demo ? '<span class="tag">TRAILER DEMO</span>' : '');
