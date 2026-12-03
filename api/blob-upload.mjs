@@ -14,9 +14,20 @@ function readUploadKey(clientPayload) {
   try { return String(JSON.parse(clientPayload).key || ''); } catch { return ''; }
 }
 
-export async function POST(request) {
+function readBody(request) {
+  if (request.body && typeof request.body === 'object') return Promise.resolve(request.body);
+  return new Promise((resolve, reject) => {
+    let text = '';
+    request.setEncoding?.('utf8');
+    request.on('data', chunk => { text += chunk; });
+    request.on('end', () => { try { resolve(JSON.parse(text || '{}')); } catch (error) { reject(error); } });
+    request.on('error', reject);
+  });
+}
+
+export default async function handler(request, response) {
   try {
-    const body = await request.json();
+    const body = await readBody(request);
     const jsonResponse = await handleUpload({
       body,
       request,
@@ -35,8 +46,8 @@ export async function POST(request) {
         console.log('CinePlay Blob concluído:', blob.pathname);
       },
     });
-    return Response.json(jsonResponse);
+    return response.status(200).json(jsonResponse);
   } catch (error) {
-    return Response.json({ error: error instanceof Error ? error.message : 'Falha no upload.' }, { status: 400 });
+    return response.status(400).json({ error: error instanceof Error ? error.message : 'Falha no upload.' });
   }
 }
