@@ -484,7 +484,7 @@ async function uploadToVercelBlob(file, key, kind) {
   const folder = kind === 'video' ? 'videos' : 'subtitles';
   const safeName = file.name.replace(/[^a-zA-Z0-9._-]+/g, '-');
   return window.cineplayBlobUpload(folder + '/' + Date.now() + '-' + safeName, file, {
-    access: 'public', handleUploadUrl: '/api/blob-upload',
+    access: 'public', multipart: true, handleUploadUrl: '/api/blob-upload',
     clientPayload: JSON.stringify({ key }),
     onUploadProgress: ({ loaded, total }) => {
       if (total) { $('#uploadProgress').value = Math.round(loaded / total * 100); $('#uploadStatus').textContent = 'Enviando ' + (kind === 'video' ? 'vídeo' : 'legenda') + ' · ' + Math.round(loaded / total * 100) + '%'; }
