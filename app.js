@@ -24,6 +24,7 @@ const curatedMermaidMovies = [
   {id:'be-as-sereias',title:'As Sereias',type:'Filme',genre:'Sereias, Fantasia, Aventura',year:'2003',description:'Um encontro com o mundo das sereias transforma uma aventura no mar em uma história de liberdade, descoberta e magia.',cover:'./assets/as-sereias-2003.jpg',backdrop:'./assets/as-sereias-2003.jpg',createdAt:3},
   {id:'be-de-repente-e-amor',title:'De Repente é Amor',type:'Filme',genre:'Comédia, Drama, Romance',year:'2005',description:'Oliver e Emily se conhecem em um voo e passam anos se reencontrando, enquanto uma amizade improvável começa a se transformar em amor.',cover:'https://media.themoviedb.org/t/p/w300_and_h450_face/tapstDw4Wi0VJwUIBV1CczvK3M4.jpg',backdrop:'https://media.themoviedb.org/t/p/w533_and_h300_face/kRpzc3knsyOzLFOi4C4ZUbLPScu.jpg',url:'https://bbma3vdzn563xmed.public.blob.vercel-storage.com/videos/de-repente-e-amor.mp4',createdAt:5}
 ];
+curatedMermaidMovies.find(item=>item.id==='be-de-repente-e-amor').url='https://media.githubusercontent.com/media/thiagocordeirodantass-spec/mundo-da-be/main/media/de-repente-e-amor.mp4';
 let serverMode = false, authRequired = false, db, user, movies = [], profiles = [], profile, state = {};
 let page = 'home', genre = '', sort = 'recent', adminTab = 'catalog', tmdbConfigured = false;
 let editing = null, sourceMode = 'file', uploading = false, detailsId, activeMovie, mediaURLs = [];
