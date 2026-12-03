@@ -21,7 +21,8 @@ const demoMovies = [
 ];
 const curatedMermaidMovies = [
   {id:'be-aquamarine',title:'Aquamarine',type:'Filme',genre:'Sereias, Romance, Comédia',year:'2006',description:'Duas amigas descobrem uma sereia em uma piscina e vivem um verão sobre amizade, coragem e o desejo de encontrar o amor verdadeiro.',cover:'./assets/aquamarine-2006.jpg',backdrop:'./assets/aquamarine-2006.jpg',createdAt:4},
-  {id:'be-as-sereias',title:'As Sereias',type:'Filme',genre:'Sereias, Fantasia, Aventura',year:'2003',description:'Um encontro com o mundo das sereias transforma uma aventura no mar em uma história de liberdade, descoberta e magia.',cover:'./assets/as-sereias-2003.jpg',backdrop:'./assets/as-sereias-2003.jpg',createdAt:3}
+  {id:'be-as-sereias',title:'As Sereias',type:'Filme',genre:'Sereias, Fantasia, Aventura',year:'2003',description:'Um encontro com o mundo das sereias transforma uma aventura no mar em uma história de liberdade, descoberta e magia.',cover:'./assets/as-sereias-2003.jpg',backdrop:'./assets/as-sereias-2003.jpg',createdAt:3},
+  {id:'be-de-repente-e-amor',title:'De Repente é Amor',type:'Filme',genre:'Comédia, Drama, Romance',year:'2005',description:'Oliver e Emily se conhecem em um voo e passam anos se reencontrando, enquanto uma amizade improvável começa a se transformar em amor.',cover:'https://media.themoviedb.org/t/p/w300_and_h450_face/tapstDw4Wi0VJwUIBV1CczvK3M4.jpg',backdrop:'https://media.themoviedb.org/t/p/w533_and_h300_face/kRpzc3knsyOzLFOi4C4ZUbLPScu.jpg',createdAt:5}
 ];
 let serverMode = false, authRequired = false, db, user, movies = [], profiles = [], profile, state = {};
 let page = 'home', genre = '', sort = 'recent', adminTab = 'catalog', tmdbConfigured = false;
@@ -462,19 +463,32 @@ function openEditor(id) {
   $('#identifiedPreview').hidden = true; $('#identifyStatus').textContent = ''; $('#tmdbQuery').value = ''; $('#manualFields').open = Boolean(id); $('#tmdbSearch').disabled = false; $('#saveMovie').disabled = false;
   if (!isAdmin()) return;
   editing = id ? findMovie(id) : null; $('#movieForm').reset(); $('#editorError').textContent = ''; $('#uploadStatus').textContent = ''; $('#uploadProgress').hidden = true; $('#fileName').textContent = 'Nenhum arquivo selecionado'; $('#tmdbResults').innerHTML = '';
+  $('#vercelBlobKeyField').hidden = !vercelBlobAvailable();
   $('#editorTitle').textContent = editing ? 'Editar título' : 'Adicionar título'; $('#tmdbImport').hidden = !serverMode;
   for (const name of ['title','type','genre','year','season','episodeNumber','description','cover','backdrop','url','trailer']) if (editing?.[name]) $('#movieForm').elements[name].value = editing[name];
   $('#existingFile').textContent = editing?.fileId || editing?.file?.size ? 'Há um vídeo salvo. Deixe vazio para manter o arquivo atual.' : '';
   setSource(editing?.url && !editing?.fileId && !editing?.file?.size ? 'url' : 'file');
   $('#editor').showModal();
 }
-function setSource(mode) { sourceMode = mode; $('#fileSource').hidden = mode !== 'file'; $('#urlSource').hidden = mode !== 'url'; $$('.source-tab').forEach(button => button.classList.toggle('selected',button.dataset.source === mode)); }
+function vercelBlobAvailable() { return !serverMode && location.protocol !== 'file:' && typeof window.cineplayBlobUpload === 'function'; }
+function setSource(mode) { sourceMode = mode; $('#fileSource').hidden = mode !== 'file'; $('#urlSource').hidden = mode !== 'url'; $('#vercelBlobKeyField').hidden = mode !== 'file' || !vercelBlobAvailable(); $$('.source-tab').forEach(button => button.classList.toggle('selected',button.dataset.source === mode)); }
 function upload(file, kind) {
   return new Promise((resolve,reject) => {
     const xhr = new XMLHttpRequest(); xhr.open('POST','/api/files?kind=' + kind + '&name=' + encodeURIComponent(file.name)); xhr.setRequestHeader('Content-Type',file.type || 'application/octet-stream');
     xhr.upload.onprogress = event => { if (event.lengthComputable) { $('#uploadProgress').value = Math.round(event.loaded/event.total*100); $('#uploadStatus').textContent = 'Enviando ' + (kind === 'video' ? 'vídeo' : 'legenda') + ' · ' + Math.round(event.loaded/event.total*100) + '%'; } };
     xhr.onload = () => { let data; try { data = JSON.parse(xhr.responseText); } catch { reject(new Error('Resposta de upload inválida.')); return; } if (xhr.status >= 200 && xhr.status < 300) resolve(data); else reject(new Error(data.error || 'Falha no upload.')); };
     xhr.onerror = () => reject(new Error('Conexão interrompida durante o upload.')); xhr.onabort = () => reject(new Error('Upload cancelado.')); xhr.send(file);
+  });
+}
+async function uploadToVercelBlob(file, key, kind) {
+  const folder = kind === 'video' ? 'videos' : 'subtitles';
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]+/g, '-');
+  return window.cineplayBlobUpload(folder + '/' + Date.now() + '-' + safeName, file, {
+    access: 'public', handleUploadUrl: '/api/blob-upload',
+    clientPayload: JSON.stringify({ key }),
+    onUploadProgress: ({ loaded, total }) => {
+      if (total) { $('#uploadProgress').value = Math.round(loaded / total * 100); $('#uploadStatus').textContent = 'Enviando ' + (kind === 'video' ? 'vídeo' : 'legenda') + ' · ' + Math.round(loaded / total * 100) + '%'; }
+    },
   });
 }
 $('#movieForm').onsubmit = async event => {
@@ -491,13 +505,24 @@ $('#movieForm').onsubmit = async event => {
     if (sourceMode === 'url') { movie.url = safeURL(values.url); delete movie.file; delete movie.fileId; }
     else if (values.file.size) {
       if (serverMode) { $('#uploadProgress').hidden = false; const file = await upload(values.file,'video'); movie.fileId = file.id; movie.url = file.url; }
-      else { movie.file = values.file; movie.url = ''; }
+      else if (vercelBlobAvailable()) {
+        const key = String(values.blobUploadKey || '').trim();
+        if (!key) throw new Error('Informe a chave de upload do Vercel.');
+        $('#uploadProgress').hidden = false;
+        const blob = await uploadToVercelBlob(values.file, key, 'video');
+        movie.url = blob.url; delete movie.file; delete movie.fileId;
+      } else { movie.file = values.file; movie.url = ''; }
       movie.demo = false;
     }
     if (values.subtitle.size) {
       if (!/\.vtt$/i.test(values.subtitle.name)) throw new Error('A legenda precisa estar no formato WebVTT (.vtt).');
       if (serverMode) { const file = await upload(values.subtitle,'subtitle'); movie.subtitleId = file.id; movie.subtitleUrl = file.url; }
-      else movie.subtitle = values.subtitle;
+      else if (vercelBlobAvailable()) {
+        const key = String(values.blobUploadKey || '').trim();
+        if (!key) throw new Error('Informe a chave de upload do Vercel.');
+        const blob = await uploadToVercelBlob(values.subtitle, key, 'subtitle');
+        movie.subtitleUrl = blob.url; delete movie.subtitle; delete movie.subtitleId;
+      } else movie.subtitle = values.subtitle;
     }
     if (editing && movie.url !== editing.url) movie.demo = false;
     $('#uploadStatus').textContent = 'Salvando no catálogo…';

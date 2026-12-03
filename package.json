@@ -11,12 +11,14 @@
     "start": "node server.mjs",
     "build:world": "esbuild ./world.jsx --bundle --minify --format=iife --outfile=world.bundle.js",
     "build:reader": "esbuild ./pdf-reader.js --bundle --minify --format=iife --outfile=pdf-reader.bundle.js && node -e \"require('node:fs').copyFileSync('node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs', 'pdf.worker.min.mjs')\"",
+    "build:blob": "esbuild ./vercel-blob-client.mjs --bundle --minify --format=iife --outfile=vercel-blob-client.js",
     "build": "npm run build:world && npm run build:reader",
-    "build:vercel": "npm run build && node build-static.mjs",
+    "build:vercel": "npm run build && npm run build:blob && node build-static.mjs",
     "test": "node --test server.test.mjs metadata.test.mjs recent-catalog.test.mjs variants.test.mjs",
     "check": "node --check app.js && node --check server.mjs && npm run build"
   },
   "dependencies": {
+    "@vercel/blob": "^2.9.0",
     "pdfjs-dist": "^6.5.438",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
