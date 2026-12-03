@@ -338,7 +338,7 @@ function bindWritingLegacyCollage(){
   });
 }
 /* Versão atual da colagem: pôsteres fixos, post-it e escrita diretamente nas linhas. */
-function bindWriting(){
+function bindWritingLegacyCurrent(){
   const collageHintText='Arraste as memórias. Escreva nas linhas ou adicione um post-it.';
   const form=$('#writingForm');if(!form)return;
   const area=form.elements.content,count=$('#writingCount'),book=$('.writing-layout'),collage=$('#writingCollage'),picker=$('#writingImages'),addText=$('#writingAddText'),draftKey=writingStorageKey()+':draft',draft=readJSON(draftKey,{});
@@ -366,6 +366,52 @@ function bindWriting(){
   form.onsubmit=event=>{event.preventDefault();const data=new FormData(form),content=String(data.get('content')||'').trim();if(!content&&!collageLine.trim()&&!collageItems.length){toast('Escreva alguma coisa ou adicione uma memória.',true);return}const notes=getWritings();notes.unshift({id:uid(),title:String(data.get('title')||'').trim(),content,collageLine,images:snapshot(),createdAt:new Date().toISOString()});try{localStorage.setItem(writingStorageKey(),JSON.stringify(notes));localStorage.removeItem(draftKey);toast('Seu texto e sua colagem foram guardados.');render()}catch{toast('Não foi possível guardar: a colagem está grande demais.',true)}};
   $$('[data-delete-writing]').forEach(button=>button.onclick=()=>{localStorage.setItem(writingStorageKey(),JSON.stringify(getWritings().filter(note=>note.id!==button.dataset.deleteWriting)));render()});
   $$('[data-open-writing]').forEach(button=>button.onclick=()=>{const note=getWritings().find(item=>item.id===button.dataset.openWriting);if(!note)return;turnPage('back',()=>{form.elements.title.value=note.title||'';area.value=note.content||'';collageLine=typeof note.collageLine==='string'?note.collageLine:'';collageItems=(Array.isArray(note.images)?note.images:[]).filter(item=>isWritingImage(item?.src)||isWritingText(item)).map(item=>({...item}));renderCollage();area.dispatchEvent(new Event('input'));window.scrollTo({top:form.getBoundingClientRect().top+scrollY-100,behavior:'smooth'})})});
+}
+/* Colagens em blocos independentes. Mantem o formato antigo (images/collageLine) legivel. */
+function bindWriting(){
+  const form=$('#writingForm');if(!form)return;
+  const area=form.elements.content,count=$('#writingCount'),book=$('.writing-layout'),box=$('.writing-collage-box'),draftKey=writingStorageKey()+':draft',draft=readJSON(draftKey,{});
+  const validItems=items=>(Array.isArray(items)?items:[]).filter(item=>isWritingImage(item?.src)||isWritingText(item)).map(item=>({...item})).slice(0,10);
+  const makeCollage=value=>({id:value?.id||uid(),line:typeof value?.line==='string'?value.line:'',items:validItems(value?.items??value?.images)});
+  const defaultImages=Array.isArray(draft.images)?draft.images:WRITING_POSTERS.map((poster,index)=>({...poster,id:uid(),x:22+index*28,y:34,w:27,r:index===0?-3:index===2?3:0}));
+  const draftCollages=Array.isArray(draft.collages)&&draft.collages.length?draft.collages.map(makeCollage):[makeCollage({line:draft.collageLine,items:defaultImages})];
+  let collages=draftCollages, maxCollages=8;
+  const snapshot=()=>collages.map(collage=>({id:collage.id,line:collage.line,items:collage.items.map(item=>({...item}))}));
+  const saveDraft=()=>{try{localStorage.setItem(draftKey,JSON.stringify({title:form.elements.title.value,content:area.value,collages:snapshot()}))}catch{toast('A colagem ficou grande demais. Remova uma imagem para continuar salvando.',true)}};
+  form.elements.title.value=draft.title||'';area.value=draft.content||'';
+  if($('#writingDate'))$('#writingDate').textContent=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long'});
+  const turnPage=(direction,action)=>{if(!book){action();return}book.classList.remove('turn-forward','turn-back');void book.offsetWidth;book.classList.add(direction==='back'?'turn-back':'turn-forward');setTimeout(action,360);setTimeout(()=>book.classList.remove('turn-forward','turn-back'),850)};
+  const addImages=async(index,input)=>{
+    const collage=collages[index],files=[...input.files].filter(file=>file.type.startsWith('image/')).slice(0,Math.max(0,10-collage.items.length));
+    if(!files.length){if(collage.items.length>=10)toast('Cada colagem aceita ate 10 memorias.',true);input.value='';return}
+    input.disabled=true;try{const sources=await Promise.all(files.map(writingImageData));sources.forEach((src,fileIndex)=>collage.items.push({id:uid(),src,x:28+(collage.items.length%3)*22,y:30+(collage.items.length%2)*30,w:34,r:(fileIndex%2?4:-4)}));renderCollages();saveDraft();toast(files.length===1?'Imagem adicionada a colagem.':files.length+' imagens adicionadas a colagem.')}catch(error){toast(error.message,true)}finally{input.value='';input.disabled=false}
+  };
+  const renderCollages=()=>{
+    const host=box.querySelector('#writingCollages');host.replaceChildren();
+    collages.forEach((collage,index)=>{
+      const block=document.createElement('section');block.className='writing-collage-block';block.dataset.collageIndex=String(index);
+      const header=document.createElement('header');const title=document.createElement('div');title.innerHTML='<b>COLAGEM '+(index+1)+'</b><small>Fotos, recortes e palavras neste bloco.</small>';const actions=document.createElement('div');actions.className='writing-collage-actions';
+      const imageLabel=document.createElement('label');imageLabel.className='writing-add-images';imageLabel.textContent='+ Adicionar imagens';const input=document.createElement('input');input.type='file';input.accept='image/*';input.multiple=true;input.hidden=true;input.onchange=()=>addImages(index,input);imageLabel.append(input);
+      const textButton=document.createElement('button');textButton.type='button';textButton.className='writing-add-text';textButton.textContent='+ Escrever';textButton.onclick=()=>{const text=window.prompt('Escreva uma frase para esta memoria:');if(text===null||!text.trim())return;if(collage.items.length>=10){toast('Cada colagem aceita ate 10 memorias.',true);return}collage.items.push({id:uid(),type:'text',text:text.trim().slice(0,280),x:50+(collage.items.length%2?18:-18),y:30+(collage.items.length%3)*25,w:30,r:collage.items.length%2?3:-3});renderCollages();saveDraft();toast('Texto adicionado a colagem.')};
+      actions.append(imageLabel,textButton);if(collages.length>1){const remove=document.createElement('button');remove.type='button';remove.className='writing-remove-collage';remove.textContent='Excluir bloco';remove.onclick=()=>{collages.splice(index,1);renderCollages();saveDraft()};actions.append(remove)}header.append(title,actions);block.append(header);
+      const canvas=document.createElement('div');canvas.className='writing-collage';canvas.classList.toggle('empty',!collage.items.length);
+      if(!collage.items.length){const empty=document.createElement('div');empty.className='writing-collage-empty';empty.innerHTML='<span>+</span><b>Este bloco esta vazio</b><small>Adicione imagens ou escreva uma frase.</small>';canvas.append(empty)}
+      collage.items.forEach((item,itemIndex)=>{
+        const figure=document.createElement('figure'),isText=isWritingText(item);figure.className=isText?'writing-photo writing-text':'writing-photo';figure.style.zIndex=String(10+itemIndex);figure.style.left=(Number(item.x)||50)+'%';figure.style.top=(Number(item.y)||50)+'%';figure.style.width=Math.max(18,Math.min(58,Number(item.w)||34))+'%';figure.style.transform='translate(-50%,-50%) rotate('+(Number(item.r)||0)+'deg)';
+        if(isText){const text=document.createElement('div');text.className='writing-text-content';text.textContent=item.text;figure.append(text)}else{const image=document.createElement('img');image.src=item.src;image.alt=item.title||'Imagem da colagem';image.draggable=false;figure.append(image)}
+        let startX=0,startY=0,originX=0,originY=0;figure.onpointerdown=event=>{event.preventDefault();figure.setPointerCapture(event.pointerId);startX=event.clientX;startY=event.clientY;originX=Number(item.x)||50;originY=Number(item.y)||50;figure.classList.add('dragging')};figure.onpointermove=event=>{if(!figure.hasPointerCapture(event.pointerId))return;const rect=canvas.getBoundingClientRect();item.x=Math.max(5,Math.min(95,originX+(event.clientX-startX)/rect.width*100));item.y=Math.max(7,Math.min(93,originY+(event.clientY-startY)/rect.height*100));figure.style.left=item.x+'%';figure.style.top=item.y+'%'};figure.onpointerup=event=>{if(figure.hasPointerCapture(event.pointerId))figure.releasePointerCapture(event.pointerId);figure.classList.remove('dragging');saveDraft()};canvas.append(figure);
+      });
+      const line=document.createElement('textarea');line.className='writing-collage-line';line.maxLength=500;line.placeholder='Escreva aqui nas linhas...';line.value=collage.line;line.setAttribute('aria-label','Escrever nas linhas da colagem '+(index+1));line.oninput=()=>{collage.line=line.value;saveDraft()};canvas.append(line);const hint=document.createElement('small');hint.textContent='Arraste as memorias. Use este bloco para uma colagem diferente.';block.append(canvas,hint);host.append(block);
+    });
+  };
+  box.querySelector('header').innerHTML='<div><b>COLAGENS DE MEMORIAS</b><small>Crie varios bloquinhos com fotos, recortes e palavras.</small></div>';
+  const addCollage=document.createElement('button');addCollage.type='button';addCollage.id='writingAddCollage';addCollage.className='writing-add-text';addCollage.textContent='+ Nova colagem';addCollage.onclick=()=>{if(collages.length>=maxCollages){toast('Voce pode criar ate '+maxCollages+' colagens.',true);return}collages.push(makeCollage({}));renderCollages();saveDraft();box.querySelector('.writing-collage-block:last-child')?.scrollIntoView({behavior:'smooth',block:'center'});};box.querySelector('header').append(addCollage);
+  const oldCollage=box.querySelector('#writingCollage');if(oldCollage)oldCollage.remove();const host=document.createElement('div');host.id='writingCollages';const oldHint=[...box.children].find(child=>child.tagName==='SMALL');box.insertBefore(host,oldHint||null);if(oldHint)oldHint.textContent='Arraste as memorias. Cada bloco pode ter sua propria colagem.';
+  area.oninput=()=>{count.textContent=(area.value.trim()?area.value.trim().split(/\s+/).length:0)+' palavras';saveDraft()};form.elements.title.oninput=saveDraft;area.dispatchEvent(new Event('input'));renderCollages();
+  $$('[data-writing-prompt]').forEach(button=>button.onclick=()=>turnPage('forward',()=>{area.value=(area.value?area.value+'\n\n':'')+button.dataset.writingPrompt;area.dispatchEvent(new Event('input'));area.focus()}));
+  form.onsubmit=event=>{event.preventDefault();const data=new FormData(form),content=String(data.get('content')||'').trim(),savedCollages=snapshot();if(!content&&!savedCollages.some(collage=>collage.line.trim()||collage.items.length)){toast('Escreva alguma coisa ou adicione uma memoria.',true);return}const notes=getWritings();notes.unshift({id:uid(),title:String(data.get('title')||'').trim(),content,collages:savedCollages,images:savedCollages.flatMap(collage=>collage.items),collageLine:savedCollages.map(collage=>collage.line).filter(Boolean).join('\n\n'),createdAt:new Date().toISOString()});try{localStorage.setItem(writingStorageKey(),JSON.stringify(notes));localStorage.removeItem(draftKey);toast('Seu texto e suas colagens foram guardados.');render()}catch{toast('Nao foi possivel guardar: a colagem esta grande demais.',true)}};
+  $$('[data-delete-writing]').forEach(button=>button.onclick=()=>{localStorage.setItem(writingStorageKey(),JSON.stringify(getWritings().filter(note=>note.id!==button.dataset.deleteWriting)));render()});
+  $$('[data-open-writing]').forEach(button=>button.onclick=()=>{const note=getWritings().find(item=>item.id===button.dataset.openWriting);if(!note)return;turnPage('back',()=>{form.elements.title.value=note.title||'';area.value=note.content||'';collages=Array.isArray(note.collages)&&note.collages.length?note.collages.map(makeCollage):[makeCollage({line:note.collageLine,items:note.images})];renderCollages();area.dispatchEvent(new Event('input'));window.scrollTo({top:form.getBoundingClientRect().top+scrollY-100,behavior:'smooth'})})});
 }
 const BOOKS = [
   {id:'dom-casmurro',title:'Dom Casmurro',author:'Machado de Assis',year:'1899',tone:'lagoon'},
@@ -586,8 +632,8 @@ function releaseMedia() { mediaURLs.forEach(url=>URL.revokeObjectURL(url)); medi
 function updatePlayerFavorite() { $('#playerFavorite').innerHTML = icon(state[activeMovie?.id]?.fav?'check':'heart') + (state[activeMovie?.id]?.fav?'Na minha lista':'Minha lista'); }
 let mediaGeneration=0, mediaInfo=null, mediaFileId=null;
 function isSafariBrowser(){
- const agent=navigator.userAgent||'';
- return /Safari/i.test(agent)&&!/(Chrome|Chromium|CriOS|FxiOS|EdgiOS)/i.test(agent);
+ // As variantes do servidor ja sao MP4 H.264/AAC; HLS nao e gerado para cada job.
+ return false;
 }
 function preferredMediaHeight(available,sourceHeight){
  const saved=Number(localStorage.getItem('cineplay:quality'));
