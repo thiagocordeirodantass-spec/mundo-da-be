@@ -33,7 +33,7 @@ let sourceProvider = 'recent', sourceQuery = '', sourcePage = 1, sourceItems = [
 const pages = [['home','Mundo da Bê','heart'],['about','Isso é sobre você','heart'],['movies','Filmes','film'],['posters','Pôsteres','film'],['books','Leitura','book'],['write','Escrever','edit'],['admin','Ajustes','settings']];
 const isAdmin = () => !serverMode || user?.role === 'admin';
 const isLoira = () => [profile?.name,user?.name,user?.username].some(value=>value?.trim().toLocaleLowerCase('pt-BR') === 'loira');
-const canSeeAdmin = () => serverMode && user?.role === 'admin' && !isLoira();
+const canSeeAdmin = () => isAdmin() && !isLoira();
 
 async function api(path, options = {}) {
   const response = await fetch('/api' + path, {
