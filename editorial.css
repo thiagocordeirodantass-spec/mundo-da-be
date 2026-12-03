@@ -463,6 +463,9 @@ body.ocean-home .island-scene>i:not(.island-collage){opacity:.84}
 .writing-note-photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:11px 0}.writing-note-photos img{display:block;width:100%;height:56px;border:3px solid #fffaf0;object-fit:cover;box-shadow:0 4px 9px #4f402c35}
  @media(max-width:800px){.writing-collage-box{margin-inline:-8px;padding:11px}.writing-collage-box>header{align-items:flex-start;flex-direction:column}.writing-collage-actions{width:100%;flex-direction:column;align-items:stretch}.writing-add-images,.writing-add-text{width:100%}.writing-collage{height:340px}.writing-collage.empty{height:155px}.writing-photo{padding:5px 5px 27px}.writing-photo-controls button{width:25px;height:23px}.writing-note-photos{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
+/* Texto escrito diretamente nas linhas da colagem. */
+.writing-collage-line{position:absolute;z-index:90;right:6%;bottom:12px;left:6%;width:88%;height:74px;padding:4px 8px;border:0;border-bottom:1px solid #7c9d914d;border-radius:0;background:repeating-linear-gradient(0deg,transparent 0 27px,#6d9b904d 28px 29px);color:#234c48;resize:none;outline:0;font:italic 18px/28px Georgia,serif}.writing-collage-line::placeholder{color:#71817c99}.writing-collage-line:focus{box-shadow:0 2px 0 #147a7640}.writing-photo-controls{display:none!important}
+
 /* Atelie de escrita: interface limpa, legivel e sem o antigo efeito de livro escuro. */
 .writing-world{overflow:visible;background:linear-gradient(180deg,#062c35 0 520px,#dfe9e4 520px 100%);color:#173d3d}
 .writing-hero{min-height:500px;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);padding:80px clamp(32px,7vw,110px);border:0;border-radius:0;background:radial-gradient(circle at 82% 22%,#efcf7540,transparent 24%),radial-gradient(circle at 8% 78%,#54c8bf25,transparent 28%),linear-gradient(125deg,#063944,#092b36 60%,#34283f);box-shadow:inset 0 -1px #d9bf6950}
