@@ -31,7 +31,7 @@ let editing = null, sourceMode = 'file', uploading = false, detailsId, activeMov
 let room = null, roomEvents = null, localRoomChannel = null, applyingUntil = 0, pendingRoomState = null;
 let progressSavedAt = 0, progressTimer, syncTimer, tmdbResults = [];
 let sourceProvider = 'recent', sourceQuery = '', sourcePage = 1, sourceItems = [], sourceRequest = 0, importingSources = false;
-const pages = [['home','Mundo da Bê','heart'],['about','Isso é sobre você','heart'],['movies','Filmes','film'],['posters','Pôsteres','film'],['books','Leitura','book'],['write','Escrever','edit'],['admin','Ajustes','settings']];
+const pages = [['home','Mundo da Bê','heart'],['about','Isso é sobre você','heart'],['movies','Filmes','film'],['posters','Pôsteres','film'],['books','Leitura','book'],['reforma-tributaria','Reforma Tributária','book'],['write','Escrever','edit'],['admin','Ajustes','settings']];
 const isAdmin = () => !serverMode || user?.role === 'admin';
 const isLoira = () => [profile?.name,user?.name,user?.username].some(value=>value?.trim().toLocaleLowerCase('pt-BR') === 'loira');
 const canSeeAdmin = () => isAdmin() && !isLoira();
@@ -152,7 +152,7 @@ function showApp() {
   $('#footerMode').textContent = serverMode ? 'Um mundo feito para a Bê.' : 'Modo local · palavras e memórias neste navegador';
   $('#logout').hidden = !serverMode || !authRequired; $('#topAdd').hidden = !canSeeAdmin();
   $('#nav').innerHTML = pages.filter(([id]) => id !== 'admin' || canSeeAdmin()).map(([id,label,glyph]) => '<a href="#' + id + '" data-page="' + id + '"' + (id === 'admin' ? ' class="admin-link"' : '') + '>' + icon(glyph) + '<span>' + label + '</span></a>').join('');
-  const mobile = [['home','Mundo','heart'],['about','Você','heart'],['movies','Filmes','film'],['posters','Pôsteres','film'],['books','Leitura','book'],['write','Escrever','edit'],...(canSeeAdmin() ? [['admin','Ajustes','settings']] : [])];
+  const mobile = [['home','Mundo','heart'],['about','Você','heart'],['movies','Filmes','film'],['posters','Pôsteres','film'],['books','Leitura','book'],['reforma-tributaria','Reforma Tributária','book'],['write','Escrever','edit'],...(canSeeAdmin() ? [['admin','Ajustes','settings']] : [])];
   $('#mobileNav').innerHTML = mobile.map(([id,label,glyph]) => '<a href="#' + id + '" data-page="' + id + '">' + icon(glyph) + label + '</a>').join('');
   showDailyLoveMessage();
 }
@@ -247,6 +247,24 @@ function favoriteBookCard(book){
 function renderBooks() {
   const recent=BOOKS.map(book=>({...book,page:Number(localStorage.getItem('cineplay.book.'+book.id))||0})).sort((a,b)=>b.page-a.page)[0];
   return '<div class="reading-sanctuary reading-cover-wall"><section class="reading-hero"><div><span>A BIBLIOTECA PARTICULAR DA BÊ</span><h1>Escolha uma capa.<br>Entre na história.</h1><p>Todos os livros abrem aqui dentro, guardam a página e esperam exatamente de onde você parou.</p><label class="reading-search">'+icon('search')+'<input id="bookSearch" type="search" placeholder="Buscar livro ou autor…" autocomplete="off"></label></div><aside><b>'+(BE_FAVORITE_BOOKS.length+BOOKS.length)+'</b><span>livros para<br>abrir e guardar</span></aside></section>'+(recent&&recent.page?'<section class="continue-reading"><div><span>SEU MARCADOR ESTÁ AQUI</span><h2>'+esc(recent.title)+'</h2><p>'+esc(recent.author)+' · página '+(recent.page+1)+'</p></div><button class="button primary" data-read-book="'+esc(recent.id)+'">Continuar leitura '+icon('arrow')+'</button></section>':'')+'<section class="personal-shelf"><header><div><span>OS LIVROS DELA</span><h2>Histórias escolhidas para a Bê</h2></div><p>Clique na capa para abrir.</p></header><div class="be-favorites-grid">'+BE_FAVORITE_BOOKS.map(favoriteBookCard).join('')+'</div></section><section class="classic-library"><header><div><span>MAIS HISTÓRIAS NA ESTANTE</span><h2 id="bookHeading">Capas para escolher sem pressa</h2><p id="bookSummary">'+BOOKS.length+' obras · sua página fica salva neste dispositivo</p></div><div class="reader-feature-list"><b>✦ Marcar</b><b>♡ Continuar</b><b>Aa Ajustar</b></div></header><div id="bookResults" class="book-shelf">'+BOOKS.map(bookCard).join('')+'</div></section></div>';
+}
+function renderIndustryTax() {
+  const volumes = INDUSTRY_TAX_BOOKS.map(book => `<article class="tax-volume">
+      <h2>${esc(book.title)}</h2>
+      <p>${esc(book.summary)}</p>
+      <button class="button primary small" data-read-book="${esc(book.id)}"
+        aria-label="Abrir volume: ${esc(book.title)}">
+        Abrir volume ${icon('arrow')}
+      </button>
+    </article>`).join('');
+  return `<section class="tax-module" aria-labelledby="taxHeading">
+    <div class="page-heading"><div>
+      <h1 id="taxHeading">Reforma Tributária na indústria</h1>
+      <p>Seis volumes para entender as mudanças, calcular seus efeitos e preparar a operação industrial.</p>
+    </div></div>
+    <div class="tax-volumes">${volumes}</div>
+    <p class="hint">Material didático original. Os exemplos usam valores hipotéticos; valide o enquadramento e as regras vigentes para cada operação.</p>
+  </section>`;
 }
 function renderAbout(){
   const photos=Array.from({length:12},(_,i)=>'./assets/about-be/be-'+String(i+1).padStart(2,'0')+'.jpg');
@@ -435,6 +453,16 @@ function captureBookSelection(){const selection=getSelection(),body=$('#bookRead
 function applyBookHighlight(color){if(!pendingHighlight||pendingHighlight.end<=pendingHighlight.start){toast('Selecione um trecho do texto primeiro.',true);return;}const marks=pageHighlights();marks.push({...pendingHighlight,color});localStorage.setItem(highlightKey(),JSON.stringify(marks));showReaderPage(readerPage);toast('Trecho marcado.');}
 async function openBook(id) {
   const dialog=$('#bookReader'),body=$('#bookReaderText'),title=$('#bookReaderTitle'),meta=$('#bookReaderMeta');
+  const volume = INDUSTRY_TAX_BOOKS.find(book => book.id === id);
+  if (volume) {
+    title.textContent = volume.title;
+    meta.textContent = 'Reforma Tributária na indústria · Guia didático';
+    readerBook = id;
+    readerPages = volume.pages;
+    dialog.showModal();
+    showReaderPage(Number(localStorage.getItem('cineplay.book.' + id)) || 0);
+    return;
+  }
   const selected=BOOKS.find(book=>book.id===id); if(!selected)return;
   title.textContent=selected.title; meta.textContent=selected.author+' · '+selected.year; body.textContent='Abrindo as páginas…'; dialog.showModal();
   try { const book=await api('/books/'+encodeURIComponent(id)); title.textContent=book.title; meta.textContent=book.author+' · '+book.year+' · '+book.source; readerBook=id;readerPages=splitBook(book.content);showReaderPage(Number(localStorage.getItem('cineplay.book.'+id))||0); }
@@ -509,7 +537,7 @@ function render() {
   $('#app').classList.toggle('home-immersive', page === 'home');
   $$('[data-page]').forEach(link => { const active = link.dataset.page === page; link.classList.toggle('active',active); if(active) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current'); });
   $('#pageLabel').textContent = pages.find(([id]) => id === page)?.[1] || 'Início';
-  $('#main').innerHTML = page === 'home' ? renderWorld() : page === 'about' ? renderAbout() : page === 'movies' ? renderMermaidFilms() : page === 'posters' ? renderPosters() : page === 'books' ? renderBooks() : page === 'write' ? renderWriting() : page === 'admin' ? renderAdmin() : renderWorld();
+  $('#main').innerHTML = page === 'home' ? renderWorld() : page === 'about' ? renderAbout() : page === 'movies' ? renderMermaidFilms() : page === 'posters' ? renderPosters() : page === 'books' ? renderBooks() : page === 'reforma-tributaria' ? renderIndustryTax() : page === 'write' ? renderWriting() : page === 'admin' ? renderAdmin() : renderWorld();
   if ($('#beWorldRoot') && window.mountBeWorld) window.mountBeWorld($('#beWorldRoot')); else if (window.unmountBeWorld) window.unmountBeWorld();
   if ($('#sortFilter')) { $('#sortFilter').value = sort; $('#sortFilter').onchange = event => { sort = event.target.value; render(); }; }
   bindPageForms();
@@ -527,7 +555,7 @@ function render() {
   bindWriting();
   if ($('#filmCollectionLink')) $('#filmCollectionLink').onclick=()=>$('#filmStories')?.scrollIntoView({behavior:'smooth',block:'start'});
   $$('[data-poster]').forEach(button=>button.onclick=()=>openPoster(button.dataset.poster));
-  if(page!=='movies')mountRecent();
+  if(page!=='movies' && page!=='reforma-tributaria')mountRecent();
   if (page === 'discover' && !$('#search').value.trim()) loadSources();
 }
 async function route() {

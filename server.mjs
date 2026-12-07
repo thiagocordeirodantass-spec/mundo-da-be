@@ -522,6 +522,7 @@ export async function startServer(options = {}) {
     let target;
     if (pathname === '/' || pathname === '/index.html') target = path.join(ROOT, 'index.html');
     else if (pathname === '/styles.css' || pathname === '/themes.css' || pathname === '/exhibit.css' || pathname === '/gallery.css' || pathname === '/reader.css' || pathname === '/bookmark.css' || pathname === '/bookmark-art.css' || pathname === '/editorial.css' || pathname === '/app.js' || pathname === '/vercel-blob-client.js' || pathname === '/world.bundle.js' || pathname === '/pdf-reader.bundle.js' || pathname === '/pdf.worker.min.mjs') target = path.join(ROOT, pathname.slice(1));
+    else if (pathname === '/reforma-industria.js') target = path.join(ROOT, 'reforma-industria.js');
     else if (pathname.startsWith('/assets/')) {
       const relative = pathname.slice('/assets/'.length);
       if (!relative || relative.split('/').some(segment => !segment || segment.startsWith('.')) || !own(MIME, path.extname(relative).toLowerCase()) || ['.html', '.js'].includes(path.extname(relative).toLowerCase())) fail(404, 'Arquivo não encontrado.');

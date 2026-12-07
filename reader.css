@@ -2,3 +2,29 @@
 @media(max-width:600px){.be-page-reader{width:100%;height:100dvh;border:0;border-radius:0}.be-page-reader>header{height:76px;padding:9px 13px}.be-page-reader>header span{font-size:5px;letter-spacing:1.6px}.be-page-reader>header h2{font-size:13px;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.be-page-reader>header p{font-size:7px}.reader-close{width:34px;height:34px}.be-page-reader>main{height:calc(100% - 140px);padding:8px 6px;background:#22292c}.be-page-reader canvas{box-shadow:none}.be-page-reader>footer{height:64px;padding:7px 8px;grid-template-columns:56px 1fr 56px;gap:4px}.be-page-reader>footer button{font-size:21px;padding:7px}.be-page-reader>footer button span{display:none}.reader-status{font-size:11px}.reader-progress-label{font-size:6px}}
 .be-page-reader>header{gap:16px}.pdf-ink-tools{display:flex;gap:6px;margin-left:auto}.pdf-ink-tools button{padding:8px 10px;border:1px solid #ffffff24;border-radius:18px;background:#ffffff08;color:#d9e7e4;font-size:8px}.pdf-ink-tools button.active{background:#d7c16f;color:#102d31;border-color:#d7c16f}.reader-page-stack{position:relative;transform-style:preserve-3d}.reader-page-stack canvas{display:block}.reader-page-stack .reader-ink{position:absolute;inset:0;background:transparent;box-shadow:none;touch-action:none;cursor:crosshair}.reader-page-stack .reader-ink.eraser{cursor:not-allowed}.reader-page-stack.turn-forward{transform-origin:left center;animation:pdfTurnForward .58s}.reader-page-stack.turn-back{transform-origin:right center;animation:pdfTurnBack .58s}@keyframes pdfTurnForward{0%{opacity:.25;transform:perspective(1400px) rotateY(67deg) scaleX(.82)}100%{opacity:1;transform:rotateY(0)}}@keyframes pdfTurnBack{0%{opacity:.25;transform:perspective(1400px) rotateY(-67deg) scaleX(.82)}100%{opacity:1;transform:rotateY(0)}}
 @media(max-width:700px){.be-page-reader>header{height:112px;align-items:flex-start}.pdf-ink-tools{position:absolute;left:10px;right:10px;top:72px;overflow:auto}.pdf-ink-tools button{white-space:nowrap}.be-page-reader>main{height:calc(100% - 176px)}}
+
+.tax-volumes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.tax-volume {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.tax-volume h2 { margin: 0; font-size: 1.2rem; }
+.tax-volume p { margin: 0; line-height: 1.55; }
+.tax-volume .button { margin-top: auto; }
+
+@media (max-width: 600px) {
+  .mobile-nav a[data-page="reforma-tributaria"] { text-align: center; }
+}

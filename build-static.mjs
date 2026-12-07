@@ -4,6 +4,7 @@ const output = new URL('./dist/', import.meta.url);
 const files = [
   'index.html',
   'app.js',
+  'reforma-industria.js',
   'vercel-blob-client.js',
   'world.bundle.js',
   'pdf-reader.bundle.js',
