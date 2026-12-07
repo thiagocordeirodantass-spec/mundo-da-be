@@ -154,5 +154,137 @@ Homologação: valide XML e apuração por cenário, rode fechamento paralelo e 
 
 Operação: monitore rejeições, créditos pendentes, divergências de caixa e margem real. Revise tabelas fiscais e cronograma conforme atos vigentes. Referências de base: EC 132/2023, LC 214/2025 e LC 227/2026.`
     ]
+  },
+  {
+    id: 'reforma-alimentos',
+    title: 'Alimentos e bebidas: da receita ao SKU',
+    summary: 'Composição, cesta básica, bebidas e cenários de preço por produto.',
+    pages: [
+      `1. Classifique o produto, não a fábrica
+
+Uma mesma indústria pode vender itens com tratamento distinto. Separe alimentos da cesta básica, outros produtos com redução prevista e itens sujeitos à regra geral. Valide a descrição e a classificação fiscal em conjunto com os anexos legais. O nome usado no supermercado não é suficiente.
+
+Monte uma ficha de cada SKU: ingredientes, concentração, apresentação, peso, NCM, tratamento validado e data de vigência. Peça ao time de desenvolvimento que sinalize alterações de fórmula antes da primeira nota da nova versão.`,
+      `2. Compare duas linhas da mesma fábrica
+
+Uma indústria tem um alimento de saída desonerada e uma bebida cuja incidência precisa ser validada também para o Imposto Seletivo. Não projete os dois itens com a mesma carga. Separe embalagem, logística, descontos e créditos por linha. Num kit promocional, documente os itens e os valores em vez de aplicar automaticamente a regra de um produto ao conjunto.
+
+Projete a margem por canal: uma rede que pode usar créditos negocia com parâmetros diferentes dos de um consumidor final. Mostre preço de nota, receita líquida e custo líquido separadamente.`,
+      `3. Exercício: troca de fornecedor
+
+Se a embalagem custa R$ 12 mil e gera R$ 2 mil de crédito aproveitável, o custo líquido é R$ 10 mil. Uma segunda proposta de R$ 10,8 mil sem crédito custa R$ 800 a mais na comparação nominal líquida. Antes de decidir, inclua perdas por embalagem, prazo de entrega e dias para aproveitamento do crédito.
+
+Referência de estudo: LC 214/2025, anexos de alimentos e disciplina do Imposto Seletivo.`
+    ]
+  },
+  {
+    id: 'reforma-metal',
+    title: 'Metalurgia, máquinas e autopeças',
+    summary: 'Sucata, encomendas, ferramentas e investimento em capacidade produtiva.',
+    pages: [
+      `1. Matéria-prima, sucata e rastreabilidade
+
+Separe compra de aço, compra de sucata, remessa de material de terceiros e venda de aparas próprias. Classifique a natureza da etapa e o vendedor. Não replique automaticamente diferimento ou outros tratamentos históricos do ICMS no IBS e na CBS. Eventuais regras de crédito presumido exigem comprovação das condições e da origem da compra.
+
+Cruze pesagem, lote e nota. Se entram 10 toneladas e saem 8,8 em peças, explique o restante entre aparas recuperáveis, material em processo e perdas. Esse controle permite reconciliar estoque e documentos mesmo quando a sobra é vendida depois.`,
+      `2. Ferramental do cliente e industrialização
+
+Uma montadora fornece um molde à fabricante de autopeças. Registre quem tem a propriedade, quem paga o desenvolvimento e em que condições o molde retorna. A nota das peças, a cobrança do desenvolvimento e a movimentação do molde precisam ser analisadas conforme os fatos de cada etapa.
+
+Se a fabricante contrata um terceiro para a pintura, a documentação deve mostrar de quem são as peças e os insumos, quem contrata o serviço e onde ocorre a entrega. Monte testes com retorno parcial, refugo e envio direto à linha de montagem.`,
+      `3. Investimento: compre capacidade, não só a máquina
+
+Compare duas alternativas por peças boas por hora, manutenção, consumo e tempo parado. Uma máquina de R$ 300 mil com R$ 50 mil de crédito recuperável tem custo fiscal líquido ilustrativo de R$ 250 mil, mas o desembolso inicial pode chegar a R$ 300 mil. Estime a diferença entre essas datas no fluxo de caixa.
+
+Entregável do estudo: planilha com custo unitário antes e depois, capacidade mínima para justificar a aquisição e cenário de atraso no aproveitamento de créditos.`
+    ]
+  },
+  {
+    id: 'reforma-textil',
+    title: 'Têxtil, confecção e canais de venda',
+    summary: 'Facção, insumos, lojas próprias, marketplaces e trocas.',
+    pages: [
+      `1. Da fibra à peça pronta
+
+Desenhe a cadeia de fio, tecido, tingimento, corte, costura e acabamento. Diferencie a compra de um produto pronto da contratação de uma etapa industrial sobre bens próprios. Nas remessas a facções, controle lotes, terceiros, sobras e devoluções. Valide o documento e a remuneração de cada participante.
+
+Em uma ordem de 300 peças, acompanhe quantas foram aprovadas, quantas precisam de retrabalho e quanto tecido sobrou. Não confunda o retorno de material do encomendante com um novo fornecimento de tecido pelo contratado.`,
+      `2. Atacado, loja e marketplace
+
+Identifique o vendedor na nota e o recebedor do pagamento em cada canal. Num marketplace, separe receita da mercadoria, comissão da plataforma e frete. Observe que o repasse líquido da plataforma não é automaticamente a base fiscal da venda. Diferencie descontos pagos pelo lojista dos subsidiados pelo canal.
+
+Exemplo gerencial: venda por R$ 200, comissão de R$ 22, frete subsidiado pelo vendedor de R$ 13 e custo líquido de R$ 85 deixam R$ 80 antes dos demais tributos e despesas. Essa conta ajuda a comparar canais, mas não substitui a determinação legal da base.`,
+      `3. Troca no balcão e devolução online
+
+Quando uma compra volta, identifique se houve troca sem reembolso, devolução com estorno ou cancelamento antes da circulação. Vincule a ocorrência ao pedido, ao documento original e ao evento financeiro correspondente. Na troca por outro modelo, documente separadamente os movimentos que o procedimento fiscal exigir.
+
+Teste uma compra de três peças com devolução de uma e desconto aplicado ao pedido inteiro. A empresa precisa identificar o valor atribuível à peça devolvida e fechar corretamente estoque, nota e reembolso.`
+    ]
+  },
+  {
+    id: 'reforma-logistica',
+    title: 'Fretes, depósitos e entregas industriais',
+    summary: 'Custos de transporte, destino, centros de distribuição e provas de entrega.',
+    pages: [
+      `1. Quem contrata o frete?
+
+Em cada venda, registre quem contrata o transportador, quem recebe o documento e se o frete é cobrado pela fábrica como parte da operação. Frete incluído no fornecimento e serviço de transporte contratado separadamente precisam ser analisados nos respectivos documentos. Não use apenas a sigla comercial do contrato para decidir a base ou o crédito.
+
+Exemplo: em uma venda de R$ 30 mil com R$ 2 mil cobrados pelo fornecedor como parte da entrega, o fiscal deve verificar a inclusão desses R$ 2 mil na base. Se o comprador contrata diretamente a transportadora, examine a contratação como evento separado, sem duplicar a cobrança.`,
+      `2. Centros de distribuição e entregas diretas
+
+Mapeie saída de fábrica, trânsito, armazenagem e entrega efetiva. Uma transferência entre filiais e uma venda de uma empresa para outra do mesmo grupo não são a mesma operação. Armazém de terceiros também não é automaticamente estabelecimento do fabricante: registre a posse e a titularidade dos bens.
+
+Teste faturamento para um endereço com entrega em outro, devolução direta ao centro de distribuição e pedido despachado em dois lotes. Compare a identificação do destino no cadastro, no XML e na prova de entrega.`,
+      `3. Conciliação de transporte
+
+Vincule a NF-e aos documentos de transporte aplicáveis, ao pedido e ao comprovante de entrega. Extraia diferenças de quantidade e de valor, fretes repetidos e serviços autorizados que não foram pagos. Investigue a causa antes de apropriar um crédito ausente ou corrigir o destino.
+
+Exercício: selecione dez entregas reais, sendo três com ocorrência, e reconstrua a jornada de cada uma. Mantenha no controle o documento, o responsável e a próxima ação.`
+    ]
+  },
+  {
+    id: 'reforma-devolucoes',
+    title: 'Devoluções, garantias e ajustes de notas',
+    summary: 'Primeira venda, retorno físico, abatimento e operações na virada de regime.',
+    pages: [
+      `1. Separe os eventos antes de emitir
+
+Uma devolução física não é o mesmo que cancelar uma operação nem que conceder um abatimento sem receber o produto. Classifique o motivo e a cronologia. Determine quais documentos e eventos são admitidos para o caso pela regulamentação e pela versão vigente da nota técnica. Em garantia, separe remessa para reparo, retorno e eventual substituição.
+
+Ao receber uma peça avariada, preserve o vínculo com a nota de venda e a ordem de assistência. Confirme se houve reembolso e se a peça volta ao estoque, fica em quarentena ou vira perda.`,
+      `2. Exercício: devolução parcial
+
+Uma nota vende 20 unidades por R$ 200 de base cada, sem desconto nem frete. O cliente devolve 5. O valor-base proporcional é R$ 1.000. Isso não significa emitir a devolução pela alíquota de uma venda nova: confirme a vinculação e os valores fiscais que devem ser ajustados conforme o documento original e as regras aplicáveis.
+
+Registre separadamente o movimento de estoque, o crédito financeiro e o reflexo tributário. Se um desses controles não fechar, pare a conciliação para identificar divergência de quantidade, arredondamento ou duplicidade.`,
+      `3. Operações que atravessam a transição
+
+Uma venda pode ocorrer sob uma regra e ser devolvida depois da entrada em vigor de outra. Guarde XML, itens, tributos e eventos da operação original. Não deixe o ERP preencher automaticamente a tributação de hoje sem considerar o histórico. Homologue notas de débito e crédito, quando cabíveis, e reprocessamento sem duplicidade.
+
+Referência de estudo: orientações da Receita Federal sobre NF-e divulgadas em 4 de dezembro de 2026, que tratam também de ajustes e operações anteriores à vigência de IBS e CBS.`
+    ]
+  },
+  {
+    id: 'reforma-apuracao',
+    title: 'Apuração assistida, auditoria e indicadores',
+    summary: 'Como conferir débitos e créditos, organizar evidências e acompanhar o fechamento.',
+    pages: [
+      `1. Concilie três visões da mesma operação
+
+Compare a visão fiscal (documentos e eventos), a financeira (pagamento e recebimento) e a contábil (razão e estoque). A apuração assistida usa dados fiscais para apresentar valores a conferir; não substitui o controle interno. Separe IBS e CBS e preserve a competência e o motivo de cada ajuste.
+
+Comece pelas chaves de documentos: se um lançamento não possui nota encontrada, classifique se a causa é integração, erro de cadastro, documento inexistente ou evento ainda não processado. Nunca recrie automaticamente um lançamento para fazer o total bater.`,
+      `2. Exercício com crédito pendente
+
+No fechamento, o ERP mostra CBS a débito de R$ 18 mil e créditos estimados de R$ 14 mil. A apuração reconhece por ora R$ 11 mil em créditos. Mantidas as outras hipóteses, o saldo ilustrativo reconhecido é R$ 7 mil, não R$ 4 mil. Localize os R$ 3 mil de diferença por documento, verifique os requisitos e acompanhe a disponibilidade.
+
+Faça a mesma análise em separado para o IBS. Uma divergência de prazo tem tratamento gerencial diferente de uma divergência definitiva de enquadramento.`,
+      `3. Indicadores úteis para a fábrica
+
+Acompanhe percentual de notas rejeitadas, saldo de crédito ainda não disponível, prazo de regularização, margem líquida por produto e diferenças entre apuração e contabilidade. Use metas internas e investigue evolução, em vez de comparar filiais sem ajustar pelo perfil das operações.
+
+Monte um dossiê por competência: extrações utilizadas, explicação das diferenças, responsável, evidência de resolução e validação final. Referências de estudo: LC 214/2025, LC 227/2026 e orientações da Receita Federal e do CGIBS sobre apuração e documentos fiscais.`
+    ]
   }
 ];

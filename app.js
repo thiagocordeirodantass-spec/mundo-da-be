@@ -260,7 +260,7 @@ function renderIndustryTax() {
   return `<section class="tax-module" aria-labelledby="taxHeading">
     <div class="page-heading"><div>
       <h1 id="taxHeading">Reforma Tributária na indústria</h1>
-      <p>Seis volumes para entender as mudanças, calcular seus efeitos e preparar a operação industrial.</p>
+      <p>${INDUSTRY_TAX_BOOKS.length} volumes para entender as mudanças, calcular seus efeitos e preparar a operação industrial.</p>
     </div></div>
     <div class="tax-volumes">${volumes}</div>
     <p class="hint">Material didático original. Os exemplos usam valores hipotéticos; valide o enquadramento e as regras vigentes para cada operação.</p>
