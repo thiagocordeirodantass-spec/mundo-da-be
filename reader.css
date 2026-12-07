@@ -18,12 +18,23 @@
   padding: 22px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: var(--panel);
+  background: #102b36;
+  color: #fff7e8;
 }
 
+.tax-module .page-heading h1 { color: #fff7e8; }
+.tax-module .page-heading p,
+.tax-module > .hint { color: #d0e6e9; }
 .tax-volume h2 { margin: 0; font-size: 1.2rem; }
-.tax-volume p { margin: 0; line-height: 1.55; }
+.tax-volume p { margin: 0; color: #d0e6e9; line-height: 1.55; }
 .tax-volume .button { margin-top: auto; }
+
+#bookReader .book-reader-text {
+  background: #f6f0e5;
+  color: #24363a;
+}
+
+#bookReader .book-reader-footer { color: #3b4d52; }
 
 @media (max-width: 600px) {
   .mobile-nav a[data-page="reforma-tributaria"] { text-align: center; }
