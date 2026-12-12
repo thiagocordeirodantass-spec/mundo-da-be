@@ -89,4 +89,79 @@ body.pdf-reader-open{position:fixed!important;right:0!important;left:0!important
 @media (max-width: 700px) {
   .reader-ribbon[data-theme="tinker"] { width: 32px; }
   .reader-ribbon[data-theme="tinker"] i { width: 32px; height: 76px; }
+
+  .be-page-reader[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    height: 100dvh;
+    margin: 0;
+  }
+
+  .be-page-reader > header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    gap: 4px 8px;
+    height: auto;
+    padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 6px max(8px, env(safe-area-inset-left));
+  }
+
+  .be-page-reader .reader-title { max-width: none; min-width: 0; }
+  .be-page-reader .reader-title > span { display: none; }
+  .be-page-reader > header h2 { max-width: none !important; font-size: 15px; }
+  .be-page-reader > header p { font-size: 11px; }
+  .be-page-reader .reader-head-actions { position: static; grid-column: 2; grid-row: 1; }
+  .be-page-reader .reader-close { width: 44px; height: 44px; }
+
+  .be-page-reader .pdf-ink-tools {
+    position: static;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    overflow: visible;
+  }
+
+  .be-page-reader .pdf-ink-tools button,
+  .be-page-reader .pdf-ink-tools .reader-marker-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 44px;
+    padding: 4px 2px;
+    white-space: normal;
+  }
+
+  .be-page-reader .pdf-ink-tools button span { font-size: 10px; }
+
+  .be-page-reader.be-page-reader > main {
+    min-height: 0;
+    height: auto !important;
+    padding: 0;
+    justify-content: flex-start;
+    overflow: auto;
+  }
+
+  .be-page-reader .reader-page-stack { flex: none; margin-inline: auto; }
+
+  .be-page-reader > footer {
+    height: auto;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    padding: 5px max(8px, env(safe-area-inset-right)) max(5px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  }
+
+  .be-page-reader > footer button,
+  .be-page-reader > footer .reader-zoom-controls button { min-height: 44px; text-align: center; }
+  .be-page-reader .reader-progress-label,
+  .be-page-reader progress { display: none; }
+  .be-page-reader .reader-status { font-size: 12px; }
+
+  .be-page-reader .reader-ribbon[data-theme="tinker"] {
+    position: absolute;
+    top: max(7px, env(safe-area-inset-top));
+    right: calc(max(8px, env(safe-area-inset-right)) + 48px);
+  }
+
+  .be-page-reader .reader-ribbon[data-theme="tinker"] i { height: 36px; }
+  .be-page-reader:has(.reader-ribbon[data-theme="tinker"]:not([hidden])) .reader-title { padding-right: 36px; }
 }
