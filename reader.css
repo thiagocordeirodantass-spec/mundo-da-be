@@ -70,3 +70,5 @@
     font-size: 11px;
   }
 }
+
+.be-page-reader .reader-ink:not(.ink-active) { pointer-events: none; }

@@ -77,3 +77,16 @@ body.pdf-reader-open{position:fixed!important;right:0!important;left:0!important
 @media(max-width:700px){.pdf-ink-tools button{background:#0d3540;color:#fffdf4}.reader-notes-panel{border-width:2px;background:#fff9e8}.reader-notes-panel textarea{color:#173936;background-color:#fffef9}.reader-notes-panel strong{font-size:15px}}
 
 .reader-notes-panel textarea,.reader-notes-panel textarea:focus{border-color:#08726e!important;background-color:#fffef9!important;background-image:repeating-linear-gradient(#fffef9 0,#fffef9 27px,#6e9d9640 28px)!important;color:#173936!important;-webkit-text-fill-color:#173936!important}.reader-notes-panel textarea::placeholder{color:#687a75!important;-webkit-text-fill-color:#687a75!important;opacity:1}
+
+.reader-ribbon[data-theme="tinker"] { width: 48px; }
+.be-page-reader > footer .reader-zoom-controls button {
+  min-width: 44px;
+  height: 36px;
+  font-size: 16px;
+}
+.be-page-reader > footer .reader-zoom-controls .reader-zoom-fit { font-size: 12px !important; }
+.reader-ribbon[data-theme="tinker"] i { width: 48px; height: 112px; }
+@media (max-width: 700px) {
+  .reader-ribbon[data-theme="tinker"] { width: 32px; }
+  .reader-ribbon[data-theme="tinker"] i { width: 32px; height: 76px; }
+}
