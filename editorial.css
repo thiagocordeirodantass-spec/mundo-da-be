@@ -611,15 +611,15 @@ body.ocean-home .island-scene>i:not(.island-collage){opacity:.84}
 }
 
 @media (min-width: 901px) {
-  .app.island-home .sidebar {
+  .app:is(.island-home,.module-shell) .sidebar {
     flex-direction: row !important;
     align-items: center !important;
     gap: 20px;
     background: #082a37 !important;
     border-bottom: 1px solid #406b74 !important;
   }
-  .app.island-home .sidebar > .brand { color: #fff5de !important; white-space: nowrap; }
-  .app.island-home .sidebar .nav {
+  .app:is(.island-home,.module-shell) .sidebar > .brand { color: #fff5de !important; white-space: nowrap; }
+  .app:is(.island-home,.module-shell) .sidebar .nav {
     position: static !important;
     inset: auto !important;
     transform: none !important;
@@ -630,7 +630,7 @@ body.ocean-home .island-scene>i:not(.island-collage){opacity:.84}
     align-items: center;
     gap: 0 13px;
   }
-  .app.island-home .sidebar .nav a {
+  .app:is(.island-home,.module-shell) .sidebar .nav a {
     display: inline-flex;
     align-items: center;
     min-height: 36px;
@@ -638,7 +638,7 @@ body.ocean-home .island-scene>i:not(.island-collage){opacity:.84}
     font-size: 13px !important;
     white-space: nowrap;
   }
-  .app.island-home .sidebar .nav a.active { color: #ffdf9d !important; box-shadow: inset 0 -2px #ffdf9d !important; }
+  .app:is(.island-home,.module-shell) .sidebar .nav a.active { color: #ffdf9d !important; box-shadow: inset 0 -2px #ffdf9d !important; }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -923,3 +923,61 @@ body.ocean-home .island-scene>i:not(.island-collage){opacity:.84}
   .module-shell .writing-layout { grid-template-columns: minmax(0, 1fr) !important; }
   .module-shell .writing-notes { margin-top: 16px; }
 }
+
+.module-shell .about-be .about-hero {
+  display: grid !important;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) !important;
+  gap: clamp(16px, 4vw, 32px);
+  align-items: center;
+  text-align: left !important;
+}
+.module-shell .about-be .about-hero > img {
+  display: block !important;
+  width: 100%;
+  height: clamp(200px, 34vw, 360px);
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 10px;
+  filter: none;
+}
+.module-shell .about-be .about-hero > div { padding: 0; }
+.module-shell .about-be .about-hero small { margin-top: 10px; }
+.world-letter-photo { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; margin-bottom: 12px; }
+.module-shell .film-opening .film-opening-art { opacity: .32; }
+@media (max-width: 600px) {
+  .module-shell .about-be .about-hero { grid-template-columns: minmax(0, 1fr) !important; }
+  .module-shell .about-be .about-hero > img { height: min(67vw, 320px); }
+}
+
+/* Cada ambiente usa materiais e acentos proprios, sem mudar a navegacao. */
+.app[data-module="about"] { --module-ground: #291b30; --module-ink: #fff2ee; --module-line: #885c79; --module-panel: #3a2740; --module-accent: #ffc6ac; }
+.app[data-module="books"] { --module-ground: #112f2b; --module-ink: #fff6dc; --module-line: #53735c; --module-panel: #20463c; --module-accent: #f6daa0; }
+.app[data-module="movies"] { --module-ground: #191326; --module-ink: #fdf1e1; --module-line: #6b4b6e; --module-panel: #30233f; --module-accent: #eeb2c9; }
+.app[data-module="posters"] { --module-ground: #2f251f; --module-ink: #fff0da; --module-line: #80644c; --module-panel: #493628; --module-accent: #f4cf91; }
+.app[data-module="write"] { --module-ground: #33221f; --module-ink: #fff1e3; --module-line: #855a50; --module-panel: #50312d; --module-accent: #f4bca3; }
+.app[data-module="musicas"] { --module-ground: #17263b; --module-ink: #f5f3ff; --module-line: #586a91; --module-panel: #263a58; --module-accent: #c5bcfa; }
+.app[data-module="reforma-tributaria"] { --module-ground: #192638; --module-ink: #fff5e4; --module-line: #536984; --module-panel: #253952; --module-accent: #ebcf92; }
+
+.app.module-shell .main-shell { background: var(--module-ground, #0a2531) !important; }
+.module-shell :is(.module-intro, .film-opening, .film-chapter, .poster-room-heading, .writing-hero, .tax-volume, .tax-module > .page-heading, .music-page > .page-heading, .music-player, .library-entry) {
+  border-color: var(--module-line, #39616d);
+  background: var(--module-panel, #103847);
+  color: var(--module-ink, #fff5df);
+}
+.module-shell .about-be :is(.about-hero, .about-letter, .story-chapter, .about-strength, .about-thanks) {
+  border-color: var(--module-line);
+  background: var(--module-panel);
+}
+.module-shell :is(.about-hero, .film-opening, .poster-room-heading, .writing-hero) > div > span,
+.module-shell :is(.poster-room-heading > span, .library-shelf > h2) { color: var(--module-accent, #f6daa0); }
+.module-shell .library-cover > span { background: #355842; color: #f6daa0; }
+.module-shell .library-entry .button {
+  background: #e8d3a4 !important;
+  border-color: #f2e1bb !important;
+  color: #28362b !important;
+}
+.module-shell .library-entry .button:hover { background: #f6e5bd !important; }
+.module-shell .library-search { background: #142f2a; border-color: #8ea389; }
+.module-shell .film-opening { background: linear-gradient(120deg, #412745, #20192d); }
+.module-shell .writing-hero { background: radial-gradient(ellipse at 75% 0%, #774b3e, #442825 70%); }
+.module-shell .poster-room-heading { background: #594331; }

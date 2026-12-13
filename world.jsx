@@ -16,6 +16,7 @@ function WorldArt({world}) {
   const journey = journeys[world.id];
   return <div className="world-letter-list">
     {journey.quotes.map((quote, index) => <article key={quote} className="world-letter-card">
+      {world.id !== "cigana" && <img className="world-letter-photo" src={`./assets/worlds/${journey.folder}/${journey.folder}-${String(index + 1).padStart(2, "0")}.jpg`} alt={`${world.label} — momento ${index + 1}`} loading="lazy" decoding="async"/>}
       <span className="world-letter-symbol" aria-hidden="true">{world.symbol}</span>
       <h2>{quote}</h2>
       <p>{journey.notes[index]}</p>
@@ -28,11 +29,17 @@ function WorldArt({world}) {
 }
 
 const islands = [
-  ['about', 'Isso é sobre você', null],
+  ['about', 'Isso é sobre você', './assets/about-be/be-01.jpg'],
   ['movies', 'Filmes', './assets/aquamarine-2006.jpg'],
   ['books', 'Leitura', './assets/book-covers/o-pequeno-principe.png'],
   ['write', 'Escrever', './assets/island-writing.webp']
 ];
+
+const worldCovers = {
+  snoopy: './assets/worlds/snoopy/snoopy-01.jpg',
+  chorao: './assets/worlds/chorao/chorao-01.jpg',
+  office: './assets/worlds/pam/pam-01.jpg'
+};
 
 function World() {
   const [selected, setSelected] = useState(null);
@@ -65,7 +72,7 @@ function World() {
       </svg>
     <nav className="world-island-row" aria-label="Seções do Mundo da Bê">
       {islands.map(([id, title, cover]) => <a href={'#' + id} key={id} className="world-island" data-island={id}>
-        <span className="world-island-frame">{cover ? <img src={cover} alt="" decoding="async"/> : <span className="world-island-emblem" aria-hidden="true">?</span>}</span>
+        <span className="world-island-frame"><img src={cover} alt="" decoding="async"/></span>
         <strong>{title}</strong>
       </a>)}
     </nav>
@@ -76,7 +83,9 @@ function World() {
 
     <section className="world-island-row" aria-label="Universos favoritos">
       {worlds.map(world => <button className="world-island" data-island={world.id} key={world.id} type="button" onClick={() => showWorld(world)}>
-        <span className="world-island-frame"><span className="world-island-emblem" aria-hidden="true">{world.symbol}</span></span>
+        <span className="world-island-frame">{worldCovers[world.id]
+          ? <img src={worldCovers[world.id]} alt="" loading="lazy" decoding="async"/>
+          : <span className="world-island-emblem" aria-hidden="true">{world.symbol}</span>}</span>
         <strong>{world.label}</strong>
       </button>)}
     </section>
