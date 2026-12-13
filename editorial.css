@@ -516,6 +516,7 @@ body.ocean-home .island-scene>i:not(.island-collage){opacity:.84}
   background: radial-gradient(ellipse at 50% 15%, #176c79 0%, #104654 36%, #061f2d 78%) !important;
 }
 .island-home #main { width: 100%; max-width: none; background: transparent; }
+.island-home #beWorldRoot { background: transparent; }
 
 .world-island-map {
   max-width: 1440px;
