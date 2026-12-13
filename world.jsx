@@ -14,13 +14,11 @@ const journeys={
 };
 function WorldArt({world}){const journey=journeys[world.id],[focused,setFocused]=useState(null),[revealed,setRevealed]=useState([]);const toggleReveal=i=>setRevealed(items=>items.includes(i)?items.filter(item=>item!==i):[...items,i]);if(journey)return <div className={`immersive-journey journey-${world.id}`}>{world.id==='chorao'&&<div className="chorao-marquee"><span>CBJR · VIVER INTENSAMENTE · AMOR · SKATE · SANTOS · MÚSICA · </span><span>CBJR · VIVER INTENSAMENTE · AMOR · SKATE · SANTOS · MÚSICA · </span></div>}{Array.from({length:journey.count},(_,i)=>{const quote=journey.quotes[i],note=journey.notes[i],src=`./assets/worlds/${journey.folder}/${journey.folder}-${String(i+1).padStart(2,'0')}.jpg`,isRevealed=revealed.includes(i),textOnly=world.id==='cigana';return <section key={i} className={`journey-panel ${textOnly?'text-only':''} ${i%2?'reverse':''} ${focused===i?'focused':''} ${isRevealed?'revealed':''}`}>{!textOnly&&<figure tabIndex="0" onClick={()=>setFocused(focused===i?null:i)} onMouseMove={event=>{const rect=event.currentTarget.getBoundingClientRect();event.currentTarget.style.setProperty('--mx',`${(event.clientX-rect.left)/rect.width*12-6}px`);event.currentTarget.style.setProperty('--my',`${(event.clientY-rect.top)/rect.height*12-6}px`)}}><img src={src} alt={`${world.label} — momento ${i+1}`} loading={i<2?'eager':'lazy'} decoding="async"/><span>Clique para {focused===i?'voltar':'aproximar'}</span></figure>}<div className="journey-words"><span>{journey.eyebrow} · {String(i+1).padStart(2,'0')}</span><blockquote>“{quote}”</blockquote><p>{note}</p><button className="journey-reveal" onClick={()=>toggleReveal(i)}>{isRevealed?'Guardar mensagem':'Descobrir mensagem'} <b>{world.symbol}</b></button><div className="secret-message"><small>{world.id==='snoopy'?'PARA A MINHA BÊ':world.id==='chorao'?'APERTE O PLAY DENTRO DE VOCÊ':'UM BILHETE DA PAM'}</small><strong>{journey.messages[i]}</strong></div><i>{world.symbol}</i></div></section>})}<footer className="journey-ending"><span>GUARDE O QUE TE ENCANTA</span><h2>{world.id==='chorao'?'Que a coragem sempre fale mais alto.':'Que você nunca deixe de reconhecer a beleza que existe em você.'}</h2><p>Esta página continua crescendo junto com as lembranças que você escolher guardar.</p></footer></div>;return <div className="world-art gypsy-art"><span className="moon">☾</span><div className="tarot"><article>✦<small>INTUIÇÃO</small></article><article>☾<small>MISTÉRIO</small></article><article>∞<small>CAMINHO</small></article></div></div>}
 
-const sections = [
-  ['movies', 'Filmes', 'Ver o catálogo', 'play'],
-  ['books', 'Leitura', 'Abrir a biblioteca', 'book'],
-  ['musicas', 'Músicas', 'Tocar seus arquivos', 'music'],
-  ['write', 'Escrever', 'Abrir seu caderno', 'edit'],
-  ['posters', 'Pôsteres', 'Explorar a galeria', 'film'],
-  ['reforma-tributaria', 'Reforma Tributária', 'Consultar os guias', 'info']
+const islands = [
+  ['about', 'Isso é sobre você', './assets/about-be/be-01.jpg'],
+  ['movies', 'Filmes', './assets/aquamarine-2006.jpg'],
+  ['books', 'Leitura', './assets/book-covers/o-pequeno-principe.png'],
+  ['write', 'Escrever', './assets/island-writing.webp']
 ];
 
 const worldCovers = {
@@ -51,34 +49,34 @@ function World() {
     <WorldArt world={selected}/>
   </div>;
 
-  return <div className="world-dashboard">
-    <header className="world-dashboard-hero">
-      <div>
-        <h1>Mundo da Bê</h1>
-        <p>Um cantinho para os filmes, livros e histórias que fazem parte de você.</p>
-        <a href="#about">Isso é sobre você <span aria-hidden="true">↗</span></a>
-      </div>
-      <img src="./assets/mermaid-map.webp" alt="" width="600" height="325" decoding="async"/>
+  return <div className="world-island-map">
+    <header className="world-island-heading">
+      <h1>Escolha uma ilha.</h1>
+      <p>Navegue pelo Mundo da Bê.</p>
     </header>
-
-    <nav className="world-dashboard-sections" aria-label="Seções do Mundo da Bê">
-      {sections.map(([id, title, hint, icon]) => <a href={'#' + id} key={id}>
-        {icon === 'music' ? <span className="world-dashboard-note" aria-hidden="true">♫</span> :
-          <svg className="icon" aria-hidden="true"><use href={'#i-' + icon}/></svg>}
-        <div><strong>{title}</strong><small>{hint}</small></div>
-        <span className="world-dashboard-arrow" aria-hidden="true">→</span>
+    <nav className="world-island-row" aria-label="Seções do Mundo da Bê">
+      {islands.map(([id, title, cover]) => <a href={'#' + id} key={id} className="world-island">
+        <img src={cover} alt="" decoding="async"/>
+        <strong>{title}</strong>
       </a>)}
     </nav>
 
-    <section aria-labelledby="worldFavorites">
-      <h2 id="worldFavorites">Universos favoritos</h2>
-      <div className="world-dashboard-worlds">
-        {worlds.map(world => <button key={world.id} type="button" onClick={() => showWorld(world)}>
-          <img src={worldCovers[world.id]} alt="" loading="lazy" decoding="async"/>
-          <strong>{world.label}</strong>
-        </button>)}
-      </div>
+    <div className="world-island-current" aria-hidden="true">
+      <img src="./assets/mermaid-map.webp" alt="" decoding="async"/>
+    </div>
+
+    <section className="world-island-row" aria-label="Universos favoritos">
+      {worlds.map(world => <button className="world-island" key={world.id} type="button" onClick={() => showWorld(world)}>
+        <img src={worldCovers[world.id]} alt="" loading="lazy" decoding="async"/>
+        <strong>{world.label}</strong>
+      </button>)}
     </section>
+
+    <nav className="world-island-links" aria-label="Mais seções">
+      <a href="#musicas">Músicas</a>
+      <a href="#posters">Pôsteres</a>
+      <a href="#reforma-tributaria">Reforma Tributária</a>
+    </nav>
   </div>;
 }
 
