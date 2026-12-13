@@ -512,101 +512,147 @@ body.ocean-home .island-scene>i:not(.island-collage){opacity:.84}
 .music-player audio { display: block; margin-top: 12px; }
 .music-player [role="status"]:empty { display: none; }
 
+.island-home .main-shell {
+  background: radial-gradient(ellipse at 50% 15%, #176c79 0%, #104654 36%, #061f2d 78%) !important;
+}
+.island-home #main { width: 100%; max-width: none; background: transparent; }
+
 .world-island-map {
-  display: grid;
-  gap: clamp(14px, 2vw, 24px);
-  max-width: 1180px;
+  max-width: 1440px;
   margin-inline: auto;
-  padding: clamp(16px, 3vw, 40px);
-  border: 1px solid #3d7481;
-  border-radius: clamp(14px, 2vw, 28px);
-  background: radial-gradient(ellipse at 50% 32%, #1d6876, #0b394b 48%, #072536 78%);
-  color: #fff8eb;
+  padding: clamp(18px, 3vw, 50px) clamp(10px, 3vw, 44px) 30px;
+  color: #fffaec;
 }
 
 .world-island-heading { text-align: center; }
 .world-island-heading h1 {
   margin: 0;
-  font: 500 clamp(32px, 5vw, 64px)/1.06 Georgia, serif;
-  letter-spacing: -.035em;
+  font: 500 clamp(38px, 5vw, 72px)/1.06 Georgia, serif;
+  letter-spacing: -.045em;
 }
-.world-island-heading p { margin: 8px 0 0; color: #d2e8e9; font-size: clamp(14px, 2vw, 17px); }
 
+.world-island-water { position: relative; display: grid; gap: 8px; margin-block: 22px; }
 .world-island-row {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(10px, 2vw, 24px);
+  gap: clamp(10px, 3vw, 34px);
 }
 
 .world-island {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  width: 100%;
+  gap: 11px;
   min-width: 0;
-  padding: 8px 6px;
-  border: 1px solid transparent;
-  border-radius: 14px;
+  min-height: 44px;
+  padding: 4px;
+  border: 0;
+  border-radius: 18px;
   background: transparent;
-  color: #fff8eb;
+  color: #fff9e9;
   text-align: center;
 }
 
 .world-island img {
   display: block;
-  width: min(100%, 185px);
-  aspect-ratio: 1.7;
+  width: min(100%, 212px);
+  aspect-ratio: 1.72;
   object-fit: cover;
-  border: 2px solid #e3d59f;
+  border: 2px solid #eed89a;
   border-radius: 48% 52% 46% 54% / 55% 51% 49% 45%;
   background: #164657;
+  box-shadow: 0 7px 0 #092d3d, 0 12px 24px #02172485;
 }
 
 .world-island strong {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  min-height: 44px;
-  padding: 6px 4px;
-  border: 1px solid #50808a;
-  border-radius: 9px;
-  background: #0b3040;
-  font: 600 clamp(14px, 1.7vw, 20px)/1.25 Georgia, serif;
+  display: block;
+  max-width: 100%;
+  padding: 6px 8px;
+  font: 600 clamp(17px, 2vw, 24px)/1.16 Georgia, serif;
   overflow-wrap: anywhere;
+  text-shadow: 0 2px 8px #001724;
 }
 
-.world-island-current { display: grid; place-items: center; }
-.world-island-current img { display: block; width: min(34vw, 214px); height: auto; }
-.world-island-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.world-island-current { position: relative; display: grid; place-items: center; }
+.world-island-current img { display: block; width: min(36vw, 235px); height: auto; }
+.world-island-routes {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: #b0ddd891;
+  stroke-width: 1;
+  stroke-dasharray: 2 7;
+}
+
+.world-island-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; }
 .world-island-links a, .world-dashboard-back {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 8px 14px;
-  border: 1px solid #baaa76;
-  border-radius: 9px;
-  background: #102f3b;
-  color: #fff5d9;
+  padding: 6px 4px;
+  color: #ffebbb;
+  font-size: 14px;
   font-weight: 700;
 }
 
-.world-dashboard-back { position: relative; z-index: 2; margin: 16px; }
-.world-island-map :is(a, button):focus-visible, .world-dashboard-back:focus-visible { outline: 3px solid #f5d99a; outline-offset: 3px; }
-.world-island:hover, .world-island-links a:hover { border-color: #e8ca84; background: #164657; }
+.world-dashboard-back { position: relative; z-index: 2; margin: 16px; background: #102f3b; border: 1px solid #baaa76; border-radius: 9px; padding-inline: 14px; }
+.world-island-map :is(a, button):focus-visible, .world-dashboard-back:focus-visible { outline: 3px solid #f5d99a; outline-offset: 4px; }
+.world-island-links a:hover { text-decoration: underline; }
+
+@media (min-width: 901px) {
+  .world-island-row:first-of-type .world-island:nth-child(1),
+  .world-island-row:first-of-type .world-island:nth-child(4) { margin-top: 24px; }
+  section.world-island-row .world-island:nth-child(2),
+  section.world-island-row .world-island:nth-child(3) { margin-top: 18px; }
+}
+
+@media (min-width: 901px) {
+  .app.island-home .sidebar {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 20px;
+    background: #082a37 !important;
+    border-bottom: 1px solid #406b74 !important;
+  }
+  .app.island-home .sidebar > .brand { color: #fff5de !important; white-space: nowrap; }
+  .app.island-home .sidebar .nav {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0 13px;
+  }
+  .app.island-home .sidebar .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    color: #d7e9ec !important;
+    font-size: 13px !important;
+    white-space: nowrap;
+  }
+  .app.island-home .sidebar .nav a.active { color: #ffdf9d !important; box-shadow: inset 0 -2px #ffdf9d !important; }
+}
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .world-island img { transition: transform .18s ease; }
-  .world-island:hover img { transform: translateY(-3px); }
+  .world-island:hover img { transform: translateY(-4px); }
 }
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
   .world-island-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .world-island-routes { display: none; }
+  .world-island-current { grid-row: 1; }
+  .world-island-current img { width: min(50vw, 180px); }
 }
 
 @media (max-width: 600px) {
-  .world-island-current { grid-row: 2; }
-  .world-island-current img { width: min(46vw, 156px); }
   .app .mobile-nav { overflow-x: auto; justify-content: flex-start; scrollbar-width: thin; }
   .app .mobile-nav a { flex: 1 0 58px; width: auto; min-height: 44px; justify-content: center; text-align: center; }
 }

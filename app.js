@@ -611,6 +611,7 @@ function renderAdmin() {
 }
 function render() {
   if (!user) return;
+  $('#app').classList.toggle('island-home', page === 'home');
   releaseMusic();
   releaseMusic = () => {};
   if (page === 'admin' && !canSeeAdmin()) page = 'home';

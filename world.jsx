@@ -52,8 +52,11 @@ function World() {
   return <div className="world-island-map">
     <header className="world-island-heading">
       <h1>Escolha uma ilha.</h1>
-      <p>Navegue pelo Mundo da Bê.</p>
     </header>
+    <div className="world-island-water">
+      <svg viewBox="0 0 1000 440" preserveAspectRatio="none" aria-hidden="true" className="world-island-routes">
+        <path d="M500 220Q290 200 125 100 M500 220Q450 100 375 80 M500 220Q550 100 625 80 M500 220Q710 200 875 100 M500 220Q290 255 125 355 M500 220Q450 310 375 375 M500 220Q550 310 625 375 M500 220Q710 255 875 355"/>
+      </svg>
     <nav className="world-island-row" aria-label="Seções do Mundo da Bê">
       {islands.map(([id, title, cover]) => <a href={'#' + id} key={id} className="world-island">
         <img src={cover} alt="" decoding="async"/>
@@ -71,6 +74,7 @@ function World() {
         <strong>{world.label}</strong>
       </button>)}
     </section>
+    </div>
 
     <nav className="world-island-links" aria-label="Mais seções">
       <a href="#musicas">Músicas</a>
