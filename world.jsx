@@ -12,21 +12,27 @@ const journeys={
  chorao:{folder:'chorao',count:8,eyebrow:'CHARLIE BROWN JR. · ETERNO CHORÃO',quotes:['Dias de luta, dias de glória.','O impossível é só questão de opinião.','Cada escolha é uma renúncia.','Histórias, nossas histórias.','Livre pra poder sorrir.','Só os loucos sabem.','Ela vai voltar.','Viver, viver e ser livre.'],notes:['Intensidade não é defeito. É a coragem de estar inteiro em tudo o que se vive.','Para quem cai, levanta, sacode a poeira e volta ainda mais verdadeiro.','Rua, skate e música: um mundo construído sem pedir licença para existir.','Toda escolha deixa algo para trás, mas também abre espaço para um novo caminho.','A liberdade começa quando a gente deixa de viver para a expectativa dos outros.','Há sentimentos que só quem ama de verdade consegue compreender.','Algumas histórias encontram o caminho de volta porque nunca deixaram de pertencer uma à outra.','Que nunca falte coragem para viver intensamente, amar sinceramente e continuar.'],messages:['Sua intensidade não é exagero; é a prova de que você ainda vive com verdade.','Toda cicatriz sua também conta a história de uma mulher que decidiu levantar.','Não peça licença para ocupar o mundo com a força, a voz e a beleza que são suas.','Escolher você mesma nunca será egoísmo; será o começo da sua liberdade.','Que ninguém diminua o tamanho dos sonhos que fazem seus olhos brilharem.','Só quem ama de verdade entende: algumas conexões sobrevivem até ao tempo.','Nós voltamos um para o outro porque há histórias que se recusam a terminar.','Viva livre, ame inteira e nunca deixe o medo escolher o seu caminho.']},
  office:{folder:'pam',count:7,eyebrow:'PAM BEESLY · THE OFFICE',quotes:['Há muita beleza nas coisas comuns. Não é justamente esse o ponto?','Eu não quero mais ser uma pessoa que tem medo de conseguir o que quer.','Às vezes é preciso uma coragem silenciosa para mudar a própria história.','A arte começa quando você para de pedir permissão para tentar.','O amor verdadeiro cresce nos intervalos, nos olhares e nos dias comuns.','Ser delicada nunca significou ser fraca.','A melhor versão da sua vida começa quando você decide escolhê-la.'],notes:['Como Pam, você percebe detalhes que tornam o cotidiano muito mais bonito.','Este capítulo é sobre confiar na própria voz, mesmo quando ela ainda fala baixinho.','Toda mudança importante começa com alguém dizendo: eu mereço algo diferente.','Criar é deixar uma parte de si existir no mundo sem medo do julgamento.','Nem todo grande amor começa com uma cena grandiosa; alguns nascem perto de uma mesa, uma caneca e muita cumplicidade.','Há uma força enorme em continuar sensível sem permitir que o mundo apague quem você é.','Pam encontrou sua arte, sua coragem e seu caminho. Que você nunca deixe de procurar os seus.'],messages:['Seu jeito de notar o que quase ninguém vê transforma o cotidiano em arte.','Mesmo quando sua voz tremer, ela ainda merece ser ouvida.','Você não precisa continuar em um lugar que já não comporta quem se tornou.','Crie primeiro para você; o mundo pode aprender a enxergar depois.','Eu amo nossa cumplicidade, nossos detalhes e tudo o que existe nos intervalos.','Sua delicadeza é uma força rara — preserve-a sem deixar que ninguém a use contra você.','Escolha a vida que faz sentido para você, mesmo que seja preciso redesenhar o caminho.']}
 };
-function WorldArt({world}){const journey=journeys[world.id],[focused,setFocused]=useState(null),[revealed,setRevealed]=useState([]);const toggleReveal=i=>setRevealed(items=>items.includes(i)?items.filter(item=>item!==i):[...items,i]);if(journey)return <div className={`immersive-journey journey-${world.id}`}>{world.id==='chorao'&&<div className="chorao-marquee"><span>CBJR · VIVER INTENSAMENTE · AMOR · SKATE · SANTOS · MÚSICA · </span><span>CBJR · VIVER INTENSAMENTE · AMOR · SKATE · SANTOS · MÚSICA · </span></div>}{Array.from({length:journey.count},(_,i)=>{const quote=journey.quotes[i],note=journey.notes[i],src=`./assets/worlds/${journey.folder}/${journey.folder}-${String(i+1).padStart(2,'0')}.jpg`,isRevealed=revealed.includes(i),textOnly=world.id==='cigana';return <section key={i} className={`journey-panel ${textOnly?'text-only':''} ${i%2?'reverse':''} ${focused===i?'focused':''} ${isRevealed?'revealed':''}`}>{!textOnly&&<figure tabIndex="0" onClick={()=>setFocused(focused===i?null:i)} onMouseMove={event=>{const rect=event.currentTarget.getBoundingClientRect();event.currentTarget.style.setProperty('--mx',`${(event.clientX-rect.left)/rect.width*12-6}px`);event.currentTarget.style.setProperty('--my',`${(event.clientY-rect.top)/rect.height*12-6}px`)}}><img src={src} alt={`${world.label} — momento ${i+1}`} loading={i<2?'eager':'lazy'} decoding="async"/><span>Clique para {focused===i?'voltar':'aproximar'}</span></figure>}<div className="journey-words"><span>{journey.eyebrow} · {String(i+1).padStart(2,'0')}</span><blockquote>“{quote}”</blockquote><p>{note}</p><button className="journey-reveal" onClick={()=>toggleReveal(i)}>{isRevealed?'Guardar mensagem':'Descobrir mensagem'} <b>{world.symbol}</b></button><div className="secret-message"><small>{world.id==='snoopy'?'PARA A MINHA BÊ':world.id==='chorao'?'APERTE O PLAY DENTRO DE VOCÊ':'UM BILHETE DA PAM'}</small><strong>{journey.messages[i]}</strong></div><i>{world.symbol}</i></div></section>})}<footer className="journey-ending"><span>GUARDE O QUE TE ENCANTA</span><h2>{world.id==='chorao'?'Que a coragem sempre fale mais alto.':'Que você nunca deixe de reconhecer a beleza que existe em você.'}</h2><p>Esta página continua crescendo junto com as lembranças que você escolher guardar.</p></footer></div>;return <div className="world-art gypsy-art"><span className="moon">☾</span><div className="tarot"><article>✦<small>INTUIÇÃO</small></article><article>☾<small>MISTÉRIO</small></article><article>∞<small>CAMINHO</small></article></div></div>}
+function WorldArt({world}) {
+  const journey = journeys[world.id];
+  return <div className="world-letter-list">
+    {journey.quotes.map((quote, index) => <article key={quote} className="world-letter-card">
+      <span className="world-letter-symbol" aria-hidden="true">{world.symbol}</span>
+      <h2>{quote}</h2>
+      <p>{journey.notes[index]}</p>
+      <details>
+        <summary>Descobrir mensagem</summary>
+        <p>{journey.messages[index]}</p>
+      </details>
+    </article>)}
+  </div>;
+}
 
 const islands = [
-  ['about', 'Isso é sobre você', './assets/about-be/be-01.jpg'],
+  ['about', 'Isso é sobre você', null],
   ['movies', 'Filmes', './assets/aquamarine-2006.jpg'],
   ['books', 'Leitura', './assets/book-covers/o-pequeno-principe.png'],
   ['write', 'Escrever', './assets/island-writing.webp']
 ];
-
-const worldCovers = {
-  snoopy: './assets/worlds/snoopy/snoopy-01.jpg',
-  chorao: './assets/worlds/chorao/chorao-01.jpg',
-  office: './assets/worlds/pam/pam-01.jpg',
-  cigana: './assets/worlds/cigana/cigana-01.jpg'
-};
 
 function World() {
   const [selected, setSelected] = useState(null);
@@ -59,7 +65,7 @@ function World() {
       </svg>
     <nav className="world-island-row" aria-label="Seções do Mundo da Bê">
       {islands.map(([id, title, cover]) => <a href={'#' + id} key={id} className="world-island" data-island={id}>
-        <span className="world-island-frame"><img src={cover} alt="" decoding="async"/></span>
+        <span className="world-island-frame">{cover ? <img src={cover} alt="" decoding="async"/> : <span className="world-island-emblem" aria-hidden="true">?</span>}</span>
         <strong>{title}</strong>
       </a>)}
     </nav>
@@ -70,7 +76,7 @@ function World() {
 
     <section className="world-island-row" aria-label="Universos favoritos">
       {worlds.map(world => <button className="world-island" data-island={world.id} key={world.id} type="button" onClick={() => showWorld(world)}>
-        <span className="world-island-frame"><img src={worldCovers[world.id]} alt="" loading="lazy" decoding="async"/></span>
+        <span className="world-island-frame"><span className="world-island-emblem" aria-hidden="true">{world.symbol}</span></span>
         <strong>{world.label}</strong>
       </button>)}
     </section>
