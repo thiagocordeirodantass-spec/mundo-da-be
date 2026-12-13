@@ -657,3 +657,91 @@ body.ocean-home .island-scene>i:not(.island-collage){opacity:.84}
   .app .mobile-nav { overflow-x: auto; justify-content: flex-start; scrollbar-width: thin; }
   .app .mobile-nav a { flex: 1 0 58px; width: auto; min-height: 44px; justify-content: center; text-align: center; }
 }
+
+/* Carta nautica: desenho estatico, sem camadas animadas. */
+.island-home .main-shell {
+  background:
+    radial-gradient(ellipse at 50% 43%, #47949a33, transparent 48%),
+    repeating-radial-gradient(ellipse at 50% 43%, transparent 0 70px, #a3cdd012 71px 72px, transparent 73px 120px),
+    linear-gradient(155deg, #0a3040, #113e4b 44%, #071d2a) !important;
+}
+
+.world-island-heading h1 {
+  display: inline-block;
+  position: relative;
+  padding-inline: clamp(12px, 4vw, 46px);
+  color: #fff2d4;
+  font-style: italic;
+}
+
+.world-island-heading h1::before,
+.world-island-heading h1::after {
+  content: "";
+  position: absolute;
+  top: 55%;
+  width: clamp(8px, 3vw, 32px);
+  border-top: 1px solid #e2c18199;
+}
+.world-island-heading h1::before { left: 0; }
+.world-island-heading h1::after { right: 0; }
+
+.world-island-frame {
+  position: relative;
+  display: block;
+  width: min(100%, 212px);
+  padding: 5px;
+  border: 1px solid var(--island-rim, #d6b977);
+  border-radius: var(--island-shape, 48% 52% 46% 54% / 55% 51% 49% 45%);
+  background: var(--island-back, #163b47);
+  box-shadow: 0 8px 23px #0016217a;
+}
+
+.world-island .world-island-frame img {
+  width: 100%;
+  border: 0;
+  border-radius: inherit;
+  box-shadow: none;
+}
+
+.world-island[data-island="about"] { --island-rim: #e6afaf; --island-back: #673e52; }
+.world-island[data-island="movies"] { --island-rim: #eab27a; --island-back: #553c35; --island-shape: 27% 27% 39% 39% / 29% 29% 44% 44%; }
+.world-island[data-island="books"] { --island-rim: #ffe0a1; --island-back: #655131; --island-shape: 42% 42% 24% 24% / 38% 38% 26% 26%; }
+.world-island[data-island="write"] { --island-rim: #91d1bc; --island-back: #315b53; }
+.world-island[data-island="snoopy"] { --island-rim: #e9cca6; --island-back: #745a47; --island-shape: 44% 56% 52% 48% / 52% 47% 53% 48%; }
+.world-island[data-island="chorao"] { --island-rim: #a5b9cd; --island-back: #34465d; --island-shape: 34% 28% 35% 29%; }
+.world-island[data-island="office"] { --island-rim: #a8c4a6; --island-back: #3d554b; --island-shape: 30% 30% 44% 44% / 27% 27% 40% 40%; }
+.world-island[data-island="cigana"] { --island-rim: #e0b5ec; --island-back: #58446d; --island-shape: 46% 46% 28% 28% / 48% 48% 30% 30%; }
+
+.world-island[data-island="cigana"] img { object-position: 60% 31%; }
+.world-island[data-island="cigana"] .world-island-frame::after {
+  content: "\263e";
+  position: absolute;
+  right: 7%;
+  bottom: 5%;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #2e2345;
+  color: #f7d3ff;
+  font: 22px Georgia, serif;
+}
+
+.world-island-current { isolation: isolate; }
+.world-island-current::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(32vw, 180px);
+  aspect-ratio: 1;
+  border: 1px solid #eed59c48;
+  border-radius: 50%;
+  box-shadow: 0 0 0 8px #f0d98c10, inset 0 0 26px #bce1ca22;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .world-island .world-island-frame { transition: transform .18s ease; }
+  .world-island:hover .world-island-frame { transform: translateY(-4px); }
+  .world-island:hover .world-island-frame img { transform: none; }
+}

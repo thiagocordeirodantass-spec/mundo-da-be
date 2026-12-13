@@ -58,8 +58,8 @@ function World() {
         <path d="M500 220Q290 200 125 100 M500 220Q450 100 375 80 M500 220Q550 100 625 80 M500 220Q710 200 875 100 M500 220Q290 255 125 355 M500 220Q450 310 375 375 M500 220Q550 310 625 375 M500 220Q710 255 875 355"/>
       </svg>
     <nav className="world-island-row" aria-label="Seções do Mundo da Bê">
-      {islands.map(([id, title, cover]) => <a href={'#' + id} key={id} className="world-island">
-        <img src={cover} alt="" decoding="async"/>
+      {islands.map(([id, title, cover]) => <a href={'#' + id} key={id} className="world-island" data-island={id}>
+        <span className="world-island-frame"><img src={cover} alt="" decoding="async"/></span>
         <strong>{title}</strong>
       </a>)}
     </nav>
@@ -69,8 +69,8 @@ function World() {
     </div>
 
     <section className="world-island-row" aria-label="Universos favoritos">
-      {worlds.map(world => <button className="world-island" key={world.id} type="button" onClick={() => showWorld(world)}>
-        <img src={worldCovers[world.id]} alt="" loading="lazy" decoding="async"/>
+      {worlds.map(world => <button className="world-island" data-island={world.id} key={world.id} type="button" onClick={() => showWorld(world)}>
+        <span className="world-island-frame"><img src={worldCovers[world.id]} alt="" loading="lazy" decoding="async"/></span>
         <strong>{world.label}</strong>
       </button>)}
     </section>
