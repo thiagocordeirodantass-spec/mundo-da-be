@@ -502,3 +502,104 @@ body.ocean-home .island-scene>i:not(.island-collage){opacity:.84}
   .ocean-map .island-aura,
   .ocean-map .mermaid-glow { animation: none !important; }
 }
+
+.music-player { max-width: 620px; }
+.music-player label { display: block; font-weight: 700; margin-bottom: 8px; }
+.music-player input,
+.music-player select,
+.music-player audio { width: 100%; max-width: 100%; }
+.music-player select { min-height: 44px; padding: 8px; background: #0d3540; color: #fffdf4; border: 1px solid #88b8b3; border-radius: 8px; }
+.music-player audio { display: block; margin-top: 12px; }
+.music-player [role="status"]:empty { display: none; }
+
+.world-dashboard {
+  width: min(100%, 1100px);
+  margin-inline: auto;
+  display: grid;
+  gap: 30px;
+  color: #f8f5e9;
+}
+
+.world-dashboard-hero {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: clamp(22px, 4vw, 52px);
+  border: 1px solid #34717a;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 85% 50%, #21616b, #0a303d 64%, #08252f);
+}
+
+.world-dashboard-hero h1 { margin: 0; font: 500 clamp(38px, 6vw, 78px)/1 Georgia, serif; letter-spacing: -.045em; }
+.world-dashboard-hero p { max-width: 33ch; margin: 14px 0 22px; color: #d0e5e3; font-size: 15px; line-height: 1.55; }
+.world-dashboard-hero a,
+.world-dashboard-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 15px;
+  border: 1px solid #c9ad69;
+  border-radius: 10px;
+  background: #f4dfaa;
+  color: #102c35;
+  font-weight: 700;
+}
+.world-dashboard-hero img { display: block; width: 100%; height: auto; max-height: 235px; object-fit: contain; }
+
+.world-dashboard-sections,
+.world-dashboard-worlds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
+.world-dashboard-sections a {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 76px;
+  padding: 14px;
+  border: 1px solid #31525e;
+  border-radius: 12px;
+  background: #102d39;
+  color: #f8f5e9;
+}
+
+.world-dashboard-sections strong,
+.world-dashboard-sections small { display: block; overflow-wrap: anywhere; }
+.world-dashboard-sections strong { font-size: 15px; }
+.world-dashboard-sections small { margin-top: 4px; color: #b8d2d6; font-size: 12px; }
+.world-dashboard-note, .world-dashboard-arrow, .world-dashboard-sections .icon { color: #f5d99a; font-size: 20px; }
+.world-dashboard h2 { margin: 0 0 14px; font: 500 clamp(25px, 4vw, 35px)/1.1 Georgia, serif; }
+
+.world-dashboard-worlds { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.world-dashboard-worlds button {
+  overflow: hidden;
+  padding: 0;
+  text-align: left;
+  border: 1px solid #31525e;
+  border-radius: 12px;
+  background: #102d39;
+  color: #f8f5e9;
+}
+
+.world-dashboard-worlds img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #143d48; }
+.world-dashboard-worlds strong { display: block; padding: 12px; font-size: 14px; }
+.world-dashboard-sections a:hover, .world-dashboard-worlds button:hover { border-color: #e8ca84; }
+.world-dashboard :is(a, button):focus-visible, .world-dashboard-back:focus-visible { outline: 3px solid #f5d99a; outline-offset: 3px; }
+.world-dashboard-back { position: relative; z-index: 2; margin: 16px; }
+
+@media (max-width: 960px) {
+  .world-dashboard-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .world-dashboard { gap: 22px; }
+  .world-dashboard-hero { grid-template-columns: minmax(0, 1fr); padding: 20px; }
+  .world-dashboard-hero img { width: min(100%, 240px); max-height: 118px; justify-self: end; }
+  .world-dashboard-sections a { grid-template-columns: 18px minmax(0, 1fr); gap: 7px; padding: 10px; }
+  .world-dashboard-arrow { display: none; }
+  .world-dashboard-worlds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .app .mobile-nav { overflow-x: auto; justify-content: flex-start; scrollbar-width: thin; }
+  .app .mobile-nav a { flex: 1 0 58px; width: auto; min-height: 44px; justify-content: center; text-align: center; }
+}

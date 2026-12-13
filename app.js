@@ -31,7 +31,7 @@ let editing = null, sourceMode = 'file', uploading = false, detailsId, activeMov
 let room = null, roomEvents = null, localRoomChannel = null, applyingUntil = 0, pendingRoomState = null;
 let progressSavedAt = 0, progressTimer, syncTimer, tmdbResults = [];
 let sourceProvider = 'recent', sourceQuery = '', sourcePage = 1, sourceItems = [], sourceRequest = 0, importingSources = false;
-const pages = [['home','Mundo da Bê','heart'],['about','Isso é sobre você','heart'],['movies','Filmes','film'],['posters','Pôsteres','film'],['books','Leitura','book'],['reforma-tributaria','Reforma Tributária','book'],['write','Escrever','edit'],['admin','Ajustes','settings']];
+const pages = [['home','Mundo da Bê','heart'],['about','Isso é sobre você','heart'],['movies','Filmes','film'],['posters','Pôsteres','film'],['books','Leitura','book'],['reforma-tributaria','Reforma Tributária','book'],['musicas','Músicas','play'],['write','Escrever','edit'],['admin','Ajustes','settings']];
 const isAdmin = () => !serverMode || user?.role === 'admin';
 const isLoira = () => [profile?.name,user?.name,user?.username].some(value=>value?.trim().toLocaleLowerCase('pt-BR') === 'loira');
 const canSeeAdmin = () => isAdmin() && !isLoira();
@@ -152,7 +152,7 @@ function showApp() {
   $('#footerMode').textContent = serverMode ? 'Um mundo feito para a Bê.' : 'Modo local · palavras e memórias neste navegador';
   $('#logout').hidden = !serverMode || !authRequired; $('#topAdd').hidden = !canSeeAdmin();
   $('#nav').innerHTML = pages.filter(([id]) => id !== 'admin' || canSeeAdmin()).map(([id,label,glyph]) => '<a href="#' + id + '" data-page="' + id + '"' + (id === 'admin' ? ' class="admin-link"' : '') + '>' + icon(glyph) + '<span>' + label + '</span></a>').join('');
-  const mobile = [['home','Mundo','heart'],['about','Você','heart'],['movies','Filmes','film'],['posters','Pôsteres','film'],['books','Leitura','book'],['reforma-tributaria','Reforma Tributária','book'],['write','Escrever','edit'],...(canSeeAdmin() ? [['admin','Ajustes','settings']] : [])];
+  const mobile = [['home','Mundo','heart'],['about','Você','heart'],['movies','Filmes','film'],['posters','Pôsteres','film'],['books','Leitura','book'],['reforma-tributaria','Reforma Tributária','book'],['musicas','Músicas','play'],['write','Escrever','edit'],...(canSeeAdmin() ? [['admin','Ajustes','settings']] : [])];
   $('#mobileNav').innerHTML = mobile.map(([id,label,glyph]) => '<a href="#' + id + '" data-page="' + id + '">' + icon(glyph) + label + '</a>').join('');
   showDailyLoveMessage();
 }
@@ -296,6 +296,63 @@ async function openFavoriteBook(id){
     pdfReaderLoad = null;
   }
 }
+function renderMusic() {
+  return `<section class="music-page" aria-labelledby="musicTitle">
+    <div class="page-heading"><div><h1 id="musicTitle">Músicas</h1></div></div>
+    <div class="setting-panel music-player">
+      <label for="musicFiles">Escolher arquivos de áudio</label>
+      <input id="musicFiles" type="file" accept="audio/*,.mp3,.m4a,.ogg,.wav,.flac" multiple>
+      <p class="hint">As faixas tocam neste dispositivo, sem envio para o site.</p>
+      <div id="musicQueue" hidden>
+        <label for="musicTrack">Faixa</label>
+        <select id="musicTrack"></select>
+        <audio id="musicAudio" controls preload="metadata" aria-label="Reprodutor de músicas"></audio>
+      </div>
+      <p id="musicMessage" role="status"></p>
+    </div>
+  </section>`;
+}
+
+let releaseMusic = () => {};
+function bindMusic() {
+  const input = $('#musicFiles');
+  if (!input) return;
+  const audio = $('#musicAudio'), select = $('#musicTrack'), message = $('#musicMessage');
+  let tracks = [], source;
+  releaseMusic = () => {
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.load();
+    if (source) URL.revokeObjectURL(source);
+    source = null;
+  };
+  function loadTrack(play = false) {
+    releaseMusic();
+    const track = tracks[select.selectedIndex];
+    if (!track) return;
+    message.textContent = '';
+    source = URL.createObjectURL(track);
+    audio.src = source;
+    if (play) audio.play().catch(() => {});
+  }
+  input.onchange = () => {
+    if (!input.files.length) return;
+    tracks = Array.from(input.files);
+    select.replaceChildren(...tracks.map(track => new Option(track.name)));
+    $('#musicQueue').hidden = false;
+    loadTrack();
+  };
+  select.onchange = () => loadTrack(!audio.paused);
+  audio.onended = () => {
+    if (select.selectedIndex + 1 >= tracks.length) return;
+    select.selectedIndex++;
+    loadTrack(true);
+  };
+  audio.onerror = () => {
+    if (source) message.textContent = 'Não foi possível tocar esta faixa neste navegador.';
+  };
+}
+
 function renderWorld(){
   return '<div id="beWorldRoot"></div>';
 }
@@ -554,14 +611,16 @@ function renderAdmin() {
 }
 function render() {
   if (!user) return;
+  releaseMusic();
+  releaseMusic = () => {};
   if (page === 'admin' && !canSeeAdmin()) page = 'home';
-  $('#app').classList.toggle('home-immersive', page === 'home');
   $$('[data-page]').forEach(link => { const active = link.dataset.page === page; link.classList.toggle('active',active); if(active) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current'); });
   $('#pageLabel').textContent = pages.find(([id]) => id === page)?.[1] || 'Início';
-  $('#main').innerHTML = page === 'home' ? renderWorld() : page === 'about' ? renderAbout() : page === 'movies' ? renderMermaidFilms() : page === 'posters' ? renderPosters() : page === 'books' ? renderBooks() : page === 'reforma-tributaria' ? renderIndustryTax() : page === 'write' ? renderWriting() : page === 'admin' ? renderAdmin() : renderWorld();
+  $('#main').innerHTML = page === 'home' ? renderWorld() : page === 'about' ? renderAbout() : page === 'movies' ? renderMermaidFilms() : page === 'posters' ? renderPosters() : page === 'books' ? renderBooks() : page === 'reforma-tributaria' ? renderIndustryTax() : page === 'musicas' ? renderMusic() : page === 'write' ? renderWriting() : page === 'admin' ? renderAdmin() : renderWorld();
   if ($('#beWorldRoot') && window.mountBeWorld) window.mountBeWorld($('#beWorldRoot')); else if (window.unmountBeWorld) window.unmountBeWorld();
   if ($('#sortFilter')) { $('#sortFilter').value = sort; $('#sortFilter').onchange = event => { sort = event.target.value; render(); }; }
   bindPageForms();
+  bindMusic();
   $$('[data-read-book]').forEach(button => button.onclick = () => {const card=button.closest('.book-card');if(card){card.classList.add('opening');setTimeout(()=>openBook(button.dataset.readBook),520)}else openBook(button.dataset.readBook)});
   $$('[data-read-favorite]').forEach(button => button.onclick = () => openFavoriteBook(button.dataset.readFavorite));
   $$('.book-cover>img').forEach(image => image.onerror = () => image.hidden = true);
@@ -576,7 +635,7 @@ function render() {
   bindWriting();
   if ($('#filmCollectionLink')) $('#filmCollectionLink').onclick=()=>$('#filmStories')?.scrollIntoView({behavior:'smooth',block:'start'});
   $$('[data-poster]').forEach(button=>button.onclick=()=>openPoster(button.dataset.poster));
-  if(page!=='movies' && page!=='reforma-tributaria')mountRecent();
+  if(!['movies','reforma-tributaria','musicas'].includes(page))mountRecent();
   if (page === 'discover' && !$('#search').value.trim()) loadSources();
 }
 async function route() {
