@@ -489,3 +489,16 @@ body.ocean-home .island-scene>i:not(.island-collage){opacity:.84}
 .about-be .about-hero>div{max-width:850px!important;margin-inline:auto!important}
 .about-be .about-hero small{font-size:0!important}
 .about-be .about-hero small::after{content:'Uma carta para a minha Loira';font:700 8px Arial;letter-spacing:.16em}
+
+/* Keep decorative ocean layers off the mobile rendering path. */
+@media (max-width: 800px), (prefers-reduced-motion: reduce) {
+  .ocean-map .ocean-canvas,
+  .ocean-map .ocean-bubbles,
+  .ocean-map .water-caustics,
+  .ocean-map .map-rays,
+  .ocean-map .living-ocean { display: none; }
+
+  .ocean-map .map-island,
+  .ocean-map .island-aura,
+  .ocean-map .mermaid-glow { animation: none !important; }
+}

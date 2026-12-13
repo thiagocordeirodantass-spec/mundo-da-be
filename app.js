@@ -273,10 +273,28 @@ function renderAbout(){
   const portrait=()=>'';
   return '<div class="about-be"><section class="about-hero"><img src="'+photos[7]+'" alt="Bê"><div><span>ISSO É SOBRE VOCÊ</span><h1>Você colocou<br>cor no meu mundo.</h1><p>Talvez você nem perceba a força que carrega. Mas eu vejo. Vejo uma mulher guerreira, incrível, dona de uma luz que transforma tudo ao redor.</p><small>Uma carta em imagens · para a minha Loira</small></div></section><section class="about-letter"><span>DE MIM, PARA VOCÊ</span><h2>Eu amo você há seis, quase sete anos.</h2><p>E depois de tanto tempo, este foi o ano em que a vida fez os nossos caminhos se encontrarem de novo. O nosso reencontro fez deste o melhor ano da minha vida. Não porque tudo ficou perfeito, mas porque eu pude estar ao seu lado outra vez.</p><p>Você trouxe cor para um mundo que já não sabia como brilhar. Deu sentido aos meus dias, calma aos meus medos e um lugar para o meu coração. Hoje eu sei, com toda certeza: <strong>meu coração ama você e pertence a você.</strong></p></section><section class="about-story"><article class="story-chapter first"><div class="story-words"><span>CAPÍTULO I · O JEITO DELA</span><h2>Linda até quando<br>não está tentando.</h2><p>Eu amo os seus cachos, o seu olhar e esse sorriso que aparece devagar. Mas o que me prende de verdade é o jeito como você consegue ser inteira em cada versão: arrumada, distraída, cansada, rindo ou simplesmente sendo você.</p><i>“Não são poses. São os pequenos jeitos de você existir que eu quero guardar.”</i></div><div class="story-pictures">'+portrait(0,'O olhar que sempre me faz ficar.','wide')+portrait(3,'Meu lugar favorito é onde esse sorriso está.','polaroid')+portrait(1,'Até de pertinho, um universo inteiro.','detail')+'</div></article><article class="story-chapter second"><div class="story-pictures">'+portrait(4,'A sua doçura nunca diminuiu a sua força.','tall')+portrait(5,'As versões mais simples também são as mais bonitas.','wide')+portrait(6,'Pequenas coisas que fazem o dia valer a pena.','polaroid')+'</div><div class="story-words"><span>CAPÍTULO II · A MULHER QUE EU VEJO</span><h2>Doce nunca<br>significou fraca.</h2><p>Eu vejo a mulher que continua mesmo quando está cansada. A mulher que sente, enfrenta, cuida e recomeça. Sua delicadeza não esconde sua força — ela é uma das formas mais bonitas dessa força aparecer.</p><i>“Você é uma guerreira, mesmo nos dias em que só consegue dar um passo.”</i></div></article><article class="story-chapter third"><div class="story-words"><span>CAPÍTULO III · A COR</span><h2>Foi você que fez<br>o mundo acender.</h2><p>Este ano deixou de ser apenas mais um quando você voltou. As conversas ganharam sentido, os dias ganharam vontade e o futuro parou de parecer vazio. Você não entrou apenas na minha vida: você acendeu a luz.</p><i>“Depois do nosso reencontro, tudo passou a ter cor outra vez.”</i></div><div class="story-pictures collage">'+portrait(7,'A mulher que eu tenho orgulho de amar.','hero')+portrait(8,'Coragem em cada versão.','tilted')+portrait(9,'Meu coração reconheceu você de novo.','small')+portrait(10,'Há seis, quase sete anos — e ainda é você.','small')+portrait(11,'A cor mais bonita da minha vida.','final')+portrait(2,'Até os dias comuns viraram memória.','small')+'</div></article></section><section class="about-strength"><span>PARA QUANDO VOCÊ ESQUECER</span><h2>Você é uma guerreira.</h2><div><p>Você enfrentou dias que pareciam grandes demais e, ainda assim, continuou. Talvez cansada. Talvez com medo. Mas continuou.</p><p>Não deixe nenhum momento difícil convencer você de que é menor do que realmente é. Eu conheço sua força. Eu admiro a mulher que você se tornou e todas as versões que ainda vai descobrir.</p><blockquote>“Quando você não conseguir enxergar a própria luz, eu estarei aqui para lembrar onde ela mora.”</blockquote></div></section><section class="about-thanks"><span>MEU AGRADECIMENTO</span><h2>Obrigado por ter voltado<br>para a minha vida.</h2><p>Obrigado por cada conversa, cada sorriso e por todas as pequenas coisas que fizeram este ano ser o melhor da minha vida. Obrigado por trazer sentido, cor e esperança. Obrigado por me deixar estar ao seu lado.</p><strong>Eu amo você. Hoje, depois de todos esses anos, e em tudo que ainda vamos viver. ♡</strong></section></div>';
 }
-function openFavoriteBook(id){
+let pdfReaderLoad;
+async function openFavoriteBook(id){
   const book=BE_FAVORITE_BOOKS.find(item=>item.id===id&&item.pdf);if(!book){toast('Este livro ainda não possui um PDF.',true);return;}
   if(window.openBePdfReader){window.openBePdfReader(book);return;}
-  toast('Preparando o leitor…');let attempts=0;const wait=setInterval(()=>{attempts++;if(window.openBePdfReader){clearInterval(wait);window.openBePdfReader(book)}else if(attempts>=20){clearInterval(wait);toast('Não foi possível carregar o leitor. Atualize a página e tente novamente.',true)}},100);
+  if (pdfReaderLoad) return;
+  toast('Preparando o leitor…');
+  const script = document.createElement('script');
+  script.src = './pdf-reader.bundle.js?v=20261211-leitura-mobile';
+  pdfReaderLoad = new Promise((resolve, reject) => {
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.append(script);
+  });
+  try {
+    await pdfReaderLoad;
+    window.openBePdfReader(book);
+  } catch {
+    script.remove();
+    toast('Não foi possível carregar o leitor. Tente novamente.',true);
+  } finally {
+    pdfReaderLoad = null;
+  }
 }
 function renderWorld(){
   return '<div id="beWorldRoot"></div>';
