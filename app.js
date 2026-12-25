@@ -20,7 +20,7 @@ const demoMovies = [
   {id:'demo-bunny',title:'Big Buck Bunny',type:'Filme',genre:'Animação, Comédia',year:'2008',description:'Em um dia de sol na floresta, um coelho de coração enorme descobre que até a paciência tem limites. Uma animação do Blender Institute.',cover:'https://media.w3.org/2010/05/bunny/poster.png',backdrop:'https://media.w3.org/2010/05/bunny/poster.png',url:'https://media.w3.org/2010/05/bunny/trailer.mp4',demo:true,createdAt:1}
 ];
 const curatedMermaidMovies = [
-  {id:'be-aquamarine',title:'Aquamarine',type:'Filme',genre:'Sereias, Romance, Comédia',year:'2006',description:'Duas amigas descobrem uma sereia em uma piscina e vivem um verão sobre amizade, coragem e o desejo de encontrar o amor verdadeiro.',cover:'./assets/aquamarine-2006.jpg',backdrop:'./assets/aquamarine-2006.jpg',createdAt:4},
+  {id:'be-aquamarine',title:'Aquamarine',type:'Filme',genre:'Sereias, Romance, Comédia',year:'2006',description:'Duas amigas descobrem uma sereia em uma piscina e vivem um verão sobre amizade, coragem e o desejo de encontrar o amor verdadeiro.',cover:'./assets/aquamarine-2006.webp',backdrop:'./assets/aquamarine-2006.webp',createdAt:4},
   {id:'be-as-sereias',title:'As Sereias',type:'Filme',genre:'Sereias, Fantasia, Aventura',year:'2003',description:'Um encontro com o mundo das sereias transforma uma aventura no mar em uma história de liberdade, descoberta e magia.',cover:'./assets/as-sereias-2003.jpg',backdrop:'./assets/as-sereias-2003.jpg',createdAt:3},
   {id:'be-de-repente-e-amor',title:'De Repente é Amor',type:'Filme',genre:'Comédia, Drama, Romance',year:'2005',description:'Oliver e Emily se conhecem em um voo e passam anos se reencontrando, enquanto uma amizade improvável começa a se transformar em amor.',cover:'https://media.themoviedb.org/t/p/w300_and_h450_face/tapstDw4Wi0VJwUIBV1CczvK3M4.jpg',backdrop:'https://media.themoviedb.org/t/p/w533_and_h300_face/kRpzc3knsyOzLFOi4C4ZUbLPScu.jpg',url:'https://bbma3vdzn563xmed.public.blob.vercel-storage.com/videos/de-repente-e-amor.mp4',createdAt:5}
 ];
@@ -105,9 +105,9 @@ async function initialize() {
       }
     }
     if (!serverMode) await openLocal();
-    await loadLibrary(); showApp(); await route();
+    Extras.start(); await loadLibrary(); showApp(); await route();
   } catch (error) {
-    $('#boot').innerHTML = '<span class="brand"><img class="brand-logo" src="./assets/filmes-da-be-logo.png" alt="">Filmes da <span>Bê</span></span><p>' + esc(error.message) + '</p><button id="retryBoot" class="button primary">Tentar novamente</button>';
+    $('#boot').innerHTML = '<span class="brand"><img class="brand-logo" src="./assets/filmes-da-be-logo.webp" alt="">Mundo da <span>Bê</span></span><p>' + esc(error.message) + '</p><button id="retryBoot" class="button primary">Tentar novamente</button>';
     $('#retryBoot').onclick = () => location.reload();
   }
 }
@@ -147,15 +147,30 @@ function showAuth(setup) {
 function showApp() {
   $('#boot').hidden = true; $('#auth').hidden = true; $('#app').hidden = false;
   const letter = profile.name.slice(0,1).toUpperCase();
-  $('#profileName').textContent = profile.name; $('#sidebarAvatar').textContent = letter; $('#topProfile').textContent = letter;
+  $('#profileName').textContent = profile.name; $('#sidebarAvatar').textContent = letter; $('#topProfile').textContent = letter; $('#navProfile').textContent = letter; $('#navProfile').title = 'Perfil: ' + profile.name;
   $('#modeLabel').textContent = serverMode ? 'Mundo particular' : 'Neste navegador';
   $('#footerMode').textContent = serverMode ? 'Um mundo feito para a Bê.' : 'Modo local · palavras e memórias neste navegador';
   $('#logout').hidden = !serverMode || !authRequired; $('#topAdd').hidden = !canSeeAdmin();
   $('#nav').innerHTML = pages.filter(([id]) => id !== 'admin' || canSeeAdmin()).map(([id,label,glyph]) => '<a href="#' + id + '" data-page="' + id + '"' + (id === 'admin' ? ' class="admin-link"' : '') + '>' + icon(glyph) + '<span>' + label + '</span></a>').join('');
-  const mobile = [['home','Mundo','heart'],['about','Você','heart'],['movies','Filmes','film'],['posters','Pôsteres','film'],['books','Leitura','book'],['reforma-tributaria','Reforma Tributária','book'],['musicas','Músicas','play'],['write','Escrever','edit'],...(canSeeAdmin() ? [['admin','Ajustes','settings']] : [])];
-  $('#mobileNav').innerHTML = mobile.map(([id,label,glyph]) => '<a href="#' + id + '" data-page="' + id + '">' + icon(glyph) + label + '</a>').join('');
+  const mobileTabs = [['home','Mundo','home'],['movies','Filmes','film'],['books','Leitura','book'],['musicas','Músicas','play']];
+  const morePages = pages.filter(([id]) => !mobileTabs.some(([tab]) => tab === id) && (id !== 'admin' || canSeeAdmin()));
+  const mobileLink = ([id,label,glyph]) => '<a href="#' + id + '" data-page="' + id + '">' + icon(glyph) + '<span>' + label + '</span></a>';
+  $('#mobileNav').innerHTML = mobileTabs.map(mobileLink).join('') +
+    '<details class="mobile-more"><summary>' + icon('menu') + '<span>Mais</span></summary><div class="more-links">' +
+    morePages.map(mobileLink).join('') + '</div></details>';
   showDailyLoveMessage();
 }
+document.addEventListener('click', event => {
+  const menu = document.querySelector('.mobile-more[open]');
+  if (menu && (!menu.contains(event.target) || event.target.closest('a'))) menu.open = false;
+});
+document.addEventListener('keydown', event => {
+  const menu = document.querySelector('.mobile-more[open]');
+  if (event.key === 'Escape' && menu) {
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  }
+});
 const DAILY_LOVE_MESSAGES = [
   {title:'Loira, você deixa tudo mais bonito.',text:'Talvez hoje seja um dia comum para o mundo. Para mim, é mais um dia em que existe você — e isso já muda completamente a cor das coisas.'},
   {title:'Bê, eu escolheria você outra vez.',text:'Se todos os caminhos fossem apagados e a vida começasse novamente, meu coração ainda saberia reconhecer o caminho que leva até você.'},
@@ -235,53 +250,105 @@ function renderCatalog() {
 const BE_FAVORITE_BOOKS = [
   {id:'correio-feminino',theme:'wisdom',sigil:'✦',title:'Correio feminino',author:'Clarice Lispector',note:'Crônicas e colunas de jornal.',dedication:'Edição em PDF com 102 páginas.',pdf:'./assets/books/correio-feminino.pdf'},
   {id:'a-eternidade-numa-hora',theme:'wisdom',sigil:'✦',title:'A eternidade numa hora',author:'Rubem Alves',note:'2ª edição · Editora Planeta do Brasil, 2025',dedication:'Trecho de divulgação com 17 páginas. O PDF não contém o livro completo.',pdf:'./assets/books/a-eternidade-numa-hora-amostra.pdf'},
-  {id:'pequeno-principe',theme:'prince',sigil:'✦',title:'O Pequeno Príncipe',author:'Antoine de Saint-Exupéry',note:'Ela enxerga com o coração.',dedication:'Para a Bê que ainda consegue encontrar estrelas onde o mundo só vê distância.',cover:'./assets/book-covers/o-pequeno-principe.png',pdf:'./assets/books/o-pequeno-principe.pdf'},
-  {id:'mulheres-lobos',theme:'wolves',sigil:'☾',title:'Mulheres que Correm com os Lobos',author:'Clarissa Pinkola Estés',note:'Instinto, liberdade e força feminina.',dedication:'Para a mulher forte, intuitiva e indomável que eu admiro em cada recomeço.',cover:'./assets/book-covers/mulheres-lobos.jpg',pdf:'./assets/books/mulheres-que-correm-com-os-lobos.pdf'},
-  {id:'se-nao-eu',theme:'chorao',sigil:'♬',title:'Se não eu, quem vai fazer você feliz?',author:'Graziela Gonçalves',note:'Amor, memória e a história vivida com Chorão.',dedication:'Para lembrar que algumas histórias atravessam o tempo porque nasceram para permanecer.',cover:'./assets/book-covers/se-nao-eu.png',pdf:'./assets/books/se-nao-eu-quem-vai-fazer-voce-feliz.pdf'},
-  {id:'minutos-sabedoria',theme:'wisdom',sigil:'☀',title:'Minutos de Sabedoria',author:'C. Torres Pastorino',note:'Pequenas pausas para respirar e recomeçar.',dedication:'Para os dias em que você precisar respirar fundo e lembrar da luz que carrega.',cover:'./assets/book-covers/minutos-sabedoria.png',pdf:'./assets/books/minutos-de-sabedoria.pdf'},
-  {id:'o-alquimista',theme:'alchemist',sigil:'☼',title:'O Alquimista',author:'Paulo Coelho',note:'Sonhos, coragem e a linguagem do coração.',dedication:'Para a Bê que segue o próprio caminho e transforma cada recomeço em uma nova possibilidade.',cover:'./assets/book-covers/o-alquimista.png',pdf:'./assets/books/o-alquimista-paulo-coelho.pdf'}
+  {id:'pequeno-principe',theme:'prince',sigil:'✦',title:'O Pequeno Príncipe',author:'Antoine de Saint-Exupéry',note:'Ela enxerga com o coração.',dedication:'Para a Bê que ainda consegue encontrar estrelas onde o mundo só vê distância.',cover:'./assets/book-covers/o-pequeno-principe.webp',pdf:'./assets/books/o-pequeno-principe.pdf'},
+  {id:'mulheres-lobos',theme:'wolves',sigil:'☾',title:'Mulheres que Correm com os Lobos',author:'Clarissa Pinkola Estés',note:'Instinto, liberdade e força feminina.',dedication:'Para a mulher forte, intuitiva e indomável que eu admiro em cada recomeço.',cover:'./assets/book-covers/mulheres-lobos.webp',pdf:'./assets/books/mulheres-que-correm-com-os-lobos.pdf'},
+  {id:'se-nao-eu',theme:'chorao',sigil:'♬',title:'Se não eu, quem vai fazer você feliz?',author:'Graziela Gonçalves',note:'Amor, memória e a história vivida com Chorão.',dedication:'Para lembrar que algumas histórias atravessam o tempo porque nasceram para permanecer.',cover:'./assets/book-covers/se-nao-eu.webp',pdf:'./assets/books/se-nao-eu-quem-vai-fazer-voce-feliz.pdf'},
+  {id:'minutos-sabedoria',theme:'wisdom',sigil:'☀',title:'Minutos de Sabedoria',author:'C. Torres Pastorino',note:'Pequenas pausas para respirar e recomeçar.',dedication:'Para os dias em que você precisar respirar fundo e lembrar da luz que carrega.',cover:'./assets/book-covers/minutos-sabedoria.webp',pdf:'./assets/books/minutos-de-sabedoria.pdf'},
+  {id:'o-alquimista',theme:'alchemist',sigil:'☼',title:'O Alquimista',author:'Paulo Coelho',note:'Sonhos, coragem e a linguagem do coração.',dedication:'Para a Bê que segue o próprio caminho e transforma cada recomeço em uma nova possibilidade.',cover:'./assets/book-covers/o-alquimista.webp',pdf:'./assets/books/o-alquimista-paulo-coelho.pdf'}
 ];
 function renderLibraryCard(book) {
-  const attribute = book.pdf ? 'data-read-favorite' : 'data-read-book';
-  const detail = book.note || (book.year ? String(book.year) : '');
-  const cover = book.cover ? '<img src="' + esc(book.cover) + '" alt="" loading="lazy" decoding="async">' :
-    '<span aria-hidden="true">' + icon('book') + '</span>';
-  return '<article class="library-entry" data-book-title="' + esc((book.title+' '+book.author).toLocaleLowerCase('pt-BR')) + '">' +
-    '<div class="library-cover">' + cover + '</div><div class="library-entry-copy"><h3>' + esc(book.title) +
-    '</h3><p>' + esc(book.author) + '</p><small>' + esc(detail) + '</small>' +
-    '<button class="button secondary" ' + attribute + '="' + esc(book.id) + '" aria-label="Ler ' + esc(book.title) + '">Ler ' + icon('arrow') + '</button></div></article>';
+  const action = book.pdf ? 'data-read-favorite' : 'data-read-book';
+  const cover = book.cover
+    ? '<img src="' + esc(book.cover) + '" alt="" loading="lazy" decoding="async">'
+    : '<span class="type-cover"><b>' + esc(book.title) + '</b><small>' + esc(book.author) + '</small></span>';
+  return '<article class="library-entry" data-book-title="' + esc((book.title + ' ' + book.author).toLocaleLowerCase('pt-BR')) + '">' +
+    '<button class="shelf-book" ' + action + '="' + esc(book.id) + '" aria-label="Ler ' + esc(book.title) + '">' +
+    '<span class="shelf-cover">' + cover + '</span><strong>' + esc(book.title) + '</strong><span>' + esc(book.author) + '</span></button>' + Extras.progressBar(book.id) + '</article>';
 }
 
 function renderBooks() {
-  const recent = BOOKS.map(book => ({...book, page: Number(localStorage.getItem('cineplay.book.' + book.id)) || 0}))
-    .sort((a,b) => b.page - a.page)[0];
-  const resume = recent?.page ? '<button class="button secondary" data-read-book="' + esc(recent.id) + '">Continuar: ' + esc(recent.title) + '</button>' : '';
-  return '<div class="library-module"><header class="module-intro"><h1>Leitura</h1><p>Sua página fica salva neste dispositivo.</p>' +
-    '<label class="library-search">' + icon('search') + '<input id="bookSearch" type="search" aria-label="Buscar livro ou autor" placeholder="Buscar livro ou autor" autocomplete="off"></label>' +
-    '<p id="bookSummary" role="status">' + (BE_FAVORITE_BOOKS.length + BOOKS.length) + ' livros na biblioteca</p>' + resume +
-    '</header><section class="library-shelf"><h2>Livros em PDF</h2><div class="library-grid">' + BE_FAVORITE_BOOKS.map(renderLibraryCard).join('') +
-    '</div></section><section class="library-shelf"><h2>Clássicos</h2><div class="library-grid">' + BOOKS.map(renderLibraryCard).join('') + '</div></section></div>';
+  const all = [...BE_FAVORITE_BOOKS, ...BOOKS];
+  return '<div class="folio-library"><header class="library-desk"><div class="library-intro"><h1>Leitura</h1>' +
+    '<p>A biblioteca da Bê</p></div></header>' +
+    '<div class="library-band"><img src="./assets/mar/sereia-lendo.webp" alt="" decoding="async"><div class="library-tools"><label class="library-search">' + icon('search') +
+    '<input id="bookSearch" type="search" aria-label="Buscar livro ou autor" placeholder="Buscar livro ou autor" autocomplete="off"></label>' +
+    '<p id="bookSummary" role="status">' + all.length + ' livros na biblioteca</p></div></div>' +
+    '<section class="library-shelf"><h2>Os livros dela</h2><div class="library-grid">' + BE_FAVORITE_BOOKS.map(renderLibraryCard).join('') + '</div></section>' +
+    '<section class="library-shelf"><h2>Clássicos</h2><div class="library-grid">' + BOOKS.map(renderLibraryCard).join('') + '</div></section></div>';
 }
+
 function renderIndustryTax() {
-  const volumes = INDUSTRY_TAX_BOOKS.map(book => `<article class="tax-volume">
-      <h2>${esc(book.title)}</h2>
-      <p>${esc(book.summary)}</p>
-      <button class="button primary small" data-read-book="${esc(book.id)}"
-        aria-label="Abrir volume: ${esc(book.title)}">
-        Abrir volume ${icon('arrow')}
-      </button>
-    </article>`).join('');
-  return `<section class="tax-module" aria-labelledby="taxHeading">
-    <div class="page-heading"><div>
-      <h1 id="taxHeading">Reforma Tributária na indústria</h1>
-      <p>${INDUSTRY_TAX_BOOKS.length} volumes para entender as mudanças, calcular seus efeitos e preparar a operação industrial.</p>
-    </div></div>
-    <div class="tax-volumes">${volumes}</div>
-    <p class="hint">Material didático original. Os exemplos usam valores hipotéticos; valide o enquadramento e as regras vigentes para cada operação.</p>
-  </section>`;
+  const rows = INDUSTRY_TAX_BOOKS.map(book =>
+    '<article class="handbook-entry"><div><h2>' + esc(book.title) + '</h2><p>' + esc(book.summary) + '</p></div>' +
+    '<button class="index-open" data-read-book="' + esc(book.id) + '" aria-label="Ler ' + esc(book.title) + '">' +
+    book.pages.length + ' capítulos ' + icon('arrow') + '</button></article>').join('');
+  return '<section class="handbook"><header><h1>Reforma tributária na indústria</h1><p>' + INDUSTRY_TAX_BOOKS.length +
+    ' volumes de consulta</p><small>Material didático original. Os exemplos usam valores hipotéticos; valide o enquadramento e as regras vigentes para cada operação.</small></header>' +
+    '<div class="tax-volumes">' + rows + '</div></section>';
 }
-function renderAbout(){
-  return '<div class="about-be"><section class="about-hero"><img src="./assets/about-be/be-08.jpg" alt="B&ecirc;" decoding="async"><div><span>ISSO É SOBRE VOCÊ</span><h1>Você colocou<br>cor no meu mundo.</h1><p>Talvez você nem perceba a força que carrega. Mas eu vejo. Vejo uma mulher guerreira, incrível, dona de uma luz que transforma tudo ao redor.</p><small>Uma carta · para a minha Loira</small></div></section><section class="about-letter"><span>DE MIM, PARA VOCÊ</span><h2>Eu amo você há seis, quase sete anos.</h2><p>E depois de tanto tempo, este foi o ano em que a vida fez os nossos caminhos se encontrarem de novo. O nosso reencontro fez deste o melhor ano da minha vida. Não porque tudo ficou perfeito, mas porque eu pude estar ao seu lado outra vez.</p><p>Você trouxe cor para um mundo que já não sabia como brilhar. Deu sentido aos meus dias, calma aos meus medos e um lugar para o meu coração. Hoje eu sei, com toda certeza: <strong>meu coração ama você e pertence a você.</strong></p></section><section class="about-story"><article class="story-chapter first"><div class="story-words"><span>CAPÍTULO I · O JEITO DELA</span><h2>Linda até quando<br>não está tentando.</h2><p>Eu amo os seus cachos, o seu olhar e esse sorriso que aparece devagar. Mas o que me prende de verdade é o jeito como você consegue ser inteira em cada versão: arrumada, distraída, cansada, rindo ou simplesmente sendo você.</p><i>“Não são poses. São os pequenos jeitos de você existir que eu quero guardar.”</i></div></article><article class="story-chapter second"><div class="story-words"><span>CAPÍTULO II · A MULHER QUE EU VEJO</span><h2>Doce nunca<br>significou fraca.</h2><p>Eu vejo a mulher que continua mesmo quando está cansada. A mulher que sente, enfrenta, cuida e recomeça. Sua delicadeza não esconde sua força — ela é uma das formas mais bonitas dessa força aparecer.</p><i>“Você é uma guerreira, mesmo nos dias em que só consegue dar um passo.”</i></div></article><article class="story-chapter third"><div class="story-words"><span>CAPÍTULO III · A COR</span><h2>Foi você que fez<br>o mundo acender.</h2><p>Este ano deixou de ser apenas mais um quando você voltou. As conversas ganharam sentido, os dias ganharam vontade e o futuro parou de parecer vazio. Você não entrou apenas na minha vida: você acendeu a luz.</p><i>“Depois do nosso reencontro, tudo passou a ter cor outra vez.”</i></div></article></section><section class="about-strength"><span>PARA QUANDO VOCÊ ESQUECER</span><h2>Você é uma guerreira.</h2><div><p>Você enfrentou dias que pareciam grandes demais e, ainda assim, continuou. Talvez cansada. Talvez com medo. Mas continuou.</p><p>Não deixe nenhum momento difícil convencer você de que é menor do que realmente é. Eu conheço sua força. Eu admiro a mulher que você se tornou e todas as versões que ainda vai descobrir.</p><blockquote>“Quando você não conseguir enxergar a própria luz, eu estarei aqui para lembrar onde ela mora.”</blockquote></div></section><section class="about-thanks"><span>MEU AGRADECIMENTO</span><h2>Obrigado por ter voltado<br>para a minha vida.</h2><p>Obrigado por cada conversa, cada sorriso e por todas as pequenas coisas que fizeram este ano ser o melhor da minha vida. Obrigado por trazer sentido, cor e esperança. Obrigado por me deixar estar ao seu lado.</p><strong>Eu amo você. Hoje, depois de todos esses anos, e em tudo que ainda vamos viver. ♡</strong></section></div>';
+
+function renderAbout() {
+  return `
+    <div class="keepsake">
+      <section class="letter-opening">
+        <div>
+          <span>ISSO É SOBRE VOCÊ</span>
+          <h1>Você colocou<br>cor no meu mundo.</h1>
+          <p>Talvez você nem perceba a força que carrega. Mas eu vejo. Vejo uma mulher guerreira, incrível, dona de uma luz que transforma tudo ao redor.</p>
+        </div>
+        <div class="letter-envelope">
+          <i class="postmark" aria-hidden="true">♡</i>
+          <small>Para a minha Loira</small>
+        </div>
+      </section>
+      <section class="letter-body">
+        <span>DE MIM, PARA VOCÊ</span>
+        <h2>Eu amo você há seis, quase sete anos.</h2>
+        <p>E depois de tanto tempo, este foi o ano em que a vida fez os nossos caminhos se encontrarem de novo. O nosso reencontro fez deste o melhor ano da minha vida. Não porque tudo ficou perfeito, mas porque eu pude estar ao seu lado outra vez.</p>
+        <p>Você trouxe cor para um mundo que já não sabia como brilhar. Deu sentido aos meus dias, calma aos meus medos e um lugar para o meu coração. Hoje eu sei, com toda certeza: <strong>meu coração ama você e pertence a você.</strong></p>
+      </section>
+      <section class="letter-chapters">
+        <article class="letter-chapter">
+          <div class="letter-words">
+            <span>CAPÍTULO I · O JEITO DELA</span>
+            <h2>Linda até quando<br>não está tentando.</h2>
+            <p>Eu amo os seus cachos, o seu olhar e esse sorriso que aparece devagar. Mas o que me prende de verdade é o jeito como você consegue ser inteira em cada versão: arrumada, distraída, cansada, rindo ou simplesmente sendo você.</p>
+            <i>“Não são poses. São os pequenos jeitos de você existir que eu quero guardar.”</i>
+          </div>
+        </article>
+        <article class="letter-chapter">
+          <div class="letter-words">
+            <span>CAPÍTULO II · A MULHER QUE EU VEJO</span>
+            <h2>Doce nunca<br>significou fraca.</h2>
+            <p>Eu vejo a mulher que continua mesmo quando está cansada. A mulher que sente, enfrenta, cuida e recomeça. Sua delicadeza não esconde sua força — ela é uma das formas mais bonitas dessa força aparecer.</p>
+            <i>“Você é uma guerreira, mesmo nos dias em que só consegue dar um passo.”</i>
+          </div>
+        </article>
+        <article class="letter-chapter">
+          <div class="letter-words">
+            <span>CAPÍTULO III · A COR</span>
+            <h2>Foi você que fez<br>o mundo acender.</h2>
+            <p>Este ano deixou de ser apenas mais um quando você voltou. As conversas ganharam sentido, os dias ganharam vontade e o futuro parou de parecer vazio. Você não entrou apenas na minha vida: você acendeu a luz.</p>
+            <i>“Depois do nosso reencontro, tudo passou a ter cor outra vez.”</i>
+          </div>
+        </article>
+      </section>
+      <section class="letter-postscript">
+        <span>PARA QUANDO VOCÊ ESQUECER</span>
+        <h2>Você é uma guerreira.</h2>
+        <div>
+          <p>Você enfrentou dias que pareciam grandes demais e, ainda assim, continuou. Talvez cansada. Talvez com medo. Mas continuou.</p>
+          <p>Não deixe nenhum momento difícil convencer você de que é menor do que realmente é. Eu conheço sua força. Eu admiro a mulher que você se tornou e todas as versões que ainda vai descobrir.</p>
+          <blockquote>“Quando você não conseguir enxergar a própria luz, eu estarei aqui para lembrar onde ela mora.”</blockquote>
+        </div>
+      </section>
+      <section class="letter-signature">
+        <span>MEU AGRADECIMENTO</span>
+        <h2>Obrigado por ter voltado<br>para a minha vida.</h2>
+        <p>Obrigado por cada conversa, cada sorriso e por todas as pequenas coisas que fizeram este ano ser o melhor da minha vida. Obrigado por trazer sentido, cor e esperança. Obrigado por me deixar estar ao seu lado.</p>
+        <strong>Eu amo você. Hoje, depois de todos esses anos, e em tudo que ainda vamos viver. ♡</strong>
+      </section>
+    </div>`;
 }
 let pdfReaderLoad;
 async function openFavoriteBook(id){
@@ -306,63 +373,6 @@ async function openFavoriteBook(id){
     pdfReaderLoad = null;
   }
 }
-function renderMusic() {
-  return `<section class="music-page" aria-labelledby="musicTitle">
-    <div class="page-heading"><div><h1 id="musicTitle">Músicas</h1></div></div>
-    <div class="setting-panel music-player">
-      <label for="musicFiles">Escolher arquivos de áudio</label>
-      <input id="musicFiles" type="file" accept="audio/*,.mp3,.m4a,.ogg,.wav,.flac" multiple>
-      <p class="hint">As faixas tocam neste dispositivo, sem envio para o site.</p>
-      <div id="musicQueue" hidden>
-        <label for="musicTrack">Faixa</label>
-        <select id="musicTrack"></select>
-        <audio id="musicAudio" controls preload="metadata" aria-label="Reprodutor de músicas"></audio>
-      </div>
-      <p id="musicMessage" role="status"></p>
-    </div>
-  </section>`;
-}
-
-let releaseMusic = () => {};
-function bindMusic() {
-  const input = $('#musicFiles');
-  if (!input) return;
-  const audio = $('#musicAudio'), select = $('#musicTrack'), message = $('#musicMessage');
-  let tracks = [], source;
-  releaseMusic = () => {
-    audio.pause();
-    audio.removeAttribute('src');
-    audio.load();
-    if (source) URL.revokeObjectURL(source);
-    source = null;
-  };
-  function loadTrack(play = false) {
-    releaseMusic();
-    const track = tracks[select.selectedIndex];
-    if (!track) return;
-    message.textContent = '';
-    source = URL.createObjectURL(track);
-    audio.src = source;
-    if (play) audio.play().catch(() => {});
-  }
-  input.onchange = () => {
-    if (!input.files.length) return;
-    tracks = Array.from(input.files);
-    select.replaceChildren(...tracks.map(track => new Option(track.name)));
-    $('#musicQueue').hidden = false;
-    loadTrack();
-  };
-  select.onchange = () => loadTrack(!audio.paused);
-  audio.onended = () => {
-    if (select.selectedIndex + 1 >= tracks.length) return;
-    select.selectedIndex++;
-    loadTrack(true);
-  };
-  audio.onerror = () => {
-    if (source) message.textContent = 'Não foi possível tocar esta faixa neste navegador.';
-  };
-}
-
 function renderWorld(){
   return '<div id="beWorldRoot"></div>';
 }
@@ -371,39 +381,26 @@ function mermaidMovies(){
   return curatedMermaidMovies.map(curated=>{const wanted=key(curated.title),candidates=movies.filter(movie=>{const current=key(movie.title);return current===wanted||current.includes(wanted)||wanted.includes(current)}),match=candidates.find(movieHasMedia)||candidates[0];return match?{...curated,...match,title:curated.title,year:curated.year,genre:curated.genre,description:curated.description,cover:curated.cover,backdrop:curated.backdrop}:curated});
 }
 const movieHasMedia=movie=>Boolean(movie&&(movie.fileId||movie.file?.size||safeURL(movie.url,true)));
-function renderMermaidFilms(){
-  const list=mermaidMovies();
-  const featureArt = list[0]?.backdrop || list[0]?.cover;
-  const chapters=list.map((movie,index)=>'<article class="film-chapter '+(index%2?'reverse':'')+'"><button class="film-frame" data-detail="'+esc(movie.id)+'" aria-label="Abrir '+esc(movie.title)+'">'+image(movie.backdrop||movie.cover,movie.title)+'<span class="film-play">'+icon('play')+'</span><i>'+String(index+1).padStart(2,'0')+'</i></button><div class="film-copy"><span>FILME · '+esc(movie.year||'COLEÇÃO DELA')+'</span><h2>'+esc(movie.title)+'</h2><p>'+esc(movie.description||'Uma história escolhida para fazer parte do mundo dela.')+'</p><div><button class="button primary" data-detail="'+esc(movie.id)+'">Conhecer o filme '+icon('arrow')+'</button><button class="card-favorite '+((state[movie.id]||{}).fav?'selected':'')+'" data-fav="'+esc(movie.id)+'" aria-label="Favoritar">'+icon('heart')+'</button></div></div></article>').join('');
-  return '<div class="sea-films"><section class="film-opening">'+(featureArt?'<img src="'+esc(featureArt)+'" alt="" class="film-opening-art" decoding="async">':'')+'<div><span>CINEMA PARTICULAR DA BÊ</span><h1>Filmes</h1><p>Começa na história que chama, no silêncio antes da primeira cena e na vontade de ficar mais um pouco naquele mundo.</p><button type="button" class="film-collection-link" id="filmCollectionLink">Ver a coleção '+icon('arrow')+'</button></div><aside><b>'+String(list.length).padStart(2,'0')+'</b><span>histórias<br>guardadas</span></aside></section><section class="film-intermission"><span>LUZES BAIXAS · SOM LIGADO · O MUNDO LÁ FORA EM PAUSA</span></section><section id="filmStories" class="film-stories">'+(chapters||'<div class="film-empty"><span>EM BREVE</span><h2>O cinema dela ainda está esperando a primeira história.</h2><p>Quando os filmes forem adicionados, cada um ganhará seu próprio espaço aqui.</p></div>')+'</section></div>';
+function renderMermaidFilms() {
+  const list = mermaidMovies();
+  const featured = list[0];
+  const still = featured && (featured.backdrop || featured.cover);
+  const banner = still ? '<button class="feature-print" data-detail="' + esc(featured.id) + '" aria-label="Conhecer ' + esc(featured.title) + '">' +
+    '<img class="cinema-still" src="' + esc(still) + '" alt="" decoding="async"><span>' +
+    esc(featured.title) + ' · ' + esc(featured.year) + ' ' + icon('arrow') + '</span></button>' : '';
+  const chapters = list.map(movie => '<article class="cinema-item">' +
+    '<button class="cinema-frame" data-detail="' + esc(movie.id) + '" aria-label="Conhecer ' + esc(movie.title) + '">' +
+    image(movie.backdrop || movie.cover, movie.title) + '</button><div class="cinema-caption"><div><h2>' + esc(movie.title) + '</h2>' +
+    '<small>' + esc(movie.year || '') + '</small></div><button class="cinema-favorite" data-fav="' + esc(movie.id) +
+    '" aria-label="Favoritar ' + esc(movie.title) + '" aria-pressed="' + Boolean((state[movie.id] || {}).fav) + '">' + icon('heart') + '</button></div>' +
+    '<p>' + esc(movie.description || '') + '</p><button class="cinema-details" data-detail="' + esc(movie.id) + '">Conhecer o filme ' + icon('arrow') + '</button></article>').join('');
+  return '<div class="cinematheque"><header><div><h1>Filmes</h1>' +
+    '<button id="filmCollectionLink">Ver a coleção ' + icon('arrow') + '</button></div>' + banner + '</header>' +
+    '<section id="filmStories" class="film-stories">' + (chapters || '<p>Nenhum filme na coleção.</p>') + '</section></div>';
 }
-const POSTER_COUNT = 38;
-function renderPosters(){
-  const posters=Array.from({length:POSTER_COUNT},(_,index)=>{
-    const number=String(index+1).padStart(2,'0'),src='./assets/posters/poster-'+number+'.jpg';
-    const title = number === '38' ? 'Before Sunrise (1995)' : 'Pôster da coleção '+number;
-    return '<button class="poster-print" type="button" data-poster="'+number+'" aria-label="Ampliar '+title+'"><img src="'+src+'" alt="'+title+'" loading="'+(index<8?'eager':'lazy')+'"><span>'+number+'</span></button>';
-  }).join('');
-  return '<div class="poster-room"><header class="poster-room-heading"><span>GALERIA PARTICULAR DA BÊ</span><h1>Pôsteres</h1><p>Uma coleção de imagens escolhidas por ela. Clique em qualquer pôster para observar de perto.</p><b>'+POSTER_COUNT+' pôsteres</b></header><section class="poster-wall" aria-label="Coleção de pôsteres">'+posters+'</section></div>';
-}
-function openPoster(number){
-  if(!/^\d{2}$/.test(number)||Number(number)<1||Number(number)>POSTER_COUNT)return;
-  let dialog=$('#posterViewer');
-  if(!dialog){dialog=document.createElement('dialog');dialog.id='posterViewer';dialog.className='poster-viewer';dialog.innerHTML='<button type="button" class="poster-viewer-close" aria-label="Fechar">&times;</button><img alt="Pôster ampliado"><span></span>';document.body.append(dialog);$('.poster-viewer-close',dialog).onclick=()=>dialog.close();dialog.onclick=event=>{if(event.target===dialog)dialog.close()};}
-  $('img',dialog).src='./assets/posters/poster-'+number+'.jpg';$('img',dialog).alt='Pôster da coleção '+number;$('span',dialog).textContent=number+' / '+POSTER_COUNT;dialog.showModal();
-}
+
 const writingStorageKey=()=> 'be:writings:'+(profile?.id||profile?.name||'loira');
 function getWritings(){return readJSON(writingStorageKey(),[]);}
-function renderWritingLegacy(){
-  const notes=getWritings();
-  return '<div class="writing-world"><section class="writing-hero"><div><span class="eyebrow">O CADERNO PARTICULAR DA BÊ</span><h1>Escrever</h1><p>Cartas, pensamentos, sonhos e tudo aquilo que merece continuar existindo depois de ser sentido.</p></div><div class="writing-still"><i>Querida Bê,</i><b>escreva do seu jeito.</b><span>♡</span></div></section><nav class="writing-prompts"><span>COMECE POR AQUI</span><button data-writing-prompt="Hoje eu quero lembrar que…">Uma lembrança</button><button data-writing-prompt="Uma coisa bonita que aconteceu hoje foi…">O melhor do dia</button><button data-writing-prompt="Querida eu do futuro,">Carta para o futuro</button></nav><div class="writing-layout"><form id="writingForm" class="writing-editor"><div class="paper-heading"><span>FOLHA <b id="writingDate"></b></span><em>rascunho salvo automaticamente</em></div><label>Título<input name="title" maxlength="120" placeholder="Dê um nome a este pensamento…"></label><label>Suas palavras<textarea name="content" required maxlength="30000" placeholder="Escreva sem pressa. Este espaço é seu."></textarea></label><div><span id="writingCount">0 palavras</span><button class="button primary">Guardar no meu mundo'+icon('heart')+'</button></div></form><aside class="writing-notes"><div class="section-heading"><div><span>ARQUIVO PESSOAL</span><h2>Palavras guardadas</h2><p>'+notes.length+' '+(notes.length===1?'texto':'textos')+'</p></div></div><div id="writingList">'+(notes.length?notes.map(note=>'<article class="writing-note"><span>'+esc(new Date(note.createdAt).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'}))+'</span><h3>'+esc(note.title||'Sem título')+'</h3><p>'+esc(note.content.slice(0,180))+(note.content.length>180?'…':'')+'</p><div><button data-open-writing="'+esc(note.id)+'">Ler</button><button data-delete-writing="'+esc(note.id)+'" aria-label="Excluir">'+icon('trash')+'</button></div></article>').join(''):'<div class="writing-empty">♡<br><span>As primeiras palavras ainda vão chegar.</span></div>')+'</div></aside></div></div>';
-}
-function bindWritingLegacy(){
-  const form=$('#writingForm');if(!form)return;const area=form.elements.content,count=$('#writingCount'),book=$('.writing-layout'),draftKey=writingStorageKey()+':draft',draft=readJSON(draftKey,{});form.elements.title.value=draft.title||'';area.value=draft.content||'';if($('#writingDate'))$('#writingDate').textContent=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long'});const saveDraft=()=>localStorage.setItem(draftKey,JSON.stringify({title:form.elements.title.value,content:area.value}));const turnPage=(direction,action)=>{if(!book){action();return;}book.classList.remove('turn-forward','turn-back');void book.offsetWidth;book.classList.add(direction==='back'?'turn-back':'turn-forward');setTimeout(action,360);setTimeout(()=>book.classList.remove('turn-forward','turn-back'),850)};area.oninput=()=>{count.textContent=(area.value.trim()?area.value.trim().split(/\s+/).length:0)+' palavras';saveDraft()};form.elements.title.oninput=saveDraft;area.dispatchEvent(new Event('input'));$$('[data-writing-prompt]').forEach(button=>button.onclick=()=>turnPage('forward',()=>{area.value=(area.value?area.value+'\n\n':'')+button.dataset.writingPrompt;area.dispatchEvent(new Event('input'));area.focus()}));
-  form.onsubmit=event=>{event.preventDefault();const data=new FormData(form),content=String(data.get('content')||'').trim();if(!content)return;const notes=getWritings();notes.unshift({id:uid(),title:String(data.get('title')||'').trim(),content,createdAt:new Date().toISOString()});localStorage.setItem(writingStorageKey(),JSON.stringify(notes));localStorage.removeItem(draftKey);toast('Suas palavras foram guardadas.');render();};
-  $$('[data-delete-writing]').forEach(button=>button.onclick=()=>{localStorage.setItem(writingStorageKey(),JSON.stringify(getWritings().filter(note=>note.id!==button.dataset.deleteWriting)));render();});
-  $$('[data-open-writing]').forEach(button=>button.onclick=()=>{const note=getWritings().find(item=>item.id===button.dataset.openWriting);if(!note)return;turnPage('back',()=>{form.elements.title.value=note.title;area.value=note.content;area.dispatchEvent(new Event('input'));area.focus();window.scrollTo({top:form.getBoundingClientRect().top+scrollY-100,behavior:'smooth'})})});
-}
 const WRITING_POSTERS=[
   {src:'./assets/writing-posters/notting-hill.jpg',title:'Notting Hill'},
   {src:'./assets/writing-posters/two-weeks-notice.jpg',title:'Two Weeks Notice'},
@@ -415,64 +412,8 @@ function writingImageData(file){
   return new Promise((resolve,reject)=>{const image=new Image(),url=URL.createObjectURL(file);image.onload=()=>{try{const limit=960,scale=Math.min(1,limit/Math.max(image.naturalWidth,image.naturalHeight)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));const context=canvas.getContext('2d');context.fillStyle='#fffaf0';context.fillRect(0,0,canvas.width,canvas.height);context.drawImage(image,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',.72))}catch(error){reject(error)}finally{URL.revokeObjectURL(url)}};image.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Não foi possível abrir esta imagem.'))};image.src=url});
 }
 function renderWriting(){
-  const notes=getWritings(),cards=notes.length?notes.map(note=>{const photos=(Array.isArray(note.images)?note.images:[]).filter(item=>isWritingImage(item?.src)).slice(0,4),preview=photos.length?'<div class="writing-note-photos">'+photos.map(item=>'<img src="'+esc(item.src)+'" alt="Imagem da colagem">').join('')+'</div>':'';return '<article class="writing-note"><span>'+esc(new Date(note.createdAt).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'}))+'</span><h3>'+esc(note.title||'Sem título')+'</h3>'+preview+'<p>'+esc((note.content||'Uma colagem guardada.').slice(0,180))+((note.content||'').length>180?'…':'')+'</p><div><button data-open-writing="'+esc(note.id)+'">Abrir</button><button data-delete-writing="'+esc(note.id)+'" aria-label="Excluir">'+icon('trash')+'</button></div></article>'}).join(''):'<div class="writing-empty">♡<br><span>As primeiras palavras ainda vão chegar.</span></div>';
-  return '<div class="writing-world"><section class="writing-hero"><div><span class="eyebrow">O CADERNO PARTICULAR DA BÊ</span><h1>Há palavras que<br>também são casa.</h1><p>Cartas, pensamentos, sonhos e tudo aquilo que merece continuar existindo depois de ser sentido.</p></div><div class="writing-still"><i>Querida Bê,</i><b>escreva do seu jeito.</b><span>♡</span></div></section><nav class="writing-prompts"><span>COMECE POR AQUI</span><button data-writing-prompt="Hoje eu quero lembrar que…">Uma lembrança</button><button data-writing-prompt="Uma coisa bonita que aconteceu hoje foi…">O melhor do dia</button><button data-writing-prompt="Querida eu do futuro,">Carta para o futuro</button></nav><div class="writing-layout"><form id="writingForm" class="writing-editor"><div class="paper-heading"><span>FOLHA <b id="writingDate"></b></span><em>rascunho salvo automaticamente</em></div><label>Título<input name="title" maxlength="120" placeholder="Dê um nome a este pensamento…"></label><label>Suas palavras<textarea name="content" maxlength="30000" placeholder="Escreva sem pressa. Este espaço é seu."></textarea></label><section class="writing-collage-box"><header><div><b>COLAGEM DE MEMÓRIAS</b><small>Fotos, recortes e palavras nesta folha.</small></div><div class="writing-collage-actions"><label class="writing-add-images">＋ Adicionar imagens<input id="writingImages" type="file" accept="image/*" multiple hidden></label><button type="button" id="writingAddText" class="writing-add-text">＋ Escrever</button></div></header><div id="writingCollage" class="writing-collage"></div><small>Arraste as memórias. Use os botões para editar, girar, redimensionar ou remover.</small></section><div><span id="writingCount">0 palavras</span><button class="button primary">Guardar no meu mundo'+icon('heart')+'</button></div></form><aside class="writing-notes"><div class="section-heading"><div><span>ARQUIVO PESSOAL</span><h2>Palavras guardadas</h2><p>'+notes.length+' '+(notes.length===1?'texto':'textos')+'</p></div></div><div id="writingList">'+cards+'</div></aside></div></div>';
-}
-function bindWritingLegacyCollage(){
-  const form=$('#writingForm');if(!form)return;const area=form.elements.content,count=$('#writingCount'),book=$('.writing-layout'),collage=$('#writingCollage'),picker=$('#writingImages'),addText=$('#writingAddText'),draftKey=writingStorageKey()+':draft',draft=readJSON(draftKey,{});let collageItems=(Array.isArray(draft.images)?draft.images:[]).filter(item=>isWritingImage(item?.src)||isWritingText(item)).slice(0,10).map(item=>({...item}));form.elements.title.value=draft.title||'';area.value=draft.content||'';
-  if($('#writingDate'))$('#writingDate').textContent=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long'});
-  const snapshot=()=>collageItems.map(item=>({...item})),saveDraft=()=>{try{localStorage.setItem(draftKey,JSON.stringify({title:form.elements.title.value,content:area.value,images:snapshot()}))}catch{toast('A colagem ficou grande demais. Remova uma imagem para continuar salvando.',true)}};
-  const turnPage=(direction,action)=>{if(!book){action();return}book.classList.remove('turn-forward','turn-back');void book.offsetWidth;book.classList.add(direction==='back'?'turn-back':'turn-forward');setTimeout(action,360);setTimeout(()=>book.classList.remove('turn-forward','turn-back'),850)};
-  const renderCollage=()=>{collage.replaceChildren();collage.classList.toggle('empty',!collageItems.length);if(!collageItems.length){const empty=document.createElement('div');empty.className='writing-collage-empty';empty.innerHTML='<span>✦</span><b>Sua colagem começa aqui</b><small>Adicione imagens ou escreva uma frase para espalhar memórias pela folha.</small>';collage.append(empty);return}collageItems.forEach((item,index)=>{const figure=document.createElement('figure');const isText=isWritingText(item);figure.className=isText?'writing-photo writing-text':'writing-photo';figure.dataset.photo=item.id;figure.style.left=(Number(item.x)||50)+'%';figure.style.top=(Number(item.y)||50)+'%';figure.style.width=Math.max(18,Math.min(58,Number(item.w)||34))+'%';figure.style.transform='translate(-50%,-50%) rotate('+(Number(item.r)||0)+'deg)';if(isText){const text=document.createElement('div');text.className='writing-text-content';text.textContent=item.text;figure.append(text)}else{const image=document.createElement('img');image.src=item.src;image.alt='Imagem da colagem';image.draggable=false;figure.append(image)}const controls=document.createElement('div');controls.className='writing-photo-controls';controls.innerHTML=(isText?'<button type="button" data-collage-action="edit" aria-label="Editar texto">✎</button>':'')+'<button type="button" data-collage-action="smaller" aria-label="Diminuir">−</button><button type="button" data-collage-action="larger" aria-label="Aumentar">＋</button><button type="button" data-collage-action="rotate" aria-label="Girar">↻</button><button type="button" data-collage-action="front" aria-label="Trazer para frente">↑</button><button type="button" data-collage-action="remove" aria-label="Remover">×</button>';figure.append(controls);let startX=0,startY=0,originX=0,originY=0;figure.onpointerdown=event=>{if(event.target.closest('button'))return;event.preventDefault();figure.setPointerCapture(event.pointerId);startX=event.clientX;startY=event.clientY;originX=Number(item.x)||50;originY=Number(item.y)||50;figure.classList.add('dragging')};figure.onpointermove=event=>{if(!figure.hasPointerCapture(event.pointerId))return;const rect=collage.getBoundingClientRect();item.x=Math.max(5,Math.min(95,originX+(event.clientX-startX)/rect.width*100));item.y=Math.max(7,Math.min(93,originY+(event.clientY-startY)/rect.height*100));figure.style.left=item.x+'%';figure.style.top=item.y+'%'};figure.onpointerup=event=>{if(figure.hasPointerCapture(event.pointerId))figure.releasePointerCapture(event.pointerId);figure.classList.remove('dragging');saveDraft()};controls.onclick=event=>{const button=event.target.closest('button');if(!button)return;const action=button.dataset.collageAction;if(action==='remove')collageItems.splice(index,1);if(action==='edit'){const text=window.prompt('Edite a frase da memória:',item.text);if(text===null)return;item.text=text.trim();if(!item.text){collageItems.splice(index,1)}}if(action==='rotate')item.r=(Number(item.r)||0)+15;if(action==='smaller')item.w=Math.max(18,(Number(item.w)||34)-5);if(action==='larger')item.w=Math.min(58,(Number(item.w)||34)+5);if(action==='front'){collageItems.splice(index,1);collageItems.push(item)}renderCollage();saveDraft()};collage.append(figure)})};
-  picker.onchange=async()=>{const available=Math.max(0,10-collageItems.length),files=[...picker.files].filter(file=>file.type.startsWith('image/')).slice(0,available);if(!files.length){if(!available)toast('A colagem aceita até 10 memórias.',true);return}picker.disabled=true;try{const sources=await Promise.all(files.map(writingImageData));sources.forEach((src,index)=>collageItems.push({id:uid(),src,x:28+(collageItems.length%3)*22,y:30+(collageItems.length%2)*30,w:34,r:(index%2?4:-4)}));renderCollage();saveDraft();toast(files.length===1?'Imagem adicionada à folha.':files.length+' imagens adicionadas à colagem.')}catch(error){toast(error.message,true)}finally{picker.value='';picker.disabled=false}};
-  addText.onclick=()=>{if(collageItems.length>=10){toast('A colagem aceita até 10 memórias.',true);return}const text=window.prompt('Escreva uma frase para esta memória:');if(text===null||!text.trim())return;collageItems.push({id:uid(),type:'text',text:text.trim().slice(0,280),x:50+(collageItems.length%2?18:-18),y:30+(collageItems.length%3)*25,w:30,r:collageItems.length%2?3:-3});renderCollage();saveDraft();toast('Texto adicionado à colagem.')};
-  area.oninput=()=>{count.textContent=(area.value.trim()?area.value.trim().split(/\s+/).length:0)+' palavras';saveDraft()};form.elements.title.oninput=saveDraft;area.dispatchEvent(new Event('input'));renderCollage();$$('[data-writing-prompt]').forEach(button=>button.onclick=()=>turnPage('forward',()=>{area.value=(area.value?area.value+'\n\n':'')+button.dataset.writingPrompt;area.dispatchEvent(new Event('input'));area.focus()}));
-  form.onsubmit=event=>{event.preventDefault();const data=new FormData(form),content=String(data.get('content')||'').trim();if(!content&&!collageItems.length){toast('Escreva alguma coisa ou adicione uma memória.',true);return}const notes=getWritings();notes.unshift({id:uid(),title:String(data.get('title')||'').trim(),content,images:snapshot(),createdAt:new Date().toISOString()});try{localStorage.setItem(writingStorageKey(),JSON.stringify(notes));localStorage.removeItem(draftKey);toast('Seu texto e sua colagem foram guardados.');render()}catch{toast('Não foi possível guardar: a colagem está grande demais.',true)}};
-  $$('[data-delete-writing]').forEach(button=>button.onclick=()=>{localStorage.setItem(writingStorageKey(),JSON.stringify(getWritings().filter(note=>note.id!==button.dataset.deleteWriting)));render()});
-  $$('[data-open-writing]').forEach(button=>{
-    button.onclick=()=>{
-      const note=getWritings().find(item=>item.id===button.dataset.openWriting);
-      if(!note)return;
-      turnPage('back',()=>{
-        form.elements.title.value=note.title||'';
-        area.value=note.content||'';
-        collageItems=(Array.isArray(note.images)?note.images:[]).filter(item=>isWritingImage(item?.src)||isWritingText(item)).map(item=>({...item}));
-        renderCollage();
-        area.dispatchEvent(new Event('input'));
-        window.scrollTo({top:form.getBoundingClientRect().top+scrollY-100,behavior:'smooth'});
-      });
-    };
-  });
-}
-/* Versão atual da colagem: pôsteres fixos, post-it e escrita diretamente nas linhas. */
-function bindWritingLegacyCurrent(){
-  const collageHintText='Arraste as memórias. Escreva nas linhas ou adicione um post-it.';
-  const form=$('#writingForm');if(!form)return;
-  const area=form.elements.content,count=$('#writingCount'),book=$('.writing-layout'),collage=$('#writingCollage'),picker=$('#writingImages'),addText=$('#writingAddText'),draftKey=writingStorageKey()+':draft',draft=readJSON(draftKey,{});
-  let collageLine=typeof draft.collageLine==='string'?draft.collageLine:'';
-  const draftImages=Array.isArray(draft.images)?draft.images:WRITING_POSTERS.map((poster,index)=>({...poster,id:uid(),x:22+index*28,y:34,w:27,r:index===0?-3:index===2?3:0}));
-  let collageItems=draftImages.filter(item=>isWritingImage(item?.src)||isWritingText(item)).slice(0,10).map(item=>({...item}));
-  form.elements.title.value=draft.title||'';area.value=draft.content||'';
-  if($('#writingDate'))$('#writingDate').textContent=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long'});
-  const snapshot=()=>collageItems.map(item=>({...item}));
-  const saveDraft=()=>{try{localStorage.setItem(draftKey,JSON.stringify({title:form.elements.title.value,content:area.value,collageLine,images:snapshot()}))}catch{toast('A colagem ficou grande demais. Remova uma imagem para continuar salvando.',true)}};
-  const turnPage=(direction,action)=>{if(!book){action();return}book.classList.remove('turn-forward','turn-back');void book.offsetWidth;book.classList.add(direction==='back'?'turn-back':'turn-forward');setTimeout(action,360);setTimeout(()=>book.classList.remove('turn-forward','turn-back'),850)};
-  const renderCollage=()=>{
-    collage.replaceChildren();collage.classList.toggle('empty',!collageItems.length);
-    if(!collageItems.length){const empty=document.createElement('div');empty.className='writing-collage-empty';empty.innerHTML='<span>✦</span><b>Sua colagem começa aqui</b><small>Adicione imagens ou escreva uma frase para espalhar memórias pela folha.</small>';collage.append(empty)}
-    collageItems.forEach((item,itemIndex)=>{
-      const figure=document.createElement('figure'),isText=isWritingText(item);figure.className=isText?'writing-photo writing-text':'writing-photo';figure.dataset.photo=item.id;figure.style.zIndex=String(10+itemIndex);figure.style.left=(Number(item.x)||50)+'%';figure.style.top=(Number(item.y)||50)+'%';figure.style.width=Math.max(18,Math.min(58,Number(item.w)||34))+'%';figure.style.transform='translate(-50%,-50%) rotate('+(Number(item.r)||0)+'deg)';
-      if(isText){const text=document.createElement('div');text.className='writing-text-content';text.textContent=item.text;figure.append(text)}else{const image=document.createElement('img');image.src=item.src;image.alt=item.title||'Imagem da colagem';image.draggable=false;figure.append(image)}
-      let startX=0,startY=0,originX=0,originY=0;figure.onpointerdown=event=>{if(event.target.closest('textarea'))return;event.preventDefault();figure.setPointerCapture(event.pointerId);startX=event.clientX;startY=event.clientY;originX=Number(item.x)||50;originY=Number(item.y)||50;figure.classList.add('dragging')};figure.onpointermove=event=>{if(!figure.hasPointerCapture(event.pointerId))return;const rect=collage.getBoundingClientRect();item.x=Math.max(5,Math.min(95,originX+(event.clientX-startX)/rect.width*100));item.y=Math.max(7,Math.min(93,originY+(event.clientY-startY)/rect.height*100));figure.style.left=item.x+'%';figure.style.top=item.y+'%'};figure.onpointerup=event=>{if(figure.hasPointerCapture(event.pointerId))figure.releasePointerCapture(event.pointerId);figure.classList.remove('dragging');saveDraft()};collage.append(figure);
-    });
-    const line=document.createElement('textarea');line.className='writing-collage-line';line.maxLength=500;line.placeholder='Escreva aqui nas linhas…';line.value=collageLine;line.setAttribute('aria-label','Escrever nas linhas da colagem');line.oninput=()=>{collageLine=line.value;saveDraft()};collage.append(line);const hint=collage.nextElementSibling;if(hint)hint.textContent=collageHintText;
-  };
-  picker.onchange=async()=>{const available=Math.max(0,10-collageItems.length),files=[...picker.files].filter(file=>file.type.startsWith('image/')).slice(0,available);if(!files.length){if(!available)toast('A colagem aceita até 10 memórias.',true);return}picker.disabled=true;try{const sources=await Promise.all(files.map(writingImageData));sources.forEach((src,index)=>collageItems.push({id:uid(),src,x:28+(collageItems.length%3)*22,y:30+(collageItems.length%2)*30,w:34,r:(index%2?4:-4)}));renderCollage();saveDraft();toast(files.length===1?'Imagem adicionada à folha.':files.length+' imagens adicionadas à colagem.')}catch(error){toast(error.message,true)}finally{picker.value='';picker.disabled=false}};
-  addText.onclick=()=>{if(collageItems.length>=10){toast('A colagem aceita até 10 memórias.',true);return}const text=window.prompt('Escreva uma frase para o post-it:');if(text===null||!text.trim())return;collageItems.push({id:uid(),type:'text',text:text.trim().slice(0,280),x:50+(collageItems.length%2?18:-18),y:30+(collageItems.length%3)*25,w:30,r:collageItems.length%2?3:-3});renderCollage();saveDraft();toast('Post-it adicionado à colagem.')};
-  area.oninput=()=>{count.textContent=(area.value.trim()?area.value.trim().split(/\s+/).length:0)+' palavras';saveDraft()};form.elements.title.oninput=saveDraft;area.dispatchEvent(new Event('input'));renderCollage();$$('[data-writing-prompt]').forEach(button=>button.onclick=()=>turnPage('forward',()=>{area.value=(area.value?area.value+'\n\n':'')+button.dataset.writingPrompt;area.dispatchEvent(new Event('input'));area.focus()}));
-  form.onsubmit=event=>{event.preventDefault();const data=new FormData(form),content=String(data.get('content')||'').trim();if(!content&&!collageLine.trim()&&!collageItems.length){toast('Escreva alguma coisa ou adicione uma memória.',true);return}const notes=getWritings();notes.unshift({id:uid(),title:String(data.get('title')||'').trim(),content,collageLine,images:snapshot(),createdAt:new Date().toISOString()});try{localStorage.setItem(writingStorageKey(),JSON.stringify(notes));localStorage.removeItem(draftKey);toast('Seu texto e sua colagem foram guardados.');render()}catch{toast('Não foi possível guardar: a colagem está grande demais.',true)}};
-  $$('[data-delete-writing]').forEach(button=>button.onclick=()=>{localStorage.setItem(writingStorageKey(),JSON.stringify(getWritings().filter(note=>note.id!==button.dataset.deleteWriting)));render()});
-  $$('[data-open-writing]').forEach(button=>button.onclick=()=>{const note=getWritings().find(item=>item.id===button.dataset.openWriting);if(!note)return;turnPage('back',()=>{form.elements.title.value=note.title||'';area.value=note.content||'';collageLine=typeof note.collageLine==='string'?note.collageLine:'';collageItems=(Array.isArray(note.images)?note.images:[]).filter(item=>isWritingImage(item?.src)||isWritingText(item)).map(item=>({...item}));renderCollage();area.dispatchEvent(new Event('input'));window.scrollTo({top:form.getBoundingClientRect().top+scrollY-100,behavior:'smooth'})})});
+  const notes=getWritings(),cards=notes.length?notes.map(note=>{const photos=(Array.isArray(note.collages)?note.collages.flatMap(collage=>collage.items||[]):Array.isArray(note.images)?note.images:[]).filter(item=>isWritingImage(item?.src)).slice(0,4),preview=photos.length?'<div class="writing-note-photos">'+photos.map(item=>'<img src="'+esc(item.src)+'" alt="Imagem da colagem">').join('')+'</div>':'';return '<article class="writing-note"><span>'+esc(new Date(note.createdAt).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'}))+'</span><h3>'+esc(note.title||'Sem título')+'</h3>'+preview+'<p>'+esc((note.content||'Uma colagem guardada.').slice(0,180))+((note.content||'').length>180?'…':'')+'</p><div><button data-open-writing="'+esc(note.id)+'">Abrir</button><button data-delete-writing="'+esc(note.id)+'" aria-label="Excluir">'+icon('trash')+'</button></div></article>'}).join(''):'<div class="writing-empty">♡<br><span>As primeiras palavras ainda vão chegar.</span></div>';
+  return '<div class="writing-studio"><header class="studio-title"><h1>Escrever</h1></header><nav class="writing-prompts"><span>Começar com</span><button data-writing-prompt="Hoje eu quero lembrar que…">Uma lembrança</button><button data-writing-prompt="Uma coisa bonita que aconteceu hoje foi…">O melhor do dia</button><button data-writing-prompt="Querida eu do futuro,">Carta para o futuro</button></nav><div class="writing-layout"><form id="writingForm" class="writing-editor"><div class="paper-heading"><span>FOLHA <b id="writingDate"></b></span><em>rascunho salvo automaticamente</em></div><label>Título<input name="title" maxlength="120" placeholder="Dê um nome a este pensamento…"></label><label>Suas palavras<textarea name="content" maxlength="30000" placeholder="Escreva sem pressa. Este espaço é seu."></textarea></label><section class="writing-collage-box"><header><div><b>COLAGEM DE MEMÓRIAS</b><small>Fotos, recortes e palavras nesta folha.</small></div><div class="writing-collage-actions"><label class="writing-add-images">＋ Adicionar imagens<input id="writingImages" type="file" accept="image/*" multiple hidden></label><button type="button" id="writingAddText" class="writing-add-text">＋ Escrever</button></div></header><div id="writingCollage" class="writing-collage"></div><small>Arraste as memórias. Use os botões para editar, girar, redimensionar ou remover.</small></section><div><span id="writingCount">0 palavras</span><span class="writing-actions"><button type="button" id="writingNew" class="button secondary" hidden>Nova folha</button><button class="button primary"><span id="writingSaveLabel">Guardar no meu mundo</span>'+icon('heart')+'</button></span></div></form><aside class="writing-notes"><div class="section-heading"><div><span>ARQUIVO PESSOAL</span><h2>Palavras guardadas</h2><p>'+notes.length+' '+(notes.length===1?'texto':'textos')+'</p></div></div><div id="writingList">'+cards+'</div><div class="writing-backup"><p>Tudo fica só neste aparelho. Guarde uma cópia de vez em quando.</p><button type="button" id="writingBackup">Baixar cópia</button><label>Restaurar cópia<input id="writingRestore" type="file" accept=".json,application/json"></label></div></aside></div></div>';
 }
 /* Colagens em blocos independentes. Mantem o formato antigo (images/collageLine) legivel. */
 function bindWriting(){
@@ -482,16 +423,19 @@ function bindWriting(){
   const makeCollage=value=>({id:value?.id||uid(),line:typeof value?.line==='string'?value.line:'',items:validItems(value?.items??value?.images)});
   const defaultImages=Array.isArray(draft.images)?draft.images:WRITING_POSTERS.map((poster,index)=>({...poster,id:uid(),x:22+index*28,y:34,w:27,r:index===0?-3:index===2?3:0}));
   const draftCollages=Array.isArray(draft.collages)&&draft.collages.length?draft.collages.map(makeCollage):[makeCollage({line:draft.collageLine,items:defaultImages})];
-  let collages=draftCollages, maxCollages=8;
+  let collages=draftCollages, maxCollages=8, changed=Boolean(draft.changed ?? (draft.title?.trim()||draft.content?.trim()));
+  let editingNote=getWritings().some(note=>note.id===draft.editingId)?draft.editingId:null;
+  const showEditing=()=>{$('#writingSaveLabel').textContent=editingNote?'Salvar alterações':'Guardar no meu mundo';$('#writingNew').hidden=!editingNote&&!area.value.trim()&&!form.elements.title.value.trim();};
   const snapshot=()=>collages.map(collage=>({id:collage.id,line:collage.line,items:collage.items.map(item=>({...item}))}));
-  const saveDraft=()=>{try{localStorage.setItem(draftKey,JSON.stringify({title:form.elements.title.value,content:area.value,collages:snapshot()}))}catch{toast('A colagem ficou grande demais. Remova uma imagem para continuar salvando.',true)}};
+  const saveCollage=()=>{changed=true;saveDraft()};
+  const saveDraft=()=>{try{localStorage.setItem(draftKey,JSON.stringify({title:form.elements.title.value,content:area.value,collages:snapshot(),editingId:editingNote,changed,at:Date.now()}))}catch{toast('A colagem ficou grande demais. Remova uma imagem para continuar salvando.',true)}};
   form.elements.title.value=draft.title||'';area.value=draft.content||'';
   if($('#writingDate'))$('#writingDate').textContent=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long'});
   const turnPage=(direction,action)=>{if(!book){action();return}book.classList.remove('turn-forward','turn-back');void book.offsetWidth;book.classList.add(direction==='back'?'turn-back':'turn-forward');setTimeout(action,360);setTimeout(()=>book.classList.remove('turn-forward','turn-back'),850)};
   const addImages=async(index,input)=>{
     const collage=collages[index],files=[...input.files].filter(file=>file.type.startsWith('image/')).slice(0,Math.max(0,10-collage.items.length));
-    if(!files.length){if(collage.items.length>=10)toast('Cada colagem aceita ate 10 memorias.',true);input.value='';return}
-    input.disabled=true;try{const sources=await Promise.all(files.map(writingImageData));sources.forEach((src,fileIndex)=>collage.items.push({id:uid(),src,x:28+(collage.items.length%3)*22,y:30+(collage.items.length%2)*30,w:34,r:(fileIndex%2?4:-4)}));renderCollages();saveDraft();toast(files.length===1?'Imagem adicionada a colagem.':files.length+' imagens adicionadas a colagem.')}catch(error){toast(error.message,true)}finally{input.value='';input.disabled=false}
+    if(!files.length){if(collage.items.length>=10)toast('Cada colagem aceita até 10 memórias.',true);input.value='';return}
+    input.disabled=true;try{const sources=await Promise.all(files.map(writingImageData));sources.forEach((src,fileIndex)=>collage.items.push({id:uid(),src,x:28+(collage.items.length%3)*22,y:30+(collage.items.length%2)*30,w:34,r:(fileIndex%2?4:-4)}));renderCollages();saveCollage();toast(files.length===1?'Imagem adicionada à colagem.':files.length+' imagens adicionadas à colagem.')}catch(error){toast(error.message,true)}finally{input.value='';input.disabled=false}
   };
   const renderCollages=()=>{
     const host=box.querySelector('#writingCollages');host.replaceChildren();
@@ -499,26 +443,36 @@ function bindWriting(){
       const block=document.createElement('section');block.className='writing-collage-block';block.dataset.collageIndex=String(index);
       const header=document.createElement('header');const title=document.createElement('div');title.innerHTML='<b>COLAGEM '+(index+1)+'</b><small>Fotos, recortes e palavras neste bloco.</small>';const actions=document.createElement('div');actions.className='writing-collage-actions';
       const imageLabel=document.createElement('label');imageLabel.className='writing-add-images';imageLabel.textContent='+ Adicionar imagens';const input=document.createElement('input');input.type='file';input.accept='image/*';input.multiple=true;input.hidden=true;input.onchange=()=>addImages(index,input);imageLabel.append(input);
-      const textButton=document.createElement('button');textButton.type='button';textButton.className='writing-add-text';textButton.textContent='+ Escrever';textButton.onclick=()=>{const text=window.prompt('Escreva uma frase para esta memoria:');if(text===null||!text.trim())return;if(collage.items.length>=10){toast('Cada colagem aceita ate 10 memorias.',true);return}collage.items.push({id:uid(),type:'text',text:text.trim().slice(0,280),x:50+(collage.items.length%2?18:-18),y:30+(collage.items.length%3)*25,w:30,r:collage.items.length%2?3:-3});renderCollages();saveDraft();toast('Texto adicionado a colagem.')};
-      actions.append(imageLabel,textButton);if(collages.length>1){const remove=document.createElement('button');remove.type='button';remove.className='writing-remove-collage';remove.textContent='Excluir bloco';remove.onclick=()=>{collages.splice(index,1);renderCollages();saveDraft()};actions.append(remove)}header.append(title,actions);block.append(header);
+      const textButton=document.createElement('button');textButton.type='button';textButton.className='writing-add-text';textButton.textContent='+ Escrever';textButton.onclick=()=>{const text=window.prompt('Escreva uma frase para esta memória:');if(text===null||!text.trim())return;if(collage.items.length>=10){toast('Cada colagem aceita até 10 memórias.',true);return}collage.items.push({id:uid(),type:'text',text:text.trim().slice(0,280),x:50+(collage.items.length%2?18:-18),y:30+(collage.items.length%3)*25,w:30,r:collage.items.length%2?3:-3});renderCollages();saveCollage();toast('Texto adicionado à colagem.')};
+      actions.append(imageLabel,textButton);if(collages.length>1){const remove=document.createElement('button');remove.type='button';remove.className='writing-remove-collage';remove.textContent='Excluir bloco';remove.onclick=()=>{collages.splice(index,1);renderCollages();saveCollage()};actions.append(remove)}header.append(title,actions);block.append(header);
       const canvas=document.createElement('div');canvas.className='writing-collage';canvas.classList.toggle('empty',!collage.items.length);
-      if(!collage.items.length){const empty=document.createElement('div');empty.className='writing-collage-empty';empty.innerHTML='<span>+</span><b>Este bloco esta vazio</b><small>Adicione imagens ou escreva uma frase.</small>';canvas.append(empty)}
+      if(!collage.items.length){const empty=document.createElement('div');empty.className='writing-collage-empty';empty.innerHTML='<span>+</span><b>Este bloco está vazio</b><small>Adicione imagens ou escreva uma frase.</small>';canvas.append(empty)}
       collage.items.forEach((item,itemIndex)=>{
         const figure=document.createElement('figure'),isText=isWritingText(item);figure.className=isText?'writing-photo writing-text':'writing-photo';figure.style.zIndex=String(10+itemIndex);figure.style.left=(Number(item.x)||50)+'%';figure.style.top=(Number(item.y)||50)+'%';figure.style.width=Math.max(18,Math.min(58,Number(item.w)||34))+'%';figure.style.transform='translate(-50%,-50%) rotate('+(Number(item.r)||0)+'deg)';
         if(isText){const text=document.createElement('div');text.className='writing-text-content';text.textContent=item.text;figure.append(text)}else{const image=document.createElement('img');image.src=item.src;image.alt=item.title||'Imagem da colagem';image.draggable=false;figure.append(image)}
-        let startX=0,startY=0,originX=0,originY=0;figure.onpointerdown=event=>{event.preventDefault();figure.setPointerCapture(event.pointerId);startX=event.clientX;startY=event.clientY;originX=Number(item.x)||50;originY=Number(item.y)||50;figure.classList.add('dragging')};figure.onpointermove=event=>{if(!figure.hasPointerCapture(event.pointerId))return;const rect=canvas.getBoundingClientRect();item.x=Math.max(5,Math.min(95,originX+(event.clientX-startX)/rect.width*100));item.y=Math.max(7,Math.min(93,originY+(event.clientY-startY)/rect.height*100));figure.style.left=item.x+'%';figure.style.top=item.y+'%'};figure.onpointerup=event=>{if(figure.hasPointerCapture(event.pointerId))figure.releasePointerCapture(event.pointerId);figure.classList.remove('dragging');saveDraft()};canvas.append(figure);
+        let startX=0,startY=0,originX=0,originY=0;const place=()=>{figure.style.left=(Number(item.x)||50)+'%';figure.style.top=(Number(item.y)||50)+'%';figure.style.width=Math.max(18,Math.min(58,Number(item.w)||34))+'%';figure.style.transform='translate(-50%,-50%) rotate('+(Number(item.r)||0)+'deg)'};
+        const tools=document.createElement('div');tools.className='writing-item-tools';figure.tabIndex=0;figure.setAttribute('role','group');figure.setAttribute('aria-label',(isText?'Frase':'Imagem')+' da colagem. Setas movem.');
+        for(const [label,glyph,action] of [['Diminuir','−',()=>{item.w=Math.max(18,(Number(item.w)||34)-5)}],['Aumentar','+',()=>{item.w=Math.min(58,(Number(item.w)||34)+5)}],['Girar','↻',()=>{item.r=((Number(item.r)||0)+8)%360}],['Remover','×',null]]){const button=document.createElement('button');button.type='button';button.textContent=glyph;button.setAttribute('aria-label',label);button.onclick=()=>{if(action){action();place()}else{collage.items.splice(itemIndex,1);renderCollages()}saveCollage()};tools.append(button)}
+        figure.append(tools);
+        figure.onkeydown=event=>{const step={ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowUp:[0,-3],ArrowDown:[0,3]}[event.key];if(!step||event.target!==figure)return;event.preventDefault();item.x=Math.max(5,Math.min(95,(Number(item.x)||50)+step[0]));item.y=Math.max(7,Math.min(93,(Number(item.y)||50)+step[1]));place();saveCollage()};
+        figure.onpointerdown=event=>{if(event.target.closest('button'))return;event.preventDefault();figure.focus({preventScroll:true});figure.setPointerCapture(event.pointerId);startX=event.clientX;startY=event.clientY;originX=Number(item.x)||50;originY=Number(item.y)||50;figure.classList.add('dragging')};figure.onpointermove=event=>{if(!figure.hasPointerCapture(event.pointerId))return;const rect=canvas.getBoundingClientRect();item.x=Math.max(5,Math.min(95,originX+(event.clientX-startX)/rect.width*100));item.y=Math.max(7,Math.min(93,originY+(event.clientY-startY)/rect.height*100));figure.style.left=item.x+'%';figure.style.top=item.y+'%'};figure.onpointerup=event=>{if(figure.hasPointerCapture(event.pointerId))figure.releasePointerCapture(event.pointerId);figure.classList.remove('dragging');saveCollage()};canvas.append(figure);
       });
-      const line=document.createElement('textarea');line.className='writing-collage-line';line.maxLength=500;line.placeholder='Escreva aqui nas linhas...';line.value=collage.line;line.setAttribute('aria-label','Escrever nas linhas da colagem '+(index+1));line.oninput=()=>{collage.line=line.value;saveDraft()};canvas.append(line);const hint=document.createElement('small');hint.textContent='Arraste as memorias. Use este bloco para uma colagem diferente.';block.append(canvas,hint);host.append(block);
+      const line=document.createElement('textarea');line.className='writing-collage-line';line.maxLength=500;line.placeholder='Escreva aqui nas linhas…';line.value=collage.line;line.setAttribute('aria-label','Escrever nas linhas da colagem '+(index+1));line.oninput=()=>{collage.line=line.value;saveCollage()};canvas.append(line);const hint=document.createElement('small');hint.textContent='Arraste para mover. Toque em uma memória para girar, mudar o tamanho ou remover.';block.append(canvas,hint);host.append(block);
     });
   };
-  box.querySelector('header').innerHTML='<div><b>COLAGENS DE MEMORIAS</b><small>Crie varios bloquinhos com fotos, recortes e palavras.</small></div>';
-  const addCollage=document.createElement('button');addCollage.type='button';addCollage.id='writingAddCollage';addCollage.className='writing-add-text';addCollage.textContent='+ Nova colagem';addCollage.onclick=()=>{if(collages.length>=maxCollages){toast('Voce pode criar ate '+maxCollages+' colagens.',true);return}collages.push(makeCollage({}));renderCollages();saveDraft();box.querySelector('.writing-collage-block:last-child')?.scrollIntoView({behavior:'smooth',block:'center'});};box.querySelector('header').append(addCollage);
-  const oldCollage=box.querySelector('#writingCollage');if(oldCollage)oldCollage.remove();const host=document.createElement('div');host.id='writingCollages';const oldHint=[...box.children].find(child=>child.tagName==='SMALL');box.insertBefore(host,oldHint||null);if(oldHint)oldHint.textContent='Arraste as memorias. Cada bloco pode ter sua propria colagem.';
-  area.oninput=()=>{count.textContent=(area.value.trim()?area.value.trim().split(/\s+/).length:0)+' palavras';saveDraft()};form.elements.title.oninput=saveDraft;area.dispatchEvent(new Event('input'));renderCollages();
-  $$('[data-writing-prompt]').forEach(button=>button.onclick=()=>turnPage('forward',()=>{area.value=(area.value?area.value+'\n\n':'')+button.dataset.writingPrompt;area.dispatchEvent(new Event('input'));area.focus()}));
-  form.onsubmit=event=>{event.preventDefault();const data=new FormData(form),content=String(data.get('content')||'').trim(),savedCollages=snapshot();if(!content&&!savedCollages.some(collage=>collage.line.trim()||collage.items.length)){toast('Escreva alguma coisa ou adicione uma memoria.',true);return}const notes=getWritings();notes.unshift({id:uid(),title:String(data.get('title')||'').trim(),content,collages:savedCollages,images:savedCollages.flatMap(collage=>collage.items),collageLine:savedCollages.map(collage=>collage.line).filter(Boolean).join('\n\n'),createdAt:new Date().toISOString()});try{localStorage.setItem(writingStorageKey(),JSON.stringify(notes));localStorage.removeItem(draftKey);toast('Seu texto e suas colagens foram guardados.');render()}catch{toast('Nao foi possivel guardar: a colagem esta grande demais.',true)}};
-  $$('[data-delete-writing]').forEach(button=>button.onclick=()=>{localStorage.setItem(writingStorageKey(),JSON.stringify(getWritings().filter(note=>note.id!==button.dataset.deleteWriting)));render()});
-  $$('[data-open-writing]').forEach(button=>button.onclick=()=>{const note=getWritings().find(item=>item.id===button.dataset.openWriting);if(!note)return;turnPage('back',()=>{form.elements.title.value=note.title||'';area.value=note.content||'';collages=Array.isArray(note.collages)&&note.collages.length?note.collages.map(makeCollage):[makeCollage({line:note.collageLine,items:note.images})];renderCollages();area.dispatchEvent(new Event('input'));window.scrollTo({top:form.getBoundingClientRect().top+scrollY-100,behavior:'smooth'})})});
+  box.querySelector('header').innerHTML='<div><b>COLAGENS DE MEMÓRIAS</b><small>Crie vários bloquinhos com fotos, recortes e palavras.</small></div>';
+  const addCollage=document.createElement('button');addCollage.type='button';addCollage.id='writingAddCollage';addCollage.className='writing-add-text';addCollage.textContent='+ Nova colagem';addCollage.onclick=()=>{if(collages.length>=maxCollages){toast('Você pode criar até '+maxCollages+' colagens.',true);return}collages.push(makeCollage({}));renderCollages();saveCollage();box.querySelector('.writing-collage-block:last-child')?.scrollIntoView({behavior:'smooth',block:'center'});};box.querySelector('header').append(addCollage);
+  const oldCollage=box.querySelector('#writingCollage');if(oldCollage)oldCollage.remove();const host=document.createElement('div');host.id='writingCollages';const oldHint=[...box.children].find(child=>child.tagName==='SMALL');box.insertBefore(host,oldHint||null);if(oldHint)oldHint.textContent='Cada bloco pode ter sua própria colagem.';
+  area.oninput=()=>{count.textContent=(area.value.trim()?area.value.trim().split(/\s+/).length:0)+' palavras'};
+  area.addEventListener('input',event=>{if(event.isTrusted){changed=true;saveDraft()}showEditing()});form.elements.title.oninput=()=>{changed=true;saveDraft();showEditing()};area.dispatchEvent(new Event('input'));renderCollages();
+  const leaveSheet=action=>{if(changed)showConfirm('Trocar de folha?','O que você escreveu nesta folha ainda não foi guardado e será perdido.',action,'Trocar');else action()};
+  $('#writingNew').onclick=()=>leaveSheet(()=>{localStorage.removeItem(draftKey);render()});
+  $('#writingBackup').onclick=Extras.downloadBackup;
+  $('#writingRestore').onchange=event=>{const file=event.target.files[0];event.target.value='';if(file)Extras.restoreBackup(file).catch(error=>toast(error.message,true))};
+  $$('[data-writing-prompt]').forEach(button=>button.onclick=()=>turnPage('forward',()=>{area.value=(area.value?area.value+'\n\n':'')+button.dataset.writingPrompt;changed=true;area.dispatchEvent(new Event('input'));saveDraft();area.focus()}));
+  form.onsubmit=event=>{event.preventDefault();const data=new FormData(form),content=String(data.get('content')||'').trim(),savedCollages=snapshot();if(!content&&!savedCollages.some(collage=>collage.line.trim()||collage.items.length)){toast('Escreva alguma coisa ou adicione uma memória.',true);return}const notes=getWritings(),previous=notes.find(note=>note.id===editingNote),entry={id:previous?.id||uid(),title:String(data.get('title')||'').trim(),content,collages:savedCollages,createdAt:previous?.createdAt||new Date().toISOString(),...(previous&&{updatedAt:new Date().toISOString()})};if(previous)notes[notes.indexOf(previous)]=entry;else notes.unshift(entry);try{localStorage.setItem(writingStorageKey(),JSON.stringify(notes));localStorage.removeItem(draftKey);toast('Seu texto e suas colagens foram guardados.');render()}catch{toast('Não foi possível guardar: a colagem está grande demais.',true)}};
+  $$('[data-delete-writing]').forEach(button=>button.onclick=()=>{const note=getWritings().find(item=>item.id===button.dataset.deleteWriting);if(!note)return;showConfirm('Excluir este texto?','“'+(note.title||'Sem título')+'” e suas colagens serão apagados deste aparelho. Essa ação não pode ser desfeita.',()=>{localStorage.setItem(writingStorageKey(),JSON.stringify(getWritings().filter(item=>item.id!==note.id)));render();toast('Texto excluído.')})});
+  $$('[data-open-writing]').forEach(button=>button.onclick=()=>{const note=getWritings().find(item=>item.id===button.dataset.openWriting);if(!note)return;leaveSheet(()=>turnPage('back',()=>{editingNote=note.id;changed=false;form.elements.title.value=note.title||'';area.value=note.content||'';collages=Array.isArray(note.collages)&&note.collages.length?note.collages.map(makeCollage):[makeCollage({line:note.collageLine,items:note.images})];renderCollages();area.dispatchEvent(new Event('input'));saveDraft();window.scrollTo({top:form.getBoundingClientRect().top+scrollY-100,behavior:'smooth'})}))});
 }
 const BOOKS = [
   {id:'dom-casmurro',title:'Dom Casmurro',author:'Machado de Assis',year:'1899',tone:'lagoon'},
@@ -535,7 +489,7 @@ const highlightKey=()=>`cineplay.highlights.${profile?.id||profile?.name||'local
 function pageHighlights(){return readJSON(highlightKey(),[]).sort((a,b)=>a.start-b.start);}
 function highlightedPageHTML(text){let cursor=0,html='';for(const item of pageHighlights()){const start=Math.max(cursor,Math.min(text.length,item.start)),end=Math.max(start,Math.min(text.length,item.end));html+=esc(text.slice(cursor,start))+'<mark class="ink-'+esc(item.color)+'">'+esc(text.slice(start,end))+'</mark>';cursor=end;}return html+esc(text.slice(cursor));}
 function splitBook(text){const blocks=text.split(/\n{2,}/).map(part=>part.trim()).filter(Boolean),pages=[];let page='';for(const block of blocks){if(page.length&&page.length+block.length>2600){pages.push(page);page='';}page+=(page?'\n\n':'')+block;}if(page)pages.push(page);return pages;}
-function showReaderPage(index){if(!readerPages.length)return;const body=$('#bookReaderText'),next=Math.max(0,Math.min(index,readerPages.length-1)),direction=next>readerPage?'turn-next':next<readerPage?'turn-prev':'';readerPage=next;pendingHighlight=null;body.classList.remove('turn-next','turn-prev');body.innerHTML=highlightedPageHTML(readerPages[readerPage]);if(direction){void body.offsetWidth;body.classList.add(direction)}body.scrollTop=0;$('#bookPageStatus').textContent='Página '+(readerPage+1)+' de '+readerPages.length;$('#bookPrev').disabled=readerPage===0;$('#bookNext').disabled=readerPage===readerPages.length-1;localStorage.setItem('cineplay.book.'+readerBook,String(readerPage));}
+function showReaderPage(index){if(!readerPages.length)return;const body=$('#bookReaderText'),next=Math.max(0,Math.min(index,readerPages.length-1)),direction=next>readerPage?'turn-next':next<readerPage?'turn-prev':'';readerPage=next;pendingHighlight=null;body.classList.remove('turn-next','turn-prev');body.innerHTML=highlightedPageHTML(readerPages[readerPage]);if(direction){void body.offsetWidth;body.classList.add(direction)}body.scrollTop=0;$('#bookPageStatus').textContent='Página '+(readerPage+1)+' de '+readerPages.length;$('#bookPrev').disabled=readerPage===0;$('#bookNext').disabled=readerPage===readerPages.length-1;localStorage.setItem('cineplay.book.'+readerBook,String(readerPage));Extras.trackReading(readerBook,readerPage+1,readerPages.length);}
 function captureBookSelection(){const selection=getSelection(),body=$('#bookReaderText');if(!selection||selection.isCollapsed||!body?.contains(selection.anchorNode)||!body.contains(selection.focusNode)){pendingHighlight=null;return;}const range=selection.getRangeAt(0),before=range.cloneRange();before.selectNodeContents(body);before.setEnd(range.startContainer,range.startOffset);pendingHighlight={start:before.toString().length,end:before.toString().length+range.toString().length};}
 function applyBookHighlight(color){if(!pendingHighlight||pendingHighlight.end<=pendingHighlight.start){toast('Selecione um trecho do texto primeiro.',true);return;}const marks=pageHighlights();marks.push({...pendingHighlight,color});localStorage.setItem(highlightKey(),JSON.stringify(marks));showReaderPage(readerPage);toast('Trecho marcado.');}
 async function openBook(id) {
@@ -551,8 +505,8 @@ async function openBook(id) {
     return;
   }
   const selected=BOOKS.find(book=>book.id===id); if(!selected)return;
-  title.textContent=selected.title; meta.textContent=selected.author+' · '+selected.year; body.textContent='Abrindo as páginas…'; dialog.showModal();
-  try { const book=await api('/books/'+encodeURIComponent(id)); title.textContent=book.title; meta.textContent=book.author+' · '+book.year+' · '+book.source; readerBook=id;readerPages=splitBook(book.content);showReaderPage(Number(localStorage.getItem('cineplay.book.'+id))||0); }
+  title.textContent=selected.title; meta.textContent=selected.author+' · '+selected.year; body.textContent='Abrindo as páginas…'; readerPages=[]; $('#bookPageStatus').textContent=''; $('#bookPrev').disabled=$('#bookNext').disabled=true; dialog.showModal();
+  try { const book=serverMode?await api('/books/'+encodeURIComponent(id)):await Extras.loadPublicBook(id);if(!dialog.open)return; title.textContent=book.title; meta.textContent=book.author+' · '+book.year+' · '+book.source; readerBook=id;readerPages=splitBook(book.content);showReaderPage(Number(localStorage.getItem('cineplay.book.'+id))||0); }
   catch(error){ body.textContent='Não foi possível abrir este livro agora.\n\n'+error.message; }
 }
 function renderTogether() {
@@ -613,7 +567,7 @@ async function importSources(items) {
   if (failures && $('#sourceSummary')) $('#sourceSummary').textContent = added + ' importado(s). ' + failures + ' não disponível(is): ' + lastError;
 }
 function renderAdmin() {
-  const body = '<div class="page-heading"><div><span class="eyebrow">BASTIDORES DO SEU CINEMA</span><h1>Você dirige a experiência.</h1><p>Uma coleção organizada, pronta para o próximo play.</p></div><button class="button primary" data-add>' + icon('plus') + 'Adicionar título</button></div><div class="stats"><div class="stat"><div><strong>' + movies.length + '</strong><small>Títulos na coleção</small></div>' + icon('film') + '</div><div class="stat"><div><strong>' + movies.filter(movie=>movie.type==='Série').length + '</strong><small>Episódios e séries</small></div>' + icon('tv') + '</div><div class="stat"><div><strong>' + profiles.length + '</strong><small>Seus perfis</small></div>' + icon('users') + '</div></div><div class="admin-tabs"><button data-admin-tab="catalog" class="' + (adminTab==='catalog'?'active':'') + '">Catálogo</button>' + (serverMode && authRequired ? '<button data-admin-tab="people" class="' + (adminTab==='people'?'active':'') + '">Pessoas</button>' : '') + '<button data-admin-tab="settings" class="' + (adminTab==='settings'?'active':'') + '">Integrações</button></div>';
+  const body = '<div class="page-heading"><div><h1>Ajustes</h1></div><button class="button primary" data-add>' + icon('plus') + 'Adicionar título</button></div><div class="stats"><div class="stat"><div><strong>' + movies.length + '</strong><small>Títulos na coleção</small></div>' + icon('film') + '</div><div class="stat"><div><strong>' + movies.filter(movie=>movie.type==='Série').length + '</strong><small>Episódios e séries</small></div>' + icon('tv') + '</div><div class="stat"><div><strong>' + profiles.length + '</strong><small>Seus perfis</small></div>' + icon('users') + '</div></div><div class="admin-tabs"><button data-admin-tab="catalog" class="' + (adminTab==='catalog'?'active':'') + '">Catálogo</button>' + (serverMode && authRequired ? '<button data-admin-tab="people" class="' + (adminTab==='people'?'active':'') + '">Pessoas</button>' : '') + '<button data-admin-tab="settings" class="' + (adminTab==='settings'?'active':'') + '">Integrações</button></div>';
   if (adminTab === 'people') return body + (serverMode ? '<div id="memberList"><span class="loader"></span></div><div class="setting-panel member-form"><h3>Convide sua companhia</h3><p>Crie um acesso e compartilhe as credenciais com a pessoa convidada.</p><form id="memberForm" class="form-grid"><label>Nome<input name="name" required maxlength="80"></label><label>Usuário<input name="username" required minlength="3" maxlength="40" pattern="[a-zA-Z0-9_.\\-]+"></label><label class="full">Senha inicial<input name="password" type="password" required minlength="10" autocomplete="new-password" placeholder="Pelo menos 10 caracteres"></label><p id="memberError" class="form-error full"></p><div><button class="button primary">Criar acesso' + icon('plus') + '</button></div></form></div>' : '<div class="setting-panel"><h3>Perfis não são contas de acesso</h3><p>No modo local, crie perfis pelo avatar. Para contas com senha e acesso em outros dispositivos, execute o servidor do CinePlay.</p></div>');
   if (adminTab === 'settings') return body + '<div class="setting-panel"><span class="eyebrow">METADADOS AUTOMÁTICOS</span><h3>Seu catálogo, com todos os detalhes.</h3><p>Conecte o TMDB para importar capas, sinopses e informações. Os vídeos continuam sendo adicionados por você.</p>' + (serverMode ? '<form id="settingsForm"><label>Token de leitura da API do TMDB<input name="tmdbToken" type="password" autocomplete="off" placeholder="' + (tmdbConfigured ? 'Token configurado. Deixe em branco para manter.' : 'Cole seu API Read Access Token') + '"></label><p class="hint">O token fica no servidor e não é enviado ao navegador.</p><button class="button primary">Salvar integração' + icon('check') + '</button><p id="settingsError" class="form-error"></p></form><p class="hint">Este produto usa a API do TMDB, mas não é endossado ou certificado pelo TMDB.</p><a class="button text-button" href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer">Obter token no TMDB' + icon('arrow') + '</a>' : '<p class="hint">Integração disponível ao executar o servidor. Não guardamos tokens privados no modo local.</p>') + '</div><div class="setting-panel"><h3>Sobre os títulos de demonstração</h3><p>Os trailers de Sintel e Big Buck Bunny são projetos abertos do Blender Institute. As prévias são disponibilizadas pela W3C para demonstração de vídeo.</p><a class="button text-button" href="https://www.blender.org/about/projects/" target="_blank" rel="noopener noreferrer">Conhecer os projetos Blender' + icon('arrow') + '</a></div>';
   return body + (!serverMode ? '<p class="local-banner">Modo local: dados e vídeos são salvos neste navegador. Abra o servidor para uma biblioteca compartilhada.</p>' : '') + '<div class="table-wrap"><table class="admin-table"><thead><tr><th>Título</th><th>Tipo</th><th>Fonte</th><th></th></tr></thead><tbody>' + movies.map(movie=>'<tr><td><div class="table-title">' + image(movie.cover,movie.title) + '<div>' + esc(movie.title) + '<small>' + esc(movie.genre || 'Sem gênero') + '</small></div></div></td><td>' + esc(movie.type) + '</td><td>' + (movie.fileId || movie.file?.size ? 'Arquivo' : movie.demo ? 'Demonstração' : 'Link direto') + '</td><td><div class="button-row"><button class="icon-button" data-edit="' + esc(movie.id) + '" aria-label="Editar ' + esc(movie.title) + '">' + icon('edit') + '</button><button class="icon-button" data-delete="' + esc(movie.id) + '" aria-label="Excluir ' + esc(movie.title) + '">' + icon('trash') + '</button></div></td></tr>').join('') + '</tbody></table></div>' + (!movies.length ? empty('Os bastidores estão prontos.','Adicione o primeiro título da sua coleção.') : '');
@@ -623,19 +577,20 @@ function render() {
   $('#app').classList.toggle('island-home', page === 'home');
   $('#app').classList.toggle('module-shell', page !== 'home');
   $('#app').dataset.module = page;
-  releaseMusic();
-  releaseMusic = () => {};
   if (page === 'admin' && !canSeeAdmin()) page = 'home';
   $$('[data-page]').forEach(link => { const active = link.dataset.page === page; link.classList.toggle('active',active); if(active) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current'); });
   $('#pageLabel').textContent = pages.find(([id]) => id === page)?.[1] || 'Início';
-  $('#main').innerHTML = page === 'home' ? renderWorld() : page === 'about' ? renderAbout() : page === 'movies' ? renderMermaidFilms() : page === 'posters' ? renderPosters() : page === 'books' ? renderBooks() : page === 'reforma-tributaria' ? renderIndustryTax() : page === 'musicas' ? renderMusic() : page === 'write' ? renderWriting() : page === 'admin' ? renderAdmin() : renderWorld();
+  // A tela inicial é o mergulho; as ilhas antigas ficam de reserva se ele não carregar.
+  const dive = page === 'home' && !location.hash.startsWith('#mundo-') && window.BeMergulho;
+  if (!dive) $('#main').innerHTML = page === 'home' ? renderWorld() : page === 'about' ? renderAbout() : page === 'movies' ? renderMermaidFilms() : page === 'posters' ? Extras.renderPosters() : page === 'books' ? renderBooks() : page === 'reforma-tributaria' ? renderIndustryTax() : page === 'musicas' ? Extras.renderMusic() : page === 'write' ? renderWriting() : page === 'admin' ? '<section class="control-room">' + renderAdmin() + '</section>' : renderWorld();
+  else if (!$('#beMergulho')) $('#main').innerHTML = '<div id="beMergulho" class="mg-casa"></div>';
   if ($('#beWorldRoot') && window.mountBeWorld) window.mountBeWorld($('#beWorldRoot')); else if (window.unmountBeWorld) window.unmountBeWorld();
+  if (dive) dive.montar($('#beMergulho'));
   if ($('#sortFilter')) { $('#sortFilter').value = sort; $('#sortFilter').onchange = event => { sort = event.target.value; render(); }; }
   bindPageForms();
-  bindMusic();
+  Extras.bindMusic();
   $$('[data-read-book]').forEach(button => button.onclick = () => {const card=button.closest('.book-card');if(card){card.classList.add('opening');setTimeout(()=>openBook(button.dataset.readBook),520)}else openBook(button.dataset.readBook)});
   $$('[data-read-favorite]').forEach(button => button.onclick = () => openFavoriteBook(button.dataset.readFavorite));
-  $$('.book-cover>img').forEach(image => image.onerror = () => image.hidden = true);
   if ($('#bookSearch')) $('#bookSearch').oninput = event => {
     const query = event.target.value.trim().toLocaleLowerCase('pt-BR');
     let count = 0;
@@ -649,12 +604,13 @@ function render() {
   if ($('#bookNext')) $('#bookNext').onclick=()=>showReaderPage(readerPage+1);
   if ($('#bookFontDown')) $('#bookFontDown').onclick=()=>{const body=$('#bookReaderText'),size=Math.max(13,parseFloat(getComputedStyle(body).fontSize)-1);body.style.fontSize=size+'px';};
   if ($('#bookFontUp')) $('#bookFontUp').onclick=()=>{const body=$('#bookReaderText'),size=Math.min(26,parseFloat(getComputedStyle(body).fontSize)+1);body.style.fontSize=size+'px';};
-  if ($('#bookReaderText')) $('#bookReaderText').onmouseup=captureBookSelection;
+  if ($('#bookReaderText')) $('#bookReaderText').onpointerup=captureBookSelection;
   $$('[data-highlight]').forEach(button=>button.onclick=()=>applyBookHighlight(button.dataset.highlight));
   if ($('#clearHighlights')) $('#clearHighlights').onclick=()=>{localStorage.removeItem(highlightKey());showReaderPage(readerPage);toast('Marcações desta página removidas.');};
   bindWriting();
+  Extras.openPendingNote();
   if ($('#filmCollectionLink')) $('#filmCollectionLink').onclick=()=>$('#filmStories')?.scrollIntoView({behavior:'smooth',block:'start'});
-  $$('[data-poster]').forEach(button=>button.onclick=()=>openPoster(button.dataset.poster));
+  $$('[data-poster]').forEach(button=>button.onclick=()=>Extras.openPoster(button.dataset.poster));
   if(!['movies','reforma-tributaria','musicas'].includes(page))mountRecent();
   if (page === 'discover' && !$('#search').value.trim()) loadSources();
 }
@@ -662,7 +618,11 @@ async function route() {
   if (!user) return;
   const hash = location.hash.slice(1);
   if (hash.startsWith('room=')) { page = 'together'; render(); try { await joinRoom(decodeURIComponent(hash.slice(5))); } catch(error) { toast(error.message,true); } history.replaceState(null,'','#together'); return; }
-  page = pages.some(([id]) => id === hash) ? hash : 'home'; if(page==='admin'&&!canSeeAdmin()){page='home';history.replaceState(null,'','#home');} genre = ''; $('#search').value = ''; render(); window.scrollTo(0,0);
+  page = pages.some(([id]) => id === hash) ? hash : 'home'; if(page==='admin'&&!canSeeAdmin()){page='home';history.replaceState(null,'','#home');} genre = ''; $('#search').value = '';
+  const world = hash.startsWith('mundo-') && {snoopy:'Snoopy & Woodstock',chorao:'Chorão',office:'The Office',cigana:'Alma cigana'}[hash.slice(6)];
+  const label = world || pages.find(([id]) => id === page)[1];
+  document.title = label === 'Mundo da Bê' ? label : label + ' · Mundo da Bê';
+  await Extras.transition(() => { render(); window.scrollTo({top:page === 'home' && window.BeMergulho?.lugar() || 0,behavior:'instant'}); });
 }
 async function toggleFavorite(id) {
   await saveState(id,{fav:!state[id]?.fav}); render();

@@ -13,7 +13,7 @@
 .reader-marker-picker [data-marker="snoopy"] i,.reader-ribbon[data-theme="snoopy"] i,.reader-marker-button[data-theme="snoopy"] i{background-image:url('./assets/bookmarks/snoopy-red.png')}
 .reader-marker-picker [data-marker="toy"] i,.reader-ribbon[data-theme="toy"] i,.reader-marker-button[data-theme="toy"] i{background-image:url('./assets/bookmarks/toy-story-jessie.png')}
 .reader-marker-picker [data-marker="tinker"] i,.reader-ribbon[data-theme="tinker"] i,.reader-marker-button[data-theme="tinker"] i{background-image:url('./assets/bookmarks/tinker-bell-vertical.png')}
-.reader-marker-picker [data-marker="mermaid"] i,.reader-ribbon[data-theme="mermaid"] i,.reader-marker-button[data-theme="mermaid"] i{background-image:url('./assets/bookmarks/mermaid-vertical-v2.png')}
+.reader-marker-picker [data-marker="mermaid"] i,.reader-ribbon[data-theme="mermaid"] i,.reader-marker-button[data-theme="mermaid"] i{background-image:url('./assets/bookmarks/mermaid-vertical-v2.webp')}
 .reader-marker-picker [data-marker="chorao"] i,.reader-ribbon[data-theme="chorao"] i,.reader-marker-button[data-theme="chorao"] i{background-image:url('./assets/worlds/chorao/chorao-01.jpg')}
 .reader-marker-picker [data-marker="sun"] i,.reader-ribbon[data-theme="sun"] i,.reader-marker-button[data-theme="sun"] i{background-image:url('./assets/bookmarks/the-sun.jpeg')}
 .reader-ribbon i{width:58px;height:52px;margin:auto;border-radius:10px;background-position:center;background-repeat:no-repeat;background-size:contain;background-color:#f5eadb;font-size:0!important}

@@ -1,9 +1,21 @@
 import { cp, copyFile, mkdir, rm } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 
 const output = new URL('./dist/', import.meta.url);
 const files = [
   'index.html',
   'app.js',
+  'extras.js',
+  'extras.css',
+  'mar.js',
+  'estante.bundle.js',
+  'oceano.bundle.js',
+  'mergulho.js',
+  'mergulho.css',
+  'vida.js',
+  'vida.css',
+  'sw.js',
+  'manifest.webmanifest',
   'reforma-industria.js',
   'vercel-blob-client.js',
   'world.bundle.js',
@@ -23,6 +35,10 @@ const files = [
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 await Promise.all(files.map(file => copyFile(new URL(file, import.meta.url), new URL(file, output))));
-await cp(new URL('./assets/', import.meta.url), new URL('./assets/', output), { recursive: true });
+const personalPortraits = fileURLToPath(new URL('./assets/about-be', import.meta.url));
+await cp(new URL('./assets/', import.meta.url), new URL('./assets/', output), {
+  recursive: true,
+  filter: source => source !== personalPortraits,
+});
 
 console.log('Site estatico criado em dist/.');

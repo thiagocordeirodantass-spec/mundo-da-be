@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 const worlds=[
  {id:'snoopy',number:'01',label:'Snoopy & Woodstock',symbol:'♡',title:'A beleza de nunca caminhar sozinho.',text:'Algumas amizades não precisam de grandes discursos. Elas aparecem, ficam e fazem qualquer telhado parecer o melhor lugar do mundo.',quote:'A vida fica mais leve quando alguém escolhe ficar ao nosso lado.'},
@@ -29,9 +30,9 @@ function WorldArt({world}) {
 }
 
 const islands = [
-  ['about', 'Isso é sobre você', './assets/about-be/be-01.jpg'],
-  ['movies', 'Filmes', './assets/aquamarine-2006.jpg'],
-  ['books', 'Leitura', './assets/book-covers/o-pequeno-principe.png'],
+  ['about', 'Isso é sobre você', null],
+  ['movies', 'Filmes', './assets/aquamarine-2006.webp'],
+  ['books', 'Leitura', './assets/book-covers/o-pequeno-principe.webp'],
   ['write', 'Escrever', './assets/island-writing.webp']
 ];
 
@@ -42,17 +43,12 @@ const worldCovers = {
 };
 
 function World() {
-  const [selected, setSelected] = useState(null);
-
-  function showWorld(world) {
-    setSelected(world);
-    window.scrollTo(0, 0);
-  }
+  // O endereço guarda o universo aberto: o botão voltar do navegador funciona e o link pode ser compartilhado.
+  const selected = worlds.find(world => location.hash === '#mundo-' + world.id);
+  const resume = selected ? [] : window.beContinue?.() || [];
 
   if (selected) return <div className={'enchanted-world world-' + selected.id + ' full-world'}>
-    <button type="button" className="world-dashboard-back" onClick={() => showWorld(null)}>
-      ← Voltar ao Mundo da Bê
-    </button>
+    <a className="world-dashboard-back" href="#home">← Voltar ao Mundo da Bê</a>
     <section className="world-opening">
       <b aria-hidden="true">{selected.symbol}</b>
       <h1>{selected.title}</h1>
@@ -66,13 +62,21 @@ function World() {
     <header className="world-island-heading">
       <h1>Escolha uma ilha.</h1>
     </header>
+    {resume.length > 0 && <section className="world-resume" aria-label="Continue de onde parou">
+      {resume.map(item => <button type="button" key={item.key} onClick={item.open}>
+        <small>{item.label}</small><strong>{item.title}</strong><span>{item.detail}</span>
+        {item.percent > 0 && <progress max="100" value={item.percent} aria-label="Progresso"/>}
+      </button>)}
+    </section>}
     <div className="world-island-water">
       <svg viewBox="0 0 1000 440" preserveAspectRatio="none" aria-hidden="true" className="world-island-routes">
         <path d="M500 220Q290 200 125 100 M500 220Q450 100 375 80 M500 220Q550 100 625 80 M500 220Q710 200 875 100 M500 220Q290 255 125 355 M500 220Q450 310 375 375 M500 220Q550 310 625 375 M500 220Q710 255 875 355"/>
       </svg>
     <nav className="world-island-row" aria-label="Seções do Mundo da Bê">
       {islands.map(([id, title, cover]) => <a href={'#' + id} key={id} className="world-island" data-island={id}>
-        <span className="world-island-frame"><img src={cover} alt="" decoding="async"/></span>
+        <span className="world-island-frame">{cover
+          ? <img src={cover} alt="" decoding="async"/>
+          : <span className="island-envelope" aria-hidden="true">♡</span>}</span>
         <strong>{title}</strong>
       </a>)}
     </nav>
@@ -82,12 +86,12 @@ function World() {
     </div>
 
     <section className="world-island-row" aria-label="Universos favoritos">
-      {worlds.map(world => <button className="world-island" data-island={world.id} key={world.id} type="button" onClick={() => showWorld(world)}>
+      {worlds.map(world => <a className="world-island" data-island={world.id} key={world.id} href={'#mundo-' + world.id}>
         <span className="world-island-frame">{worldCovers[world.id]
           ? <img src={worldCovers[world.id]} alt="" loading="lazy" decoding="async"/>
           : <span className="world-island-emblem" aria-hidden="true">{world.symbol}</span>}</span>
         <strong>{world.label}</strong>
-      </button>)}
+      </a>)}
     </section>
     </div>
 
@@ -99,4 +103,4 @@ function World() {
   </div>;
 }
 
-let root;window.mountBeWorld=element=>{root?.unmount();root=createRoot(element);root.render(<World/>)};window.unmountBeWorld=()=>{root?.unmount();root=null};
+let root;window.mountBeWorld=element=>{root?.unmount();root=createRoot(element);flushSync(()=>root.render(<World/>))};window.unmountBeWorld=()=>{root?.unmount();root=null};

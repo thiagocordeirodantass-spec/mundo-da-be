@@ -1,0 +1,157 @@
+/* Tela inicial: o mergulho. */
+@property --sky-a { syntax: "<color>"; inherits: true; initial-value: #5fb4c4; }
+@property --sky-b { syntax: "<color>"; inherits: true; initial-value: #d6eee4; }
+@property --sea { syntax: "<color>"; inherits: true; initial-value: #1f8f96; }
+@property --glow { syntax: "<color>"; inherits: true; initial-value: #fff6d0; }
+.mg, .mg-carta { --serif: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif; --ease: cubic-bezier(.22,.8,.24,1); --line: 58svh; transition: --sky-a 1.6s, --sky-b 1.6s, --sea 1.6s, --glow 1.6s; }
+.mg[data-time="amanhecer"] { --sky-a: #7f77b0; --sky-b: #ffcfb4; --sea: #5a8fa3; --glow: #ffe9c9; --title: #38264a; --sun-y: 34svh; }
+.mg[data-time="tarde"] { --sky-a: #3f9fbd; --sky-b: #d9f1e2; --sea: #22a0a3; --glow: #fff6d0; --title: #07394a; --sun-y: 9svh; }
+.mg[data-time="por-do-sol"] { --sky-a: #51376f; --sky-b: #ff9d68; --sea: #a65a6a; --glow: #ffd28c; --title: #fff3dc; --sun-y: 38svh; }
+.mg[data-time="noite"] { --sky-a: #070f24; --sky-b: #28506d; --sea: #17596a; --glow: #eef3ff; --title: #fdf0d2; --sun-y: 9svh; }
+.mg, .mg *, .mg *::before, .mg *::after, .mg-carta * { box-sizing: border-box; }
+.mg button, .mg-carta button { color: inherit; cursor: pointer; }
+.mg :focus-visible, .mg-carta :focus-visible { outline: 3px solid #ffdc95; outline-offset: 5px; }
+.mg > canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mg-far, .mg-mar3d { z-index: 0; } .mg-girl3d { z-index: 3; }
+/* Com 3D, o céu e a água de verdade ficam atrás da página. */
+.mg.mg-tres { background: none; } .mg-tres :is(.mg-sky, .mg-wave, .mg-shaft) { visibility: hidden; } .mg-tres .mg-far { display: none; } .mg-near { z-index: 3; }
+
+.mg { color: #fff6e2; font: 17px/1.6 var(--serif); position: relative; isolation: isolate; overflow-x: clip; background: linear-gradient(var(--sky-a), var(--sky-b) var(--line), var(--sea) var(--line), #0d6475 135svh, #0a4a66 34%, #0c2f58 56%, #13204c 74%, #150f35 90%, #0b0a24); }
+.mg-surface { position: relative; height: 112svh; }
+.mg-sky { position: absolute; z-index: 0; inset: 0 0 auto; height: calc(var(--line) + 6px); overflow: hidden; }
+.mg-stars { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s; } [data-time="noite"] .mg-stars { opacity: 1; }
+.mg-stars i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; }
+.mg-shoot { position: absolute; top: 12%; left: 56%; width: 150px; height: 2px; background: linear-gradient(90deg, transparent, #fff); opacity: 0; rotate: 152deg; }
+.mg-sun { position: absolute; top: 0; right: 14vw; width: clamp(96px, 13vw, 190px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 38% 36%, #fff, var(--glow) 58%); box-shadow: 0 0 110px 30px color-mix(in srgb, var(--glow) 42%, transparent); transform: translateY(var(--sun-y)); transition: transform 1.6s var(--ease); }
+.mg-sun::before { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity 1s; background: radial-gradient(circle at 30% 62%, #b9c5de 0 9%, transparent 10%), radial-gradient(circle at 63% 34%, #c7d1e6 0 13%, transparent 14%), radial-gradient(circle at 70% 71%, #bdc9e0 0 7%, transparent 8%), radial-gradient(circle at 36% 27%, #ccd5e8 0 6%, transparent 7%); }
+[data-time="noite"] .mg-sun::before { opacity: .75; }
+.mg-cloud { position: absolute; fill: #fff; mask: linear-gradient(#000 35%, transparent 82%); opacity: .34; width: clamp(260px, 38vw, 620px); } .mg-cloud.b { top: 27%; left: 42%; opacity: .22; } .mg-cloud.a { top: 9%; left: -6%; }
+[data-time="noite"] .mg-cloud { opacity: .07; }
+.mg-hello { position: absolute; z-index: 4; top: calc(var(--bar) + 84px); left: clamp(22px, 6vw, 96px); max-width: 62vw; color: var(--title); transition: color 1s; }
+.mg-hello h1 { margin: 0; font: italic 400 clamp(48px, min(8.6vw, 14svh), 150px)/.92 var(--serif); letter-spacing: -.045em; }
+.mg-hello p { margin: 20px 0 0; font-size: clamp(18px, 1.7vw, 25px); }
+.mg-isle { position: absolute; z-index: 1; bottom: 26px; left: 58vw; width: clamp(200px, 25vw, 400px); overflow: visible; } .mg-isle .mg-land { fill: color-mix(in srgb, var(--sea) 62%, #17263f); } .mg-isle .mg-tower { fill: #f4e6d2; } .mg-isle .mg-stripe { fill: #cf5a55; }
+.mg-isle .mg-ray { fill: url(#gRay); opacity: 0; transform-origin: 128px 42px; } :is([data-time="noite"], [data-time="por-do-sol"]) .mg-isle .mg-ray { opacity: .55; }
+.mg-som[aria-pressed="true"] { background: #f1cf8f; color: #20323a; }
+.mg-som.mg-solto { position: fixed; }
+.mg-wave { position: absolute; left: 0; width: 200vw; height: 90px; } .mg-wave path { fill: var(--c); }
+.mg-w1 { --c: color-mix(in srgb, var(--sea) 45%, var(--sky-b)); top: calc(var(--line) - 62px); z-index: 1; }
+.mg-w2 { --c: color-mix(in srgb, var(--sea) 78%, var(--sky-b)); top: calc(var(--line) - 40px); z-index: 1; }
+.mg-w3 { --c: color-mix(in srgb, var(--sea) 90%, #fff); top: calc(var(--line) - 24px); z-index: 4; pointer-events: none; mask: linear-gradient(#000 52%, transparent); }
+.mg-shaft { position: absolute; z-index: 0; top: var(--line); height: 130svh; width: 15vw; background: linear-gradient(var(--glow), transparent); opacity: .15; transform-origin: top; mask: linear-gradient(transparent 5%, #000 26%); clip-path: polygon(32% 0, 68% 0, 100% 100%, 0 100%); }
+.mg-bottle { position: absolute; z-index: 2; top: calc(var(--line) - 118px); left: 47vw; width: clamp(210px, 24vw, 330px); color: #fff6e2; text-align: center; text-decoration: none; }
+.mg-bottle svg { display: block; width: 100%; overflow: visible; }
+.mg-bottle strong, .mg-bottle small { position: relative; z-index: 5; }
+.mg-bottle strong { display: block; margin-top: 26px; font: italic 400 clamp(25px, 2.5vw, 38px)/1.1 var(--serif); }
+.mg-bottle small { font-size: 17px; }
+
+/* Cada parada do mergulho */
+.mg-stop { position: relative; display: block; height: clamp(430px, 72svh, 720px); color: inherit; text-decoration: none; }
+.mg-art { position: absolute; z-index: 1; top: 0; left: clamp(0px, 3vw, 70px); width: min(54vw, 112svh, 820px); }
+.mg-right .mg-art { right: clamp(0px, 3vw, 70px); left: auto; }
+.mg-art svg { display: block; width: 100%; overflow: visible; }
+.mg-stop:last-of-type { margin-bottom: 40px; }
+.mg-words { position: absolute; z-index: 4; top: 34%; left: 60vw; width: min(32vw, 440px); text-shadow: 0 2px 18px #04162c; }
+.mg-right .mg-words { left: clamp(28px, 9vw, 140px); }
+.mg-words h2 { margin: 0; color: var(--ink, #ffe4b0); font: italic 400 clamp(46px, 6.2vw, 104px)/.95 var(--serif); letter-spacing: -.035em; }
+.mg-words p { margin: 16px 0 0; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.45; }
+.mg-bed { position: relative; z-index: 4; min-height: 72svh; display: grid; justify-items: center; align-content: end; padding: 60px 20px 110px; text-align: center; }
+.mg-bed svg { width: min(420px, 78vw); overflow: visible; }
+.mg-bed h2 { margin: 18px 0 8px; font: italic 400 clamp(32px, 4vw, 56px)/1.1 var(--serif); }
+.mg-bed div { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 30px; }
+.mg-bed a { display: inline-flex; align-items: center; min-height: 46px; color: #ffe4b0; font-size: 21px; text-underline-offset: 6px; }
+
+/* Régua de profundidade: chega direto em qualquer lugar */
+.mg-rail { position: fixed; z-index: 6; top: 50%; right: max(8px, env(safe-area-inset-right)); display: grid; transform: translateY(-50%); }
+.mg-rail::before { content: ""; position: absolute; top: 22px; bottom: 22px; right: 17px; width: 1px; background: #ffffff66; }
+.mg-rail a { position: relative; display: flex; align-items: center; justify-content: flex-end; min-width: 36px; height: 40px; color: #fff; text-decoration: none; }
+.mg-rail a::after { content: ""; flex: none; width: 11px; height: 11px; margin-right: 12px; border: 2px solid #fff; border-radius: 50%; background: #0b3a50; transition: scale .3s, background .3s; }
+.mg-rail a[aria-current]::after { scale: 1.6; background: #ffd98f; }
+.mg-rail span { position: absolute; right: 40px; padding: 4px 12px; border-radius: 16px; background: #071f33; font-size: 15px; line-height: 1.5; white-space: nowrap; opacity: 0; pointer-events: none; }
+.mg-rail a:is(:hover, :focus-visible) span { opacity: 1; }
+.mg-times { position: absolute; z-index: 6; top: calc(var(--bar) + 16px); left: clamp(12px, 5.4vw, 86px); display: flex; border-radius: 30px; background: #072237; }
+.mg-times button { min-height: 44px; padding: 0 15px; border: 0; border-radius: 24px; background: transparent; color: #e2edf0; font: 600 14px/1 system-ui, sans-serif; white-space: nowrap; }
+.mg-times button[aria-pressed="true"] { background: #f1cf8f; color: #20323a; }
+
+.mg-bed .lid { transform-box: fill-box; }
+/* A ilha tocada cresce até virar a próxima tela */
+.mg-bloom { position: fixed; z-index: 8; inset: 0; background: var(--bloom, #57293f); clip-path: circle(0 at var(--x) var(--y)); visibility: hidden; }
+.mg-bloom.mg-open { visibility: visible; clip-path: circle(150vmax at var(--x) var(--y)); transition: clip-path .85s cubic-bezier(.6,0,.25,1); }
+
+/* ---------- Carta ---------- */
+.mg-table { display: grid; place-content: center; justify-items: center; gap: 40px; min-height: 100svh; padding: 90px 20px 40px; overflow: hidden; perspective: 1300px; }
+.mg-envelope { position: relative; width: min(500px, 84vw); aspect-ratio: 1.5; padding: 0; border: 0; background: none; transform-style: preserve-3d; transition: translate 1s var(--ease), opacity .5s; filter: drop-shadow(0 26px 30px #1e0a1599); }
+.mg-envelope > * { position: absolute; display: block; }
+.mg-env-back { inset: 0; border-radius: 6px; background: #c49d7c; }
+.mg-sheet { inset: 5% 5% 8%; padding: 9% 8%; border-radius: 3px; background: #fffaf0; color: #57293f; font: italic clamp(20px, 4.6vw, 31px)/1.25 var(--serif); text-align: center; transition: translate 1s .95s var(--ease); }
+.mg-env-front { inset: 0; border-radius: 6px; background: linear-gradient(#ecd3b3, #e6c8a5); clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); }
+.mg-env-front::before, .mg-env-front::after { content: ""; position: absolute; inset: 0; background: #f2dcbf; clip-path: polygon(0 100%, 50% 47%, 100% 100%); }
+.mg-env-front::before { background: #cfac87; translate: 0 -2px; }
+.mg-env-name { bottom: 9%; left: 0; right: 0; color: #6d3a48; font: italic clamp(18px, 3.8vw, 26px)/1 var(--serif); text-align: center; }
+.mg-flap { inset: 0 0 auto; height: 62%; background: #f4dfc4; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .8s .42s cubic-bezier(.5,0,.3,1), background .1s .8s; }
+.mg-seal { top: 47%; left: 50%; width: 21%; aspect-ratio: 1; translate: -50% 0; }
+.mg-seal i { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 47% 53% 50% 50% / 52% 48% 54% 46%; background: #a52f42; box-shadow: inset 0 0 0 5px #8b2235; color: #f7c9bd; font: normal clamp(26px, 6vw, 42px)/1 var(--serif); transition: translate .5s ease-in, rotate .5s ease-in, opacity .4s .15s; }
+.mg-seal i:first-child { clip-path: polygon(0 0, 54% 0, 43% 32%, 58% 58%, 46% 100%, 0 100%); }
+.mg-seal i:last-child { clip-path: polygon(54% 0, 100% 0, 100% 100%, 46% 100%, 58% 58%, 43% 32%); }
+.mg-opening .mg-seal i:first-child { translate: -46px 60px; rotate: -28deg; opacity: 0; }
+.mg-opening .mg-seal i:last-child { translate: 46px 66px; rotate: 32deg; opacity: 0; }
+.mg-opening .mg-flap { transform: rotateX(180deg); background: #d9b591; z-index: 0; }
+.mg-opening .mg-sheet { translate: 0 -46%; }
+.mg-opening .mg-env-front, .mg-opening .mg-env-name { z-index: 2; } .mg-opening .mg-sheet { z-index: 1; }
+.mg-hint { margin: 0; font-size: 19px; font-style: italic; transition: opacity .3s; }
+.mg-opening + .mg-hint { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mg-w1 { animation: mg-roll 26s linear infinite; } .mg-w2 { animation: mg-roll 17s linear infinite reverse; } .mg-w3 { animation: mg-roll 11s linear infinite; }
+  .mg-bottle svg { animation: mg-bob 4.6s ease-in-out infinite; transform-origin: 50% 70%; }
+  .mg-isle .mg-ray { animation: mg-ray 9s ease-in-out infinite alternate; }
+  .mg-bed .glowing { animation: mg-shine 3s ease-in-out infinite alternate; }
+  @keyframes mg-shine { from { opacity: .45; } }
+  @keyframes mg-ray { from { transform: rotate(-9deg); } to { transform: rotate(11deg); } }
+  .mg-cloud { animation: mg-cloud 60s ease-in-out infinite alternate; }
+  .mg-stars i:nth-child(3n) { animation: mg-twinkle 3.2s ease-in-out infinite; } .mg-stars i:nth-child(4n) { animation: mg-twinkle 4.4s 1s ease-in-out infinite; }
+  [data-time="noite"] .mg-shoot { animation: mg-shoot 9s 2s linear infinite; }
+  .mg-shaft { animation: mg-shaft 9s ease-in-out infinite alternate; } .mg-shaft:nth-of-type(odd) { animation-duration: 13s; }
+  .mg-bed .ink { stroke-dasharray: 100; animation: ink 7s linear infinite; }
+  .mg-bed .lid { animation: mg-lid 5s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+  .mg-art, .mg-words { transition: scale .9s cubic-bezier(.6,0,.3,1), opacity .5s; } .mg-going .mg-art { scale: 1.3; } .mg-going .mg-words { opacity: 0; }
+  @supports (animation-timeline: view()) {
+    .mg-art svg { animation: mg-arrive linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .mg-words h2 { animation: mg-words linear both; animation-timeline: view(); animation-range: entry 10% cover 42%; }
+  }
+  @keyframes mg-arrive { from { transform: translate(-9%, 90px) rotate(-5deg); } } .mg-right .mg-art svg { animation-name: mg-arriveR; } @keyframes mg-arriveR { from { transform: translate(9%, 90px) rotate(5deg); } }
+  @keyframes mg-words { from { transform: translateY(130px); } }
+  @keyframes mg-roll { to { transform: translateX(-100vw); } }
+  @keyframes mg-bob { 0%, 100% { transform: translateY(0) rotate(-7deg); } 50% { transform: translateY(17px) rotate(6deg); } }
+  @keyframes mg-cloud { to { transform: translateX(16vw); } }
+  @keyframes mg-twinkle { 50% { opacity: .15; } }
+  @keyframes mg-shoot { 0% { transform: translateX(0); opacity: 0; } 2% { opacity: 1; } 8%, 100% { transform: translateX(520px); opacity: 0; } }
+  @keyframes mg-shaft { to { transform: skewX(-9deg); opacity: .05; } }
+  @keyframes mg-lid { from { transform: rotate(3deg); } to { transform: rotate(-9deg) translateY(-7px); } }
+}
+@media (prefers-reduced-motion: reduce) { .mg *, .mg *::before, .mg *::after, .mg-carta * { transition: none !important; animation: none !important; } }
+@media (max-width: 760px) {
+  .mg { --line: 61svh; }
+  .mg-hello { top: calc(var(--bar) + 76px); max-width: 80vw; } .mg-hello h1 { font-size: 17.5vw; } .mg-hello p { max-width: 9.5em; margin-top: 12px; line-height: 1.35; } .mg-sun { right: 7vw; } .mg[data-time="tarde"], .mg[data-time="noite"] { --sun-y: 34svh; }
+  .mg-bottle { left: 24vw; width: 56vw; } .mg-bottle strong { margin-top: 44px; }
+  .mg-stop { height: auto; padding-bottom: 74px; }
+  .mg-art, .mg-right .mg-art { position: relative; inset: auto; width: 100vw; } .mg-right .mg-art { margin-left: -4vw; }
+  .mg-words, .mg-right .mg-words { position: relative; inset: auto; width: auto; margin: -2px 58px 0 24px; } .mg-right .mg-words { text-align: right; } .mg-words h2 { font-size: 15vw; } .mg-words p { margin-top: 8px; }
+  .mg-isle { left: 52vw; bottom: 20px; }
+  .mg-times { right: 10px; left: 10px; } .mg-times button { flex: 1; padding: 0 4px; font-size: 13px; }
+}
+
+/* No site, o mar passa por baixo da barra do topo. */
+#app.island-home .footer { display: none; }
+#app #main > .mg-casa { margin-top: calc(var(--bar) * -1); }
+.mg a, .mg button { font-family: var(--serif); }
+.mg-tres .mg-mar3d { animation: mg-surge .9s ease-out; } @keyframes mg-surge { from { opacity: 0; } }
+.mg-continuar { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 14px; }
+.mg-continuar button { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 18px/1.35 var(--serif); text-align: left; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.mg-continuar button:hover { text-decoration-thickness: 2px; }
+.mg-carta { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: #57293f; color: #fff0dc; } .mg-carta::backdrop { background: #57293f; }
+.mg-carta.mg-saindo { opacity: 0; transition: opacity .7s; } .mg-carta.mg-saindo::backdrop { background: none; }
+.mg-pular { position: absolute; z-index: 3; top: 16px; right: 16px; min-height: 44px; padding: 0 18px; border: 1px solid #d7a9a6; border-radius: 24px; background: none; font: 17px/1 var(--serif); }
+@media (max-width: 760px) { .mg-bed { padding-bottom: calc(var(--mobile-foot, 64px) + 40px); } .mg-continuar { display: grid; max-width: 58vw; margin-top: 8px; } .mg-continuar button { font-size: 16px; } }
+@media (max-width: 760px) { .mg-continuar button + button { display: none; } }
+@media (max-width: 1023px) { #app .topbar .top-actions [data-som] { display: grid !important; place-items: center; } }

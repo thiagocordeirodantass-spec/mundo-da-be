@@ -22,7 +22,7 @@ const MIME = {
   '.m3u8': 'application/vnd.apple.mpegurl', '.ts': 'video/mp2t',
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp',
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml',
+  '.js': 'text/javascript; charset=utf-8', '.webmanifest': 'application/manifest+json; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml',
   '.gif': 'image/gif', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.woff': 'font/woff',
   '.pdf': 'application/pdf', '.epub': 'application/epub+zip',
 };
@@ -521,7 +521,7 @@ export async function startServer(options = {}) {
     method(req, ['GET', 'HEAD']);
     let target;
     if (pathname === '/' || pathname === '/index.html') target = path.join(ROOT, 'index.html');
-    else if (pathname === '/styles.css' || pathname === '/themes.css' || pathname === '/exhibit.css' || pathname === '/gallery.css' || pathname === '/reader.css' || pathname === '/bookmark.css' || pathname === '/bookmark-art.css' || pathname === '/editorial.css' || pathname === '/app.js' || pathname === '/vercel-blob-client.js' || pathname === '/world.bundle.js' || pathname === '/pdf-reader.bundle.js' || pathname === '/pdf.worker.min.mjs') target = path.join(ROOT, pathname.slice(1));
+    else if (pathname === '/styles.css' || pathname === '/themes.css' || pathname === '/exhibit.css' || pathname === '/gallery.css' || pathname === '/reader.css' || pathname === '/bookmark.css' || pathname === '/bookmark-art.css' || pathname === '/editorial.css' || pathname === '/extras.css' || pathname === '/extras.js' || pathname === '/mar.js' || pathname === '/estante.bundle.js' || pathname === '/oceano.bundle.js' || pathname === '/mergulho.js' || pathname === '/mergulho.css' || pathname === '/vida.js' || pathname === '/vida.css' || pathname === '/sw.js' || pathname === '/manifest.webmanifest' || pathname === '/app.js' || pathname === '/vercel-blob-client.js' || pathname === '/world.bundle.js' || pathname === '/pdf-reader.bundle.js' || pathname === '/pdf.worker.min.mjs') target = path.join(ROOT, pathname.slice(1));
     else if (pathname === '/reforma-industria.js') target = path.join(ROOT, 'reforma-industria.js');
     else if (pathname.startsWith('/assets/')) {
       const relative = pathname.slice('/assets/'.length);
