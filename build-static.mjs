@@ -12,6 +12,7 @@ const files = [
   'oceano.bundle.js',
   'mergulho.js',
   'mergulho.css',
+  'celular.css',
   'vida.js',
   'vida.css',
   'sw.js',

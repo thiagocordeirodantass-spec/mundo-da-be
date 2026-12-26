@@ -241,7 +241,7 @@ const Extras = (() => {
   const posterFile = index => './assets/posters/poster-' + String(index + 1).padStart(2, '0') + '.jpg';
   function renderPosters() {
     return '<div class="print-gallery"><header><h1>Pôsteres</h1><p>' + POSTERS.length + ' imagens na coleção</p></header><section class="poster-wall" aria-label="Ampliar pôsteres">' +
-      POSTERS.map(([title,, year], index) => '<button class="print-mount" type="button" data-poster="' + index + '" aria-label="Ampliar ' + esc(title) + ', ' + year + '"><img src="' + posterFile(index) + '" alt="" decoding="async" loading="' + (index < 4 ? 'eager' : 'lazy') + '"></button>').join('') + '</section></div>';
+      POSTERS.map(([title,, year], index) => '<button class="print-mount" type="button" data-poster="' + index + '" aria-label="Ampliar ' + esc(title) + ', ' + year + '"><img src="' + posterFile(index) + '" alt="" decoding="async" loading="' + (index < 8 ? 'eager' : 'lazy') + '"></button>').join('') + '</section></div>';
   }
   let posterDialog, posterIndex = 0;
   function showPoster(index) {
@@ -437,7 +437,7 @@ const Extras = (() => {
   }
   // Troca de página suave onde o navegador permite; nos demais, a troca é imediata.
   async function transition(update) {
-    if (!document.startViewTransition || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) { update(); return; }
+    if (!document.startViewTransition || document.hidden || innerWidth < 760 || matchMedia('(prefers-reduced-motion: reduce)').matches) { update(); return; }
     const change = document.startViewTransition(update);
     change.ready.catch(() => {}); change.finished.catch(() => {});
     await change.updateCallbackDone;

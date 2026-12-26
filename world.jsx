@@ -17,7 +17,7 @@ function WorldArt({world}) {
   const journey = journeys[world.id];
   return <div className="world-letter-list">
     {journey.quotes.map((quote, index) => <article key={quote} className="world-letter-card">
-      {world.id !== "cigana" && <img className="world-letter-photo" src={`./assets/worlds/${journey.folder}/${journey.folder}-${String(index + 1).padStart(2, "0")}.jpg`} alt={`${world.label} — momento ${index + 1}`} loading="lazy" decoding="async"/>}
+      {world.id !== "cigana" && <img className="world-letter-photo" src={`./assets/worlds/${journey.folder}/${journey.folder}-${String(index + 1).padStart(2, "0")}.jpg`} alt={`${world.label} — momento ${index + 1}`} loading="eager" decoding="async"/>}
       <span className="world-letter-symbol" aria-hidden="true">{world.symbol}</span>
       <h2>{quote}</h2>
       <p>{journey.notes[index]}</p>

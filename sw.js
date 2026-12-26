@@ -1,7 +1,7 @@
 /* Páginas e código: rede primeiro, para nunca prender uma versão antiga.
    Imagens: cópia guardada primeiro, atualizada em segundo plano. */
-const CACHE = 'mundo-da-be-v3';
-const SHELL = ['./', './styles.css', './themes.css', './exhibit.css', './gallery.css', './reader.css', './bookmark.css', './bookmark-art.css', './editorial.css', './extras.css', './vida.css', './mergulho.css', './mar.js', './mergulho.js', './vida.js',
+const CACHE = 'mundo-da-be-v4';
+const SHELL = ['./', './styles.css', './themes.css', './exhibit.css', './gallery.css', './reader.css', './bookmark.css', './bookmark-art.css', './editorial.css', './extras.css', './vida.css', './mergulho.css', './celular.css', './assets/fonts/eb-garamond-latin-wght-normal.woff2', './assets/fonts/eb-garamond-latin-wght-italic.woff2', './mar.js', './mergulho.js', './vida.js',
   './world.bundle.js', './reforma-industria.js', './extras.js', './app.js', './vercel-blob-client.js', './assets/mermaid-map.webp', './assets/island-writing.webp', './assets/filmes-da-be-logo.webp'];
 
 self.addEventListener('install', event => {
@@ -21,7 +21,7 @@ self.addEventListener('fetch', event => {
     const fresh = fetch(request).then(response => save(request, response));
     event.waitUntil(fresh.catch(() => {}));
     event.respondWith(caches.match(request).then(saved => saved || fresh));
-  } else if (request.mode === 'navigate' || /\.(css|m?js|json|webmanifest)$/.test(url.pathname)) {
+  } else if (request.mode === 'navigate' || /\.(css|m?js|json|woff2|webmanifest)$/.test(url.pathname)) {
     event.respondWith(fetch(request).then(response => save(request, response)).catch(async () => (await caches.match(request, {ignoreSearch: true})) || (request.mode === 'navigate' && await caches.match('./')) || Response.error()));
   }
 });

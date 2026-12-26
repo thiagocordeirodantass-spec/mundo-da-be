@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const FONT = '"Palatino Linotype", Palatino, Georgia, serif', H = 2.9, CLOTH = ['#6d3036', '#2f4d5c', '#3f3a5e', '#2f5747', '#7a5230', '#5a2f4e', '#27435f', '#5d5a34'];
+const FONT = '"Be Garamond", "Palatino Linotype", Palatino, Georgia, serif', H = 2.9, CLOTH = ['#6d3036', '#2f4d5c', '#3f3a5e', '#2f5747', '#7a5230', '#5a2f4e', '#27435f', '#5d5a34'];
 const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
 function sheet(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
 function wrap(x, text, max) { const out = []; let line = ''; for (const word of text.split(' ')) { if (line && x.measureText(line + ' ' + word).width > max) { out.push(line); line = word; } else line += (line ? ' ' : '') + word; } return [...out, line]; }
@@ -78,8 +78,8 @@ export class Estante {
     this.books.forEach((l, i) => {
       const q = i - this.at, a = Math.abs(q), s = Math.sign(q), near = Math.max(0, 1 - a), g = l.root; g.visible = a < (this.narrow ? 3 : 6.5); if (!g.visible) return; const come = 1 - ease(this.enter * 1.9 - a * .14);
       // O livro escolhido vem à frente, de três quartos; os outros ficam em pé, de lombada, como numa estante.
-      const side = 1 - near, x = s * (Math.min(a, 1) * (this.narrow ? 1.62 : 1.95) + Math.max(0, a - 1) * gap * .62); g.position.set(x + o * (near ? (this.narrow ? -.1 : l.w * .16) : s * 3.4), near * (.1 + Math.sin(t * 1.1) * .045) + come * 5, near * 1.35 - side * .5 - Math.max(0, a - 1) * .34 + o * near * .5);
-      const yaw = near * (.44 + k.x * .65 + Math.sin(t * .5) * .05) + side * (s < 0 ? 1.02 : .96); g.rotation.set(near * (k.y * .3 - .02) + o * near * -.2, yaw * (1 - o * near), -near * .025 + come * .5 * (s || 1)); g.scale.setScalar(1 + near * .06); if (near > .5 && this.opening) l.open(this.opening);
+      const side = 1 - near, x = s * (Math.min(a, 1) * (this.narrow ? 1.62 : 1.95) + Math.max(0, a - 1) * gap * .62); g.position.set(x + o * (near ? (this.narrow ? -.1 : l.w * .16) : s * 3.4), near * (.1 + Math.sin(t * 1.1) * .045) + come * .5, near * 1.35 - side * .5 - Math.max(0, a - 1) * .34 + o * near * .5);
+      const yaw = near * (.44 + k.x * .65 + Math.sin(t * .5) * .05) + side * (s < 0 ? 1.02 : .96); g.rotation.set(near * (k.y * .3 - .02) + o * near * -.2, yaw * (1 - o * near), -near * .025 + come * .12 * (s || 1)); g.scale.setScalar(1 + near * .06); if (near > .5 && this.opening) l.open(this.opening);
     });
     this.camera.position.set(k.x * .5, .5 - k.y * .25 + o * .1, this.dist - ease((this.opening - .45) / .4) * (this.narrow ? 1.5 : 1.75)); if (this.opening && !this.narrow) this.camera.setViewOffset(...this.view, -this.view[0] * .17 * (1 - o), 0, ...this.view); this.camera.lookAt(o * .1, .02, 0);
   }

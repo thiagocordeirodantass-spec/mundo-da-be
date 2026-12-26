@@ -3,7 +3,7 @@
 @property --sky-b { syntax: "<color>"; inherits: true; initial-value: #d6eee4; }
 @property --sea { syntax: "<color>"; inherits: true; initial-value: #1f8f96; }
 @property --glow { syntax: "<color>"; inherits: true; initial-value: #fff6d0; }
-.mg, .mg-carta { --serif: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif; --ease: cubic-bezier(.22,.8,.24,1); --line: 58svh; transition: --sky-a 1.6s, --sky-b 1.6s, --sea 1.6s, --glow 1.6s; }
+.mg, .mg-carta { --serif: "Be Garamond", "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif; --ease: cubic-bezier(.22,.8,.24,1); --line: 58svh; transition: --sky-a 1.6s, --sky-b 1.6s, --sea 1.6s, --glow 1.6s; }
 .mg[data-time="amanhecer"] { --sky-a: #7f77b0; --sky-b: #ffcfb4; --sea: #5a8fa3; --glow: #ffe9c9; --title: #38264a; --sun-y: 34svh; }
 .mg[data-time="tarde"] { --sky-a: #3f9fbd; --sky-b: #d9f1e2; --sea: #22a0a3; --glow: #fff6d0; --title: #07394a; --sun-y: 9svh; }
 .mg[data-time="por-do-sol"] { --sky-a: #51376f; --sky-b: #ff9d68; --sea: #a65a6a; --glow: #ffd28c; --title: #fff3dc; --sun-y: 38svh; }

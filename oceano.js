@@ -184,7 +184,7 @@ export class Oceano {
       r.setRenderTarget(this.target); r.clear(); r.render(this.above, cam); r.setRenderTarget(null); r.render(this.split, this.flat);
     }
     // Se o aparelho não acompanha, a nitidez baixa antes da animação travar.
-    this.slow = this.slow * .97 + (dt > .027 ? .03 : 0); this.age = (this.age || 0) + dt; if (this.age < 4) this.slow = 0; if (this.slow > .6 && this.quality > .9) { this.quality *= .8; this.slow = 0; this.resize(w, h); }
+    this.slow = this.slow * .97 + (dt > .027 ? .03 : 0); this.age = (this.age || 0) + dt; if (this.age < 4) this.slow = 0; if (this.slow > .6 && this.quality > (this.mobile ? .65 : .9)) { this.quality *= .8; this.slow = 0; this.resize(w, h); }
   }
   move(t, dt, cam) {
     const u = this.u, light = u.light.value; this.sunLight.intensity = .5 + light * 2.4; this.sunLight.color.copy(u.sunCol.value); this.hemi.intensity = 1 + light * 1.2; this.hemi.color.copy(u.fog.value).lerp(new THREE.Color('#c8fff6'), .55); this.hemi.groundColor.copy(u.fog.value); this.headLight.position.set(cam.position.x, cam.position.y + .6, 2.4); this.headLight.intensity = (1 - light) * 34;
@@ -224,7 +224,7 @@ export class Sereia {
       float glow=tail*(1.-light)*wet;o+=vec3(.35,1.,.88)*glow*pow(max(0.,sin(v.x*70.+t*3.)*sin(v.y*60.-t*2.)),3.)*.75;o=mix(o,o*mix(vec3(1.),water*2.3+.28,.5),wet*.5);gl_FragColor=vec4(o*c.a,c.a);}`;
     this.body = new THREE.Group(); for (const flip of [1, -1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, 150, 56), new THREE.ShaderMaterial({uniforms: {...this.u, flip: {value: flip}}, vertexShader, fragmentShader, transparent: true, side: flip > 0 ? THREE.FrontSide : THREE.BackSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneMinusSrcAlphaFactor})); m.frustumCulled = false; this.body.add(m); } this.scene.add(this.body); this.yaw = 0;
   }
-  resize(w, h) { this.w = w; this.h = h; this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75)); this.renderer.setSize(w, h, false); const dist = 1300; this.camera.fov = Math.atan(h / 2 / dist) * 360 / Math.PI; this.camera.aspect = w / h; this.camera.position.z = dist; this.camera.updateProjectionMatrix(); }
+  resize(w, h) { this.w = w; this.h = h; this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, w < 760 ? 1.25 : 1.75)); this.renderer.setSize(w, h, false); const dist = 1300; this.camera.fov = Math.atan(h / 2 / dist) * 360 / Math.PI; this.camera.aspect = w / h; this.camera.position.z = dist; this.camera.updateProjectionMatrix(); }
   /* face vai de 1 (direita) a -1 (esquerda) passando pela volta completa; cut limita a altura visível no salto. */
   render({x, y, angle, face, t, power, width, cut = null, wet = 1, light = 1, water, sun, roll = 0}) {
     const u = this.u; u.t.value = t; u.power.value = power; u.size.value.set(width, width * this.ratio); u.wet.value = wet; u.light.value = light; if (water) u.water.value.copy(water); if (sun) u.sun.value.copy(sun);

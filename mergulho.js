@@ -30,7 +30,9 @@ function setTime(name) {
 }
 const hour = new Date().getHours();
 setTime(hour >= 5 && hour < 9 ? 'amanhecer' : hour >= 9 && hour < 17 ? 'tarde' : hour >= 17 && hour < 19 ? 'por-do-sol' : 'noite');
-$$('[data-set]').forEach(b => b.onclick = () => setTime(b.dataset.set));
+/* No celular só o horário atual aparece; tocar nele passa para o próximo. */
+const HORAS = Object.keys(hellos);
+$$('[data-set]').forEach(b => b.onclick = () => setTime(b.getAttribute('aria-pressed') === 'true' && root.clientWidth < 760 ? HORAS[(HORAS.indexOf(b.dataset.set) + 1) % 4] : b.dataset.set));
 function random(seed) { return () => { seed = seed * 16807 % 2147483647; return seed / 2147483647; }; }
 const rs = random(77);
 $('.mg-stars').innerHTML = Array.from({length: 70}, () => `<i data-v="left:${rs() * 100}%;top:${rs() * 88}%;scale:${.35 + rs() * .9}"></i>`).join('');
@@ -47,14 +49,14 @@ places.forEach((p, i) => { rail.children[i].setAttribute('aria-label', 'Mergulha
 /* ---------- Vida no mar: peixes, águas-vivas, bolhas e a sereia ---------- */
 const far = $('.mg-far'), near = $('.mg-near'), fc = far.getContext('2d'), nc = near.getContext('2d'), girl = new Image();
 girl.src = './assets/mar/sereia-nadando.webp';
-let W, H, ratio, line, girlW, layout = [], skyGlow = '#fff6d0', rings = [], trail = [], waypoint = 0;
+let W, H, V, ratio, line, girlW, layout = [], skyGlow = '#fff6d0', rings = [], trail = [], waypoint = 0;
 let mar3d = null, sereia3d = null;
 /* O 3D chega depois do primeiro desenho; se não vier, o mar desenhado assume. */
 let sem3d = false; const espera = setTimeout(() => { sem3d = true; wake(); }, 4000);
-const oceano = new Promise((ok, no) => { if (window.BeOceano) return ok(); const s = document.createElement('script'); s.src = './oceano.bundle.js?v=20261225-4c'; s.onload = ok; s.onerror = () => no(new Error('oceano indisponível')); document.head.append(s); });
+const oceano = new Promise((ok, no) => { if (window.BeOceano) return ok(); const s = document.createElement('script'); s.src = './oceano.bundle.js?v=20261226-5e'; s.onload = ok; s.onerror = () => no(new Error('oceano indisponível')); document.head.append(s); });
 oceano.then(() => { mar3d = new BeOceano.Oceano($('.mg-mar3d'), {mobile: root.clientWidth < 760}); mar3d.hora(stage.dataset.time, true); clearTimeout(espera); if (stage.isConnected) measure(); stage.classList.add('mg-tres'); mulher(); }).catch(error => { sem3d = true; mar3d = null; stage.classList.remove('mg-tres'); wake(); console.warn('Sem 3D neste aparelho; usando o mar desenhado.', error); });
 function measure() {
-  W = root.clientWidth; H = innerHeight; ratio = Math.min(devicePixelRatio || 1, W < 760 ? 1.5 : 1.75);
+  W = root.clientWidth; H = near.clientHeight || innerHeight; V = W < 760 ? innerHeight - 64 : H; ratio = Math.min(devicePixelRatio || 1, W < 760 ? 1.25 : 1.75);
   for (const c of [far, near]) { c.width = W * ratio; c.height = H * ratio; }
   mar3d?.resize(W, H); sereia3d?.resize(W, H);
   line = stage.getBoundingClientRect().top + scrollY + $('.mg-sky').offsetHeight - 6; girlW = Math.max(190, Math.min(W * .27, 400));
@@ -66,7 +68,7 @@ for (let s = 0; s < 7; s++) { const color = COLORS[s % 5], dir = s % 2 ? 1 : -1,
 const jellies = Array.from({length: 6}, (_, i) => ({x: (i + .5) / 6 + (R() - .5) * .1, y: R(), size: 24 + R() * 34, phase: R() * 6, hue: i % 2 ? '224,150,255' : '125,236,235'}));
 const dust = Array.from({length: 46}, () => ({x: R(), y: R(), size: .8 + R() * 2, phase: R() * 6}));
 const pointer = {x: 0, y: 0, at: -9e9}, swim = {x: -300, y: 0, vx: 1, vy: 0, face: 1, angle: 0};
-let keep = 0, leap = -1, nextLeap = 0, target = null, last = 0, looping = false;
+let idade = 0, ritmo = .016, keep = 0, leap = -1, nextLeap = 0, target = null, last = 0, looping = false;
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { pointer.x = e.clientX; pointer.y = e.clientY; pointer.at = performance.now(); } }, {passive: true});
 function splash(x, y) { for (let i = 0; i < 46; i++) drops.push({x: x + (R() - .5) * girlW * .5, y, vx: (R() - .5) * 420, vy: -160 - R() * 430, size: 2 + R() * 6, life: 1}); }
 const bubble = (x, y, size) => bubbles.length < 90 && bubbles.push({x, y, size, phase: R() * 6, page: scrollY});
@@ -162,7 +164,9 @@ function drawGirl(x, y, angle, face, t, power, cut = null) {
 }
 function frame(now) {
   if (!vivo()) { looping = false; return; }
-  const t = now / 1000, dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
+  const raw = (now - last) / 1000 || .016, t = now / 1000, dt = Math.min(.05, raw); last = now;
+  // Aparelho que não acompanha o 3D volta para o mar desenhado, sem travar.
+  if (mar3d && raw < .5) { idade += raw; ritmo += (raw - ritmo) * .03; if (idade > 5 && ritmo > .048) { mar3d = sereia3d = null; sem3d = true; stage.classList.remove('mg-tres'); $('.mg-girl3d').style.display = 'none'; } }
   const y0 = keep = scrollY, water = line - y0, depth = y0 / Math.max(1, root.scrollHeight - H);
   for (const c of [fc, nc]) { c.setTransform(ratio, 0, 0, ratio, 0, 0); c.clearRect(0, 0, W, H); }
   if (mar3d) {
@@ -190,7 +194,7 @@ function frame(now) {
   let gx, gy;
   if (leap >= 0) {
     leap += dt / 2.1;
-    const u = Math.min(1, leap), a = W * (W < 760 ? .1 : .36), b = W * (W < 760 ? .94 : .9), jump = Math.min(H * (W < 760 ? .34 : .5), 430);
+    const u = Math.min(1, leap), a = W * (W < 760 ? .56 : .36), b = W * (W < 760 ? 1.12 : .9), jump = Math.min(H * (W < 760 ? .22 : .5), 430);
     gx = a + (b - a) * u; gy = water + 80 - 4 * jump * u * (1 - u);
     const slope = Math.atan2(-4 * jump * (1 - 2 * u), b - a);
     for (const [mark, at] of [['out', .08], ['in', .93]]) if (u > at && !frame[mark]) { frame[mark] = true; if (y0 < H) BeSom.toque('splash'); splash(gx, water + 8); }
@@ -199,7 +203,7 @@ function frame(now) {
     if (u === 1) { leap = -1; nextLeap = now + 15000; }
   } else {
     let i = 0; layout.forEach((c, k) => { if (Math.abs(c - y0 - H / 2) < Math.abs(layout[i] - y0 - H / 2)) i = k; });
-    let tx = i === 0 ? W * .24 : W * (W < 760 ? .5 : i % 2 ? .72 : .3), ty = i === 0 ? Math.max(water + 120, H * .8) : H * (W < 760 ? .92 : .84);
+    let tx = i === 0 ? W * (W < 760 ? .56 : .24) : W * (W < 760 ? .5 : i % 2 ? .72 : .3), ty = i === 0 ? Math.max(water + (W < 760 ? 190 : 120), V * (W < 760 ? .88 : .8)) : V * (W < 760 ? .9 : .84);
     tx += Math.sin(t * .5) * W * .09; ty += Math.sin(t * .8) * 22;
     if (now - pointer.at < 2600 && pointer.y > water + 60) { tx = pointer.x - swim.face * girlW * .42; ty = pointer.y; }
     if (depth > .94) { tx = W * (W < 760 ? .5 : .2) + Math.sin(t * .5) * W * .05; ty = H * (W < 760 ? .16 : .5) + Math.sin(t * .8) * 22; }
@@ -231,7 +235,7 @@ function frame(now) {
 function mark() { let i = 0; const c = scrollY + innerHeight / 2; layout.forEach((y, k) => { if (Math.abs(y - c) < Math.abs(layout[i] - c)) i = k; }); [...rail.children].forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); BeSom.cena(i && Math.abs(layout[i] - c) < innerHeight * .42 ? places[i].dataset.id.replace('mundo-', '') : 'mar'); }
 function wake() { if (!looping && vivo()) { looping = true; last = performance.now(); requestAnimationFrame(frame); } }
 addEventListener('scroll', () => { if (!vivo()) return; keep = scrollY; mark(); if (calm) wake(); }, {passive: true});
-addEventListener('resize', () => { if (vivo()) { measure(); mark(); wake(); } });
+addEventListener('resize', () => { if (W < 760 && root.clientWidth === W) return; if (vivo()) { measure(); mark(); wake(); } });
 document.addEventListener('visibilitychange', wake);
 function mulher() { if (!mar3d || sereia3d || !girl.naturalWidth) return; try { sereia3d = new BeOceano.Sereia($('.mg-girl3d'), girl); if (stage.isConnected) measure(); } catch (error) { console.warn('Sereia em 2D.', error); } wake(); }
 girl.onload = () => { mulher(); wake(); };
