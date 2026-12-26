@@ -49,22 +49,20 @@ const BeEscrever = (() => {
       <path d="M46 32Q24 38 24 75T46 118H214Q246 116 258 92L304 91V59L258 58Q246 34 214 32Z" fill="none" stroke="#effffb" stroke-width="3"/><path d="M52 46Q130 38 208 45M40 62q-5 14 0 28" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".75" fill="none"/>
       <g class="rolha"><rect x="298" y="54" width="28" height="42" rx="6" fill="#b87a49"/><path d="M302 64h20M302 77h20" stroke="#85502f" stroke-width="3"/></g></svg>`;
   };
-  function polvo() {
-    const caixa = el('div', 'esc-polvo'); caixa.setAttribute('aria-hidden', 'true');
+  function sereia() {
+    const caixa = el('div', 'esc-sereia'); caixa.setAttribute('aria-hidden', 'true');
     caixa.innerHTML = BeMar.cena('write', false, '-10 -4 640 428'); BeMar.vestir(caixa);
     const svg = caixa.firstElementChild, pena = svg.querySelector('.quill'), braco = pena.firstElementChild;
     svg.firstElementChild.remove(); svg.lastElementChild.remove();
-    const pernas = ['M136 306C104 330 66 336 50 376Q42 404 72 402', 'M172 330C166 366 146 388 108 412', 'M212 334C214 372 232 396 268 408', 'M250 316C278 332 306 344 318 378Q322 404 296 400'], tents = [...svg.querySelectorAll('.tent')];
-    pernas.forEach((d, i) => { const p = tents[i] || tents[0].cloneNode(); p.setAttribute('d', d); p.setAttribute('stroke-width', '30'); p.setAttribute('stroke', '#b94a5c'); if (!tents[i]) tents[0].before(p); });
     braco.classList.add('esc-braco');
     const mao = document.createElementNS('http://www.w3.org/2000/svg', 'g'); mao.setAttribute('class', 'esc-pena'); mao.append(...[...pena.children].slice(1));
     pena.replaceWith(braco, mao);
-    for (const c of svg.querySelectorAll('circle[fill="#2d1636"], circle[r="6"][fill="#fff"]')) c.classList.add('esc-olho');
+    svg.querySelector('.olho').classList.add('esc-olho');
     // O tinteiro chega mais perto para o braço alcançar.
     const tinta = document.createElementNS('http://www.w3.org/2000/svg', 'g'), pote = svg.querySelector('path[fill="#241943"]'); tinta.setAttribute('class', 'esc-tinteiro'); pote.before(tinta);
     for (const node of [pote, ...svg.querySelectorAll('.heart'), svg.querySelector('path[d^="M526 366"]')]) tinta.append(node);
     svg.append(braco, mao);
-    svg.insertAdjacentHTML('beforeend', '<g class="esc-sono" fill="#fff0dc" font-family="Caveat" font-size="60"><text x="318" y="70">z</text><text x="356" y="34" font-size="44">z</text></g>');
+    svg.insertAdjacentHTML('beforeend', '<g class="esc-sono" fill="#fff0dc" font-family="Caveat" font-size="60"><text x="300" y="62">z</text><text x="338" y="28" font-size="44">z</text></g>');
     return caixa;
   }
 
@@ -126,7 +124,7 @@ const BeEscrever = (() => {
     // Rascunho intocado trazia três pôsteres de exemplo; a folha nova começa limpa.
     const rascunho = mudou || editavel ? salvo : {};
     let editando = editavel ? salvo.editingId : null, papel = papelDe(rascunho), humor = HUMORES[rascunho.humor] ? rascunho.humor : '', murais = muraisDe(rascunho), escolhido = null, espera, inicio = new Date();
-    const bicho = polvo(); $('.esc-topo', raiz).append(bicho);
+    const bicho = sereia(); $('.esc-topo', raiz).append(bicho);
 
     /* Rascunho */
     const foto = () => murais.map(m => ({id: m.id, line: m.line, items: m.items.map(i => ({...i}))})).filter(m => m.items.length || m.line.trim());
@@ -211,7 +209,7 @@ const BeEscrever = (() => {
     };
     $('#escRecado').onclick = () => recado();
 
-    /* O polvo acompanha */
+    /* A sereia acompanha */
     let sossego, sono; const acordar = () => { bicho.classList.remove('dorme'); clearTimeout(sono); sono = setTimeout(() => bicho.classList.add('dorme'), 25000); };
     const olhar = (x, y) => { const b = bicho.getBoundingClientRect(), dx = x - b.left - b.width * .35, dy = y - b.top - b.height * .5, d = Math.hypot(dx, dy) || 1, f = Math.min(1, d / 160); bicho.style.setProperty('--ox', (dx / d * f * 9).toFixed(1) + 'px'); bicho.style.setProperty('--oy', (dy / d * f * 8).toFixed(1) + 'px'); };
     raiz.addEventListener('pointermove', e => { acordar(); olhar(e.clientX, e.clientY); }, {passive: true}); raiz.addEventListener('pointerdown', acordar, {passive: true});

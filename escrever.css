@@ -10,24 +10,24 @@
 #app #main .esc-topo h1 { margin: 0; font: italic 400 clamp(54px, 6vw, 92px)/.9 var(--be-serif); letter-spacing: -.03em; color: #ffe2cf; }
 .esc-mesa { position: relative; max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter); display: grid; grid-template-columns: 190px minmax(0, 720px); justify-content: center; column-gap: 44px; }
 
-/* ---------- O polvo ---------- */
-.esc-polvo { --ox: 0px; --oy: 0px; position: absolute; z-index: 1; right: max(var(--gutter), calc(50% - 560px)); bottom: -26px; width: 370px; pointer-events: none; }
-.esc-polvo svg { display: block; width: 100%; overflow: visible; }
+/* ---------- A sereia ---------- */
+.esc-sereia { --ox: 0px; --oy: 0px; position: absolute; z-index: 1; right: max(var(--gutter), calc(50% - 560px)); bottom: -26px; width: 370px; pointer-events: none; }
+.esc-sereia svg { display: block; width: 100%; overflow: visible; }
 .esc-olho { translate: var(--ox) var(--oy); transition: translate .18s; }
 .esc-tinteiro { transform: translate(-64px, 0); }
-.esc-braco { transform-box: view-box; transform-origin: 294px 296px; }
+.esc-braco { transform-box: view-box; transform-origin: 256px 238px; }
 .esc-sono { opacity: 0; }
-.esc-polvo .ink { animation-play-state: paused !important; }
-.esc-polvo.escreve .ink { animation-play-state: running !important; }
+.esc-sereia .ink { animation-play-state: paused !important; }
+.esc-sereia.escreve .ink { animation-play-state: running !important; }
 @media (prefers-reduced-motion: no-preference) {
-  .esc-polvo.escreve .esc-pena { animation: esc-escreve 3.4s linear infinite; }
-  .esc-polvo.escreve .esc-braco { animation: esc-estica 3.4s linear infinite; }
-  .esc-polvo.dorme .esc-sono { opacity: 1; } .esc-sono text { animation: esc-z 3s ease-in-out infinite; } .esc-sono text + text { animation-delay: .7s; }
-  .esc-polvo.dorme svg { animation: esc-respira 4s ease-in-out infinite; transform-origin: 40% 90%; }
+  .esc-sereia.escreve .esc-pena { animation: esc-escreve 3.4s linear infinite; }
+  .esc-sereia.escreve .esc-braco { animation: esc-estica 3.4s linear infinite; }
+  .esc-sereia.dorme .esc-sono { opacity: 1; } .esc-sono text { animation: esc-z 3s ease-in-out infinite; } .esc-sono text + text { animation-delay: .7s; }
+  .esc-sereia.dorme svg { animation: esc-respira 4s ease-in-out infinite; transform-origin: 40% 90%; }
 }
-.esc-polvo.dorme .lids { animation: none !important; opacity: 1 !important; }
+.esc-sereia.dorme .lids { animation: none !important; opacity: 1 !important; }
 @keyframes esc-escreve { 0%, 68%, 100% { transform: none; } 6%, 26%, 46% { transform: translate(-6px, -5px) rotate(-1deg); } 14%, 36%, 58% { transform: translate(9px, 3px) rotate(1deg); } 80%, 88% { transform: translate(84px, 6px); } 84% { transform: translate(84px, 18px); } }
-@keyframes esc-estica { 0%, 68%, 100% { transform: none; } 80%, 88% { transform: scaleX(1.86); } }
+@keyframes esc-estica { 0%, 68%, 100% { transform: none; } 80%, 88% { transform: scaleX(1.64); } }
 @keyframes esc-z { 0% { opacity: 0; transform: translate(0, 26px); } 40% { opacity: .9; } 100% { opacity: 0; transform: translate(18px, -30px); } }
 @keyframes esc-respira { 50% { transform: scale(1.012, .985); } }
 
@@ -139,12 +139,12 @@ li[data-g="0"] .esc-vidro { transform: rotate(-9deg); } li[data-g="1"] .esc-vidr
 /* ---------- Telas médias e celular ---------- */
 @media (max-width: 1023px) {
   .esc-mesa { grid-template-columns: minmax(0, 720px); } .esc-folha, .esc-barra { grid-column: 1; }
-  .esc-polvo { bottom: 0; width: 280px; } .esc-barra { bottom: calc(var(--mobile-foot, 64px) + 14px); }
+  .esc-sereia { bottom: 0; width: 280px; } .esc-barra { bottom: calc(var(--mobile-foot, 64px) + 14px); }
   .esc-papeis { position: static; display: flex; justify-content: space-between; gap: 6px; padding: 0 0 20px; } #app #main .esc-papeis button { flex: 1; flex-direction: column; gap: 10px; min-height: 0; text-align: center; font-size: 17px; }
 }
 @media (max-width: 760px) {
   .esc, .esc-janela { --linha: 36px; }
-  .esc-topo { height: 176px; padding-bottom: 22px; } #app #main .esc-topo h1 { font-size: 50px; } .esc-polvo { right: -8px; bottom: -8px; width: 226px; }
+  .esc-topo { height: 176px; padding-bottom: 22px; } #app #main .esc-topo h1 { font-size: 50px; } .esc-sereia { right: -8px; bottom: -8px; width: 226px; }
   .esc-mesa { padding: 0 10px; } .esc-papeis { padding: 6px 4px 20px; } #app #main .esc-papeis button { font-size: 16px; line-height: 1.1; padding: 4px 0; justify-content: flex-start; } .mini { width: 42px; height: 54px; }
   .esc-folha { min-height: 480px; padding: 24px 20px 20px; } .esc-papel[data-papel="dia"] { padding-left: 52px; background: linear-gradient(90deg, transparent 38px, #de8d95 38px 39px, transparent 39px), #fffdf5; } .esc-papel[data-papel="dia"]::before { left: 10px; } .esc-papel:is([data-papel="lembranca"], [data-papel="futuro"]) { border-width: 9px; }
   .esc-ler .esc-papel { padding: 24px 18px 28px; } .esc-ler .esc-papel[data-papel="dia"] { padding-left: 52px; } .esc-carimbo { width: 80px; height: 80px; }
@@ -156,4 +156,4 @@ li[data-g="0"] .esc-vidro { transform: rotate(-9deg); } li[data-g="1"] .esc-vidr
 }
 /* Ao digitar, a linha do cursor nunca fica atrás da barra. */
 html:has(.esc) { scroll-padding-bottom: 110px; } @media (max-width: 760px) { html:has(.esc) { scroll-padding-bottom: 170px; } }
-@media (max-width: 379px) { #app #main .esc-topo h1 { font-size: 44px; } .esc-polvo { width: 208px; } }
+@media (max-width: 379px) { #app #main .esc-topo h1 { font-size: 44px; } .esc-sereia { width: 208px; } }
