@@ -53,7 +53,7 @@ let W, H, V, ratio, line, girlW, layout = [], skyGlow = '#fff6d0', rings = [], t
 let mar3d = null, sereia3d = null;
 /* O 3D chega depois do primeiro desenho; se não vier, o mar desenhado assume. */
 let sem3d = false; const espera = setTimeout(() => { sem3d = true; wake(); }, 4000);
-const oceano = new Promise((ok, no) => { if (window.BeOceano) return ok(); const s = document.createElement('script'); s.src = './oceano.bundle.js?v=20261226-5e'; s.onload = ok; s.onerror = () => no(new Error('oceano indisponível')); document.head.append(s); });
+const oceano = new Promise((ok, no) => { if (window.BeOceano) return ok(); const s = document.createElement('script'); s.src = './oceano.bundle.js?v=20261226-6d'; s.onload = ok; s.onerror = () => no(new Error('oceano indisponível')); document.head.append(s); });
 oceano.then(() => { mar3d = new BeOceano.Oceano($('.mg-mar3d'), {mobile: root.clientWidth < 760}); mar3d.hora(stage.dataset.time, true); clearTimeout(espera); if (stage.isConnected) measure(); stage.classList.add('mg-tres'); mulher(); }).catch(error => { sem3d = true; mar3d = null; stage.classList.remove('mg-tres'); wake(); console.warn('Sem 3D neste aparelho; usando o mar desenhado.', error); });
 function measure() {
   W = root.clientWidth; H = near.clientHeight || innerHeight; V = W < 760 ? innerHeight - 64 : H; ratio = Math.min(devicePixelRatio || 1, W < 760 ? 1.25 : 1.75);
@@ -267,7 +267,7 @@ function carta() {
 /* ---------- Continuar de onde parou ---------- */
 function continuar() {
   const box = $('.mg-continuar'), items = window.beContinue?.() || [];
-  box.replaceChildren(...items.slice(0, 2).map(item => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `Continuar ${item.title}`; b.title = item.detail || ''; b.onclick = item.open; return b; }));
+  box.replaceChildren(...items.slice(0, 2).map(item => { const b = document.createElement('button'); b.type = 'button'; b.textContent = item.phrase || `Continuar ${item.title}`; b.title = item.detail || ''; b.onclick = item.open; return b; }));
 }
 let first = true;
 return {

@@ -1,7 +1,7 @@
 /* Páginas e código: rede primeiro, para nunca prender uma versão antiga.
    Imagens: cópia guardada primeiro, atualizada em segundo plano. */
-const CACHE = 'mundo-da-be-v4';
-const SHELL = ['./', './styles.css', './themes.css', './exhibit.css', './gallery.css', './reader.css', './bookmark.css', './bookmark-art.css', './editorial.css', './extras.css', './vida.css', './mergulho.css', './celular.css', './assets/fonts/eb-garamond-latin-wght-normal.woff2', './assets/fonts/eb-garamond-latin-wght-italic.woff2', './mar.js', './mergulho.js', './vida.js',
+const CACHE = 'mundo-da-be-v5';
+const SHELL = ['./', './styles.css', './themes.css', './exhibit.css', './gallery.css', './reader.css', './bookmark.css', './bookmark-art.css', './editorial.css', './extras.css', './vida.css', './mergulho.css', './celular.css', './escrever.css', './escrever.js', './assets/fonts/caveat-latin-wght-normal.woff2', './assets/fonts/eb-garamond-latin-wght-normal.woff2', './assets/fonts/eb-garamond-latin-wght-italic.woff2', './mar.js', './mergulho.js', './vida.js',
   './world.bundle.js', './reforma-industria.js', './extras.js', './app.js', './vercel-blob-client.js', './assets/mermaid-map.webp', './assets/island-writing.webp', './assets/filmes-da-be-logo.webp'];
 
 self.addEventListener('install', event => {

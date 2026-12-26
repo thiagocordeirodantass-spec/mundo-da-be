@@ -13,6 +13,8 @@ const files = [
   'mergulho.js',
   'mergulho.css',
   'celular.css',
+  'escrever.js',
+  'escrever.css',
   'vida.js',
   'vida.css',
   'sw.js',

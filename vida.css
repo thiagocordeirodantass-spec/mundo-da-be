@@ -74,9 +74,6 @@
 .world-opening .vida-cena { right: 0; bottom: -40px; width: min(50vw, 74svh, 760px); }
 
 /* Escrever */
-.writing-studio .studio-title.vida { display: flex; align-items: flex-end; min-height: clamp(190px, 27svh, 270px); overflow: visible; }
-.studio-title .vida-cena { right: 0; bottom: 0; width: min(54%, 560px); overflow: hidden; } .studio-title .vida-cena svg { margin-bottom: -3%; }
-.studio-title .vida-cena g:has(> path[fill="url(#gRock)"]) { display: none; }
 
 /* Filmes: a cortina abre sobre o destaque */
 .feature-print { position: relative; }
@@ -95,7 +92,7 @@
   .vida-espera { opacity: 0; transform: translateY(54px) scale(.97); } .print-mount.vida-espera { transform: rotate(-5deg) translateY(-30px); transform-origin: 50% -20px; } .world-cigana .vida-espera { transform: perspective(900px) rotateY(-80deg); } .library-entry.vida-espera { transform: translateY(40px) rotate(3deg); }
   .vida-espera.vida-chegou { opacity: 1; transform: none; transition: opacity .6s, transform .95s cubic-bezier(.2,1.25,.35,1); }
   .vida-cortina i { animation: be-cortina 1.7s .25s cubic-bezier(.7,0,.2,1) both; } @keyframes be-cortina { from { transform: scaleX(1); } }
-  .world-opening .vida-cena, .studio-title .vida-cena { animation: be-chega 1.1s cubic-bezier(.2,.9,.25,1) both; } @keyframes be-chega { from { opacity: 0; transform: translate(12%, 60px) rotate(4deg); } }
+  .world-opening .vida-cena { animation: be-chega 1.1s cubic-bezier(.2,.9,.25,1) both; } @keyframes be-chega { from { opacity: 0; transform: translate(12%, 60px) rotate(4deg); } }
   .world-opening.vida > :is(h1, p, blockquote) { animation: be-texto .8s .12s cubic-bezier(.2,.8,.25,1) both; } .world-opening.vida > p { animation-delay: .24s; } .world-opening.vida > blockquote { animation-delay: .38s; } @keyframes be-texto { from { opacity: 0; transform: translateY(28px); } }
   .letter-envelope { animation: be-carta 5s ease-in-out infinite alternate; } .letter-envelope.vida-inclina { animation: none; } @keyframes be-carta { from { translate: 0 6px; } to { translate: 0 -9px; } }
   .world-letter-card details[open] > p { animation: be-texto .55s both; }
@@ -105,7 +102,6 @@
 }
 @media (max-width: 760px) {
   #beWorldRoot .full-world .world-opening.vida { display: block; min-height: 0; padding: 26px var(--gutter) 0; } .world-opening .vida-cena { position: relative; right: calc(var(--gutter) * -1); bottom: 0; width: min(100%, 440px); margin: 40px 0 -44px auto; }
-  .writing-studio .studio-title.vida { min-height: 150px; } .studio-title .vida-cena { width: 62%; right: -14px; }
 }
 
 /* ---------- Barra e menu ---------- */
@@ -177,7 +173,7 @@
 @media (max-width: 600px) { #bookReader { width: 100%; height: 100dvh; max-width: none; border-radius: 0; } #bookReader .book-reader-text { font-size: 18px; } #bookReader .book-reader-footer .button { padding: 0 14px; font-size: 14px; } #bookReader .book-reader-footer { padding: 9px 12px max(9px, env(safe-area-inset-bottom)); } }
 
 /* Um só tom nos títulos */
-#app :is(.cinematheque h1, .studio-title h1, .letter-opening h1, .record-jacket h1, .print-gallery > header h1, .handbook > header h1) { font-family: var(--be-serif) !important; font-style: italic; font-weight: 400; letter-spacing: -.035em; }
+#app :is(.cinematheque h1, .letter-opening h1, .record-jacket h1, .print-gallery > header h1, .handbook > header h1) { font-family: var(--be-serif) !important; font-style: italic; font-weight: 400; letter-spacing: -.035em; }
 #beWorldRoot :is(.world-snoopy, .world-office, .world-cigana) .world-opening h1 { font-family: var(--be-serif); font-weight: 400; font-style: italic; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -189,13 +185,9 @@
   #bookReader .book-reader-text.turn-next { animation: be-vira .5s cubic-bezier(.2,.7,.2,1); transform-origin: 0 50%; } #bookReader .book-reader-text.turn-prev { animation: be-vira .5s cubic-bezier(.2,.7,.2,1); transform-origin: 100% 50%; } @keyframes be-vira { from { transform: perspective(1800px) rotateY(-38deg); filter: brightness(.72); } }
 }
 /* Escrever: rótulos e campos na mesma voz do resto. */
-#app #writingForm :is(label, input, textarea, button, small, span), #app .writing-prompts :is(span, button) { font-family: var(--be-serif) !important; letter-spacing: 0 !important; text-transform: none !important; }
-#app #writingForm label { font-size: 17px; font-weight: 400; } #app #writingForm :is(input, textarea) { font-size: 19px; font-weight: 400; } #app #writingForm button { font-size: 16px; }
-#app .writing-prompts :is(span, button) { font-size: 16px; font-weight: 400; }
 @media (max-width: 760px) {
   .library-desk.com-palco { align-items: stretch; text-align: left; } .library-desk.com-palco h1 { padding: 0; text-align: left; }
   .be-palco { height: 41svh; } .be-escolha > div:first-child { min-height: 9.4em; }
-  #app .writing-prompts { flex-wrap: wrap; } #app .writing-prompts > * { min-width: 0; }
 }
 @media (max-width: 600px) {
   #bookReader .book-reader-header { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; } #bookReader .book-reader-header > div:first-child { flex: 1 1 100%; min-width: 0; } #bookReader .reader-tools { width: 100%; justify-content: flex-start; } #bookReader .reader-tools > :last-child { margin-left: auto; }

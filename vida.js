@@ -19,7 +19,7 @@
   const CLIMA = {
     movies: [['faisca', [COR.ouro, COR.coral], 5, 12, 1.5, 4], ['bolha', [''], 1.2, 42, 2, 7]],
     books: [['letra', [COR.ouro, COR.agua, COR.rosa], 1.7, 30, 7, 13, 'abcdeghmnoprsuvBê♡'], ['bolha', [''], 1.8, 46, 2, 7]],
-    write: [['bolha', [''], .8, 34, 2, 5]],
+    write: [['bolha', [''], 1.6, 34, 2, 7]],
     posters: [],
     about: [['petala', [COR.rosa, COR.coral, '#ffdfe6'], 2.1, -34, 5, 11], ['coracao', [COR.coral, COR.rosa], .6, 30, 4, 8]],
     musicas: [['letra', [COR.lilas, COR.ouro, COR.rosa], .7, 40, 9, 16, '♪♫♩♬']],
@@ -70,7 +70,7 @@
   const TELAS = {
     movies: {hero: '.cinematheque > header', cards: '.cinema-item', feito(hero) { const print = $('.feature-print', hero); if (print) { const curtain = document.createElement('span'); curtain.className = 'vida-cortina'; curtain.setAttribute('aria-hidden', 'true'); curtain.innerHTML = '<i></i><i></i>'; print.append(curtain); } }},
     books: {hero: '.library-desk', cards: '.library-entry', feito: palco},
-    write: {hero: '.studio-title', cards: '', feito(hero) { hero.append(cenaBox('write', '-300 0 940 420')); }},
+    write: {hero: '.esc-mar', cards: ''},
     posters: {hero: '.print-gallery > header', cards: '.print-mount'},
     about: {hero: '.letter-opening', cards: '.letter-body, .letter-chapter, .letter-postscript, .letter-signature'},
     musicas: {hero: '.record-jacket', cards: '', feito(hero) { const disc = $('.vinyl-disc', hero); if (!disc) return; const arm = document.createElement('div'); arm.className = 'vida-braco'; arm.setAttribute('aria-hidden', 'true'); arm.innerHTML = '<svg viewBox="0 0 120 300"><circle cx="86" cy="34" r="26" fill="#d9ccd9"/><circle cx="86" cy="34" r="12" fill="#6d5a80"/><path d="M86 34V178L48 246" fill="none" stroke="#efe6ee" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 228l-26 36 18 12 24-38Z" fill="#e8b797"/></svg>'; const box = document.createElement('div'); box.className = 'vida-toca'; disc.replaceWith(box); box.append(disc, arm); }},
@@ -84,7 +84,7 @@
     if (typeof BE_FAVORITE_BOOKS === 'undefined') return; const books = [...BE_FAVORITE_BOOKS, ...BOOKS], stage = document.createElement('div'); stage.className = 'be-palco';
     stage.innerHTML = '<canvas aria-hidden="true"></canvas>'; const info = document.createElement('div'); info.className = 'be-escolha'; info.innerHTML = '<div aria-live="polite"><h2></h2><p class="autor"></p><p class="nota"></p></div><div class="be-escolha-acoes"><button type="button" class="ler">Abrir o livro</button><button type="button" class="passo" aria-label="Livro anterior"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" class="passo" aria-label="Próximo livro"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>';
     try {
-      estanteLoad ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = './estante.bundle.js?v=20261226-5e'; s.onload = ok; s.onerror = () => { estanteLoad = null; s.remove(); no(new Error('estante indisponível')); }; document.head.append(s); }); await Promise.all([estanteLoad, document.fonts.load('40px "Be Garamond"'), document.fonts.load('italic 40px "Be Garamond"')].map((p, i) => i ? p.catch(() => {}) : p)); if (!hero.isConnected) return;
+      estanteLoad ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = './estante.bundle.js?v=20261226-6d'; s.onload = ok; s.onerror = () => { estanteLoad = null; s.remove(); no(new Error('estante indisponível')); }; document.head.append(s); }); await Promise.all([estanteLoad, document.fonts.load('40px "Be Garamond"'), document.fonts.load('italic 40px "Be Garamond"')].map((p, i) => i ? p.catch(() => {}) : p)); if (!hero.isConnected) return;
       hero.append(stage); $('.library-intro', hero).append(info); hero.classList.add('com-palco'); const [ler, antes, depois] = $$('button', info); let i = -1;
       // Abre na última leitura dela, se houver.
       let last = -1; try { last = books.findIndex(b => b.id === JSON.parse(localStorage.getItem('be:lendo'))); } catch { /* primeira visita */ }
@@ -145,7 +145,7 @@
   // As palavras viram letras que sobem da folha enquanto ela escreve.
   let quiet, lastLetter = 0;
   document.addEventListener('input', e => {
-    const area = e.target; if (!area.matches?.('#writingForm textarea') || !e.data?.trim()) return;
+    const area = e.target; if (!area.matches?.('#escForm textarea') || !e.data?.trim()) return;
     document.body.classList.add('digitando'); clearTimeout(quiet); quiet = setTimeout(() => document.body.classList.remove('digitando'), 700);
     const now = performance.now(); if (now - lastLetter < 90) return; lastLetter = now; const b = area.getBoundingClientRect();
     burst(b.right - 40 - R() * Math.min(160, b.width / 3), Math.max(90, Math.min(innerHeight - 60, b.top + 20)), 'letra', ['#8d4d3d', '#5b4a8a', '#2f7d7c'], 1, e.data.slice(-1)); if (R() < .3) BeSom.toque('pena');

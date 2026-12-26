@@ -74,6 +74,8 @@ const Extras = (() => {
     const draft = store.get(writingStorageKey() + ':draft', {});
     if (draft.content?.trim() || draft.title?.trim()) items.push({key: 'draft', label: 'Escrever', title: draft.title?.trim() || 'Seu rascunho',
       detail: draft.content?.trim().slice(0, 42) || 'Folha começada', percent: 0, at: draft.at || 0, open: () => { location.hash = 'write'; }});
+    for (const note of getWritings()) if (BeEscrever.chegou(note)) items.push({key: 'carta-' + note.id, label: 'Carta', title: note.title || 'Carta para o futuro', phrase: 'Abrir a carta que você escreveu para hoje', detail: 'Escrita por você', percent: 0, at: Date.now(),
+      open: () => { pendingNote = note.id; location.hash = 'write'; }});
     return items.sort((a, b) => b.at - a.at).slice(0, 3);
   }
 
@@ -162,7 +164,7 @@ const Extras = (() => {
       list.push({kind: movie.type || 'Filme', title: movie.title, detail: movie.year, words: movie.genre + ' ' + movie.description, open: () => openDetails(movie.id)});
     }
     for (const book of allBooks()) list.push({kind: 'Livro', title: book.title, detail: book.author, words: book.summary, open: book.open});
-    for (const note of getWritings()) list.push({kind: 'Texto', title: note.title || 'Sem título', detail: (note.content || '').slice(0, 60), words: note.content,
+    for (const note of getWritings()) list.push({kind: 'Texto', title: BeEscrever.lacrada(note) ? note.title || 'Carta para o futuro' : BeEscrever.nomeDe(note), detail: BeEscrever.lacrada(note) ? 'Carta lacrada' : (note.content || '').slice(0, 60), words: BeEscrever.lacrada(note) ? '' : note.content,
       open: () => { pendingNote = note.id; if (page === 'write') openPendingNote(); else location.hash = 'write'; }});
     for (const track of music.tracks) list.push({kind: 'Música', title: track.name, open: () => playTrack(track.id)});
     POSTERS.forEach((poster, index) => list.push({kind: 'Pôster', title: poster[0], detail: String(poster[2]), words: poster[1], open: () => openPoster(index)}));
@@ -440,9 +442,12 @@ const Extras = (() => {
     if (!document.startViewTransition || document.hidden || innerWidth < 760 || matchMedia('(prefers-reduced-motion: reduce)').matches) { update(); return; }
     const change = document.startViewTransition(update);
     change.ready.catch(() => {}); change.finished.catch(() => {});
-    await change.updateCallbackDone;
+    // Se o aparelho demorar a desenhar, a tela troca sem a animação.
+    const late = setTimeout(() => change.skipTransition(), 900);
+    await change.updateCallbackDone.finally(() => clearTimeout(late));
   }
-  return {start, transition, trackReading, progressBar, continueItems, loadPublicBook, readingClosed, openPoster, renderPosters, renderMusic, bindMusic, stopMusic, openPendingNote, downloadBackup, restoreBackup, wikiText};
+  const posters = () => POSTERS.map((poster, i) => ({src: posterFile(i), title: poster[0]}));
+  return {start, posters, transition, trackReading, progressBar, continueItems, loadPublicBook, readingClosed, openPoster, renderPosters, renderMusic, bindMusic, stopMusic, openPendingNote, downloadBackup, restoreBackup, wikiText};
 })();
 window.beContinue = Extras.continueItems;
 window.beTrackReading = Extras.trackReading;
